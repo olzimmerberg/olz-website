@@ -230,7 +230,8 @@ class OlzVerein extends OlzRootComponent {
                     if ($month !== 0) {
                         continue;
                     }
-                    $index = ($year - $min_year) * 12;
+                    // Yearly values belong to the end of their year; the current year to "now".
+                    $index = $year === $current_year ? $end_index : ($year - $min_year) * 12 + 12;
                 }
                 if ($index < 0 || $index > $end_index) {
                     continue;
@@ -273,7 +274,7 @@ class OlzVerein extends OlzRootComponent {
             $svg .= "<text x='".($pad_left - 8)."' y='".($y + 4)."' text-anchor='end' font-size='11' fill='#666666'>{$tick_value}</text>";
         }
 
-        // Vertical grid lines at the start (January) of each year.
+        // Vertical grid lines and X labels at the start (January) of each year.
         for ($year = $min_year; $year <= $current_year; $year++) {
             $index = ($year - $min_year) * 12;
             if ($index > $end_index) {
@@ -281,21 +282,12 @@ class OlzVerein extends OlzRootComponent {
             }
             $x = round($x_of($index), 1);
             $svg .= "<line x1='{$x}' y1='{$pad_top}' x2='{$x}' y2='".($pad_top + $plot_height)."' stroke='#dddddd' stroke-width='1' />";
+            $svg .= "<text x='{$x}' y='".($pad_top + $plot_height + 18)."' text-anchor='left' font-size='10' fill='#666666'>{$year}</text>";
         }
 
         // Axes.
         $svg .= "<line x1='{$pad_left}' y1='{$pad_top}' x2='{$pad_left}' y2='".($pad_top + $plot_height)."' stroke='#999999' stroke-width='1' />";
         $svg .= "<line x1='{$pad_left}' y1='".($pad_top + $plot_height)."' x2='".($pad_left + $plot_width)."' y2='".($pad_top + $plot_height)."' stroke='#999999' stroke-width='1' />";
-
-        // X labels at January of every year.
-        for ($year = $min_year; $year <= $current_year; $year++) {
-            $index = ($year - $min_year) * 12;
-            if ($index > $end_index) {
-                continue;
-            }
-            $x = round($x_of($index), 1);
-            $svg .= "<text x='{$x}' y='".($pad_top + $plot_height + 18)."' text-anchor='middle' font-size='10' fill='#666666'>{$year}</text>";
-        }
 
         // Series lines, points and legend.
         $legend_x = $pad_left + $plot_width + 20;

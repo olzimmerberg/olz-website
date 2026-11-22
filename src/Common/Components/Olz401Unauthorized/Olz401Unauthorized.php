@@ -6,7 +6,7 @@ use Olz\Common\Components\OlzComponent;
 use Olz\Common\Components\OlzFooter\OlzFooter;
 use Olz\Common\Components\OlzHeaderWithoutRouting\OlzHeaderWithoutRouting;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class Olz401Unauthorized extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

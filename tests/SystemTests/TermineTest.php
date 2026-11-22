@@ -128,7 +128,7 @@ final class TermineTest extends SystemTestCase {
         $this->waitUntilGone('#edit-termin-modal');
 
         $this->loadUrl("{$this->getUrl()}/1002");
-        $this->assertSame('Kartentraining: <<< TODO >>>', $this->filter('.olz-termin-detail h1')->text(''));
+        $this->assertSame('Kartentraining: ⚠️ TODO: Thema', $this->filter('.olz-termin-detail h1')->text(''));
 
         $this->resetDb();
     }

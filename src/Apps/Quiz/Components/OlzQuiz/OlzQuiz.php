@@ -12,7 +12,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzQuizParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzQuiz extends OlzRootComponent {
     public function hasAccess(): bool {
         return (new Metadata())->isAccessibleToUser($this->authUtils()->getCurrentUser());

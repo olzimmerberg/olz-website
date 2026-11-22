@@ -8,7 +8,7 @@ use Olz\Entity\NotificationSubscription;
 use Olz\Entity\TelegramLink;
 use Olz\Repository\Faq\PredefinedQuestion;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzTelegramCard extends OlzComponent {
     public function getHtml(mixed $args): string {
         $entityManager = $this->dbUtils()->getEntityManager();

@@ -21,7 +21,7 @@ use Olz\Termine\Components\OlzTermineListItem\OlzTermineListItem;
 class OlzTermineListParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzTermineList extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;
@@ -273,21 +273,24 @@ class OlzTermineList extends OlzRootComponent {
                 $labels = [...($termin?->getLabels() ?? [])];
             }
 
+            $row_image_ids_raw = is_string($row['image_ids']) ? json_decode($row['image_ids'], true) : null;
+            $row_image_ids = is_array($row_image_ids_raw)
+                ? array_values(array_map('strval', $row_image_ids_raw))
+                : null;
             $out .= OlzTermineListItem::render([
-                'id' => $row['id'],
-                'owner_user_id' => $row['owner_user_id'],
-                'start_date' => $row['start_date'],
-                'start_time' => $row['start_time'],
-                'end_date' => $row['end_date'],
-                'end_time' => $row['end_time'],
-                'organizer_user_id' => $row['organizer_user_id'],
-                'title' => $row['title'],
-                'text' => $row['text'],
+                'id' => intval($row['id']),
+                'owner_user_id' => $row['owner_user_id'] ? intval($row['owner_user_id']) : null,
+                'start_date' => strval($row['start_date']),
+                'start_time' => $row['start_time'] !== null ? strval($row['start_time']) : null,
+                'end_date' => $row['end_date'] !== null ? strval($row['end_date']) : null,
+                'end_time' => $row['end_time'] !== null ? strval($row['end_time']) : null,
+                'organizer_user_id' => $row['organizer_user_id'] ? intval($row['organizer_user_id']) : null,
+                'title' => strval($row['title']),
+                'text' => strval($row['text']),
                 'solv_uid' => $row['solv_uid'],
                 'labels' => $labels,
-                // @phpstan-ignore-next-line
-                'image_ids' => $row['image_ids'] ? json_decode($row['image_ids'], true) : null,
-                'location_id' => $row['location_id'],
+                'image_ids' => $row_image_ids,
+                'location_id' => $row['location_id'] ? intval($row['location_id']) : null,
             ]);
 
             $last_date = $this_date;

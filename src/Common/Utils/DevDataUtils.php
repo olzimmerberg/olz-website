@@ -295,6 +295,8 @@ class DevDataUtils {
             [
                 'skip-comments' => true,
                 'no-data' => true,
+                // Otherwise causes noisy diffs in fixtures/db/structure.sql for ignored tables.
+                'reset-auto-increment' => true,
                 // This is the only way to exclude all views:
                 'include-views' => [''], // include only a view which does not exist.
             ],

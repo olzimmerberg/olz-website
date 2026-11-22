@@ -10,7 +10,7 @@ use Olz\Common\Components\Olz500ServerInternalError\Olz500ServerInternalError;
 use Olz\Common\Components\OlzComponent;
 use Olz\Common\Components\OlzOtherError\OlzOtherError;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{http_status_code?: int}> */
 class OlzErrorPage extends OlzComponent {
     public function getHtml(mixed $args): string {
         $http_status_code = $args['http_status_code'] ?? 500;

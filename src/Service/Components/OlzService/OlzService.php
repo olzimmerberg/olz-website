@@ -14,7 +14,7 @@ use Olz\Service\Components\OlzLinks\OlzLinks;
 class OlzServiceParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzService extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

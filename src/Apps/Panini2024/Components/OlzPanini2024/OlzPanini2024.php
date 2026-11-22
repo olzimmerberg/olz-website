@@ -15,7 +15,7 @@ use Olz\Entity\Panini2024\Panini2024Picture;
 class OlzPanini2024Params extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzPanini2024 extends OlzRootComponent {
     public function hasAccess(): bool {
         return (new Metadata())->isAccessibleToUser($this->authUtils()->getCurrentUser());

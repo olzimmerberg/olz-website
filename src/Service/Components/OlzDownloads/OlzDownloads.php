@@ -7,7 +7,7 @@ use Doctrine\Common\Collections\Order;
 use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Service\Download;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzDownloads extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

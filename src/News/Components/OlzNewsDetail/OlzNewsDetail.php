@@ -21,7 +21,7 @@ use Olz\Termine\Components\OlzTermineListItem\OlzTermineListItem;
 class OlzNewsDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: ?int}> */
 class OlzNewsDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;
@@ -117,13 +117,13 @@ class OlzNewsDetail extends OlzRootComponent {
 
         $article_metadata = "";
         try {
-            $article_metadata = OlzArticleMetadata::render(['id' => $id]);
+            $article_metadata = OlzArticleMetadata::render(['id' => intval($id)]);
         } catch (\Exception $exc) {
             $this->httpUtils()->dieWithHttpError(404);
             throw new \Exception('should already have failed');
         }
 
-        $news_entry = $this->getNewsEntryById($id);
+        $news_entry = $this->getNewsEntryById(intval($id));
 
         if (!$news_entry) {
             $this->httpUtils()->dieWithHttpError(404);
@@ -234,7 +234,7 @@ class OlzNewsDetail extends OlzRootComponent {
 
         if ($termin) {
             $out .= OlzTermineListItem::render([
-                'id' => $termin->getId(),
+                'id' => intval($termin->getId()),
                 'owner_user_id' => $termin->getOwnerUser()?->getId(),
                 'start_date' => $termin->getStartDate()->format('Y-m-d'),
                 'start_time' => $termin->getStartTime()?->format('H:i:s'),

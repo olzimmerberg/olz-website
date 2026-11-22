@@ -8,11 +8,28 @@ use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\MarkdownConverter;
 use Olz\Captcha\Components\OlzEmailModal\OlzEmailModal;
+use Olz\Common\Components\OlzComponent;
+use Olz\Common\Components\OlzEmbedInterface;
+use Olz\Common\Components\OlzGraph\OlzGraph;
+use Olz\Common\Components\OlzTodo\OlzTodo;
 use Olz\Entity\Roles\Role;
 use Olz\Roles\Components\OlzRoleInfoModal\OlzRoleInfoModal;
 
 class HtmlUtils {
     use WithUtilsTrait;
+
+    /** @return array<string, class-string<OlzEmbedInterface<array<string, mixed>>>> */
+    protected function getEmbedComponents(): array {
+        return [
+            'GRAPH' => OlzGraph::class,
+            'RESSORT' => OlzRoleInfoModal::class,
+            'TODO' => OlzTodo::class,
+        ];
+    }
+    protected const EMBED_TOKEN_REGEX = '/\{\{\s*([A-Z][A-Z0-9_]*)\s*(?::\s*([^}]*?)\s*)?\}\}/';
+    protected const EMBED_BLOCK_REGEX = '~<p>\s*\{\{\s*([A-Z][A-Z0-9_]*)\s*(?::\s*([^}]*?)\s*)?\}\}\s*</p>~';
+    protected const EMBED_PLACEHOLDER_PREFIX = 'OLZTOKENPLACEHOLDER';
+    protected const EMBED_PLACEHOLDER_SUFFIX = 'ENDOLZTOKEN';
 
     public string $subject_regex = '\?subject=([^\'"]*)';
     public string $olz_email_regex = '';
@@ -38,13 +55,92 @@ class HtmlUtils {
         $environment->addExtension(new GithubFlavoredMarkdownExtension());
         $environment->addExtension(new AttributesExtension());
         $converter = new MarkdownConverter($environment);
-        $rendered = $converter->convert($markdown);
-        $postprocessed = $this->postprocess(strval($rendered));
+        // The attributes extension (`{.class}`, `{#id}`) would otherwise treat
+        // `{{KEY:key=value}}` embeds as attribute lists and drop them. Protect the
+        // embed tokens during conversion, then restore them before postprocessing.
+        [$protected_markdown, $embeds] = $this->protectEmbeds($markdown);
+        $rendered = $converter->convert($protected_markdown);
+        $restored = $this->restoreEmbeds(strval($rendered), $embeds);
+        $postprocessed = $this->postprocess($restored);
         return "<div class='rendered-markdown'>{$postprocessed}</div>";
     }
 
+    /** @return array{0: string, 1: array<int, string>} */
+    protected function protectEmbeds(string $markdown): array {
+        /** @var array<int, string> $embeds */
+        $embeds = [];
+        $protected = preg_replace_callback(
+            self::EMBED_TOKEN_REGEX,
+            function (array $matches) use (&$embeds): string {
+                $index = count($embeds);
+                $embeds[$index] = $matches[0];
+                return self::EMBED_PLACEHOLDER_PREFIX.$index.self::EMBED_PLACEHOLDER_SUFFIX;
+            },
+            $markdown,
+        );
+        return [$protected ?? $markdown, $embeds];
+    }
+
+    /** @param array<int, string> $embeds */
+    protected function restoreEmbeds(string $html, array $embeds): string {
+        foreach ($embeds as $index => $token) {
+            $placeholder = self::EMBED_PLACEHOLDER_PREFIX.$index.self::EMBED_PLACEHOLDER_SUFFIX;
+            $html = str_replace($placeholder, $token, $html);
+        }
+        return $html;
+    }
+
     public function postprocess(string $html): string {
+        $html = $this->replaceEmbeds($html, $this->getEmbedComponents());
         return $this->replaceEmailAdresses($html);
+    }
+
+    /**
+     * Renders a non-markdown (raw-text) user input field as safe HTML: escapes the
+     * text and renders any embeds it contains.
+     */
+    public function renderRaw(string $text): string {
+        $escaped = htmlspecialchars($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return $this->replaceEmbeds($escaped, ['TODO' => OlzTodo::class]);
+    }
+
+    /**
+     * Replaces each matching {{KEY:args}} token with the rendered embed.
+     * Tokens whose key is not in $embed_components are rendered as an error.
+     *
+     * @param array<string, class-string<OlzEmbedInterface<array<string, mixed>>>> $embed_components
+     */
+    protected function replaceEmbeds(string $html, array $embed_components): string {
+        $render = fn (array $matches): string => $this->renderEmbed($matches[1], $matches[2] ?? '', $embed_components);
+        $html = preg_replace_callback(self::EMBED_BLOCK_REGEX, $render, $html) ?? $html;
+        return preg_replace_callback(self::EMBED_TOKEN_REGEX, $render, $html) ?? $html;
+    }
+
+    /**
+     * @param array<string, class-string<OlzEmbedInterface<array<string, mixed>>>> $embed_components
+     */
+    protected function renderEmbed(string $key, string $args, array $embed_components): string {
+        $class_name = $embed_components[$key] ?? null;
+        if ($class_name === null) {
+            $this->log()->warning("Embed: Unknown embed key: {$key}");
+            return $this->renderEmbedError("Unbekannter Embed: {$key}");
+        }
+        try {
+            /** @var OlzEmbedInterface<array<string, mixed>>&OlzComponent<array<string, mixed>> $instance */
+            $instance = new $class_name();
+            $instance->setAllUtils($this->getAllUtils());
+            $parsed_args = $instance->parseEmbed($args);
+            return $instance->getHtml($parsed_args);
+        } catch (\InvalidArgumentException $exception) {
+            $message = $exception->getMessage();
+            $this->log()->warning("Embed: {$message}");
+            return $this->renderEmbedError($message);
+        }
+    }
+
+    protected function renderEmbedError(string $message): string {
+        $esc_message = htmlspecialchars($message, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return "<span class='olz-embed-error'>[Embed-Fehler: {$esc_message}]</span>";
     }
 
     public function replaceEmailAdresses(string $html): string {
@@ -83,13 +179,7 @@ class HtmlUtils {
             $username = $matches[1];
             // Note: Subject remains unused
             $role_repo = $this->entityManager()->getRepository(Role::class);
-            $role = $role_repo->findOneBy(['username' => $username, 'deleted_at' => null]);
-            if (!$role) {
-                $role = $role_repo->findOneBy(['old_username' => $username, 'deleted_at' => null]);
-                if ($role) {
-                    $this->log()->notice("Old username {$role->getOldUsername()} of Role {$role->getId()} is still used. Use {$role->getUsername()} instead!");
-                }
-            }
+            $role = $role_repo->findActiveByUsername($username);
             if ($role) {
                 $text = $this->getDOMNodeInnerHtml($link) ?: null;
                 if (preg_match("/{$this->email_regex}/", $text ?? '')) {

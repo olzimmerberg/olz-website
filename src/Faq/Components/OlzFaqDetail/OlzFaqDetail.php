@@ -16,7 +16,7 @@ use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 class OlzFaqDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{ident?: ?string}> */
 class OlzFaqDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

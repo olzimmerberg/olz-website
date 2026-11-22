@@ -8,7 +8,7 @@ use Olz\Common\Components\OlzHeaderWithoutRouting\OlzHeaderWithoutRouting;
 use Olz\Entity\Roles\Role;
 use Olz\Repository\Roles\PredefinedRole;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class Olz400BadRequest extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

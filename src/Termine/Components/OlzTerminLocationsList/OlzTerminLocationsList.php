@@ -12,7 +12,7 @@ use Olz\Entity\Termine\TerminLocation;
 class OlzTerminLocationsListParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzTerminLocationsList extends OlzRootComponent {
     public function hasAccess(): bool {
         return $this->authUtils()->hasPermission('termine');

@@ -6,7 +6,17 @@ use Olz\Common\Components\OlzComponent;
 use Olz\Common\Components\OlzHeaderBar\OlzHeaderBar;
 use Olz\Common\Components\OlzOrganizationData\OlzOrganizationData;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   title?: string,
+ *   description?: string,
+ *   canonical_url?: string,
+ *   norobots?: bool,
+ *   auth_only?: bool,
+ *   back_link?: ?string,
+ *   skip_auth_menu?: bool,
+ *   additional_headers?: list<string>,
+ * }> */
 class OlzHeaderWithoutRouting extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

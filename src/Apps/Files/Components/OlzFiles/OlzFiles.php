@@ -12,7 +12,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzFilesParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzFiles extends OlzRootComponent {
     public function hasAccess(): bool {
         return (new Metadata())->isAccessibleToUser($this->authUtils()->getCurrentUser());

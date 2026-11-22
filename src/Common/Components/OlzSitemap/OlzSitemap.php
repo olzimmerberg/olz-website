@@ -21,7 +21,7 @@ use Olz\Various\Components\OlzAngebot\OlzAngebot;
 use Olz\Various\Components\OlzDatenschutz\OlzDatenschutz;
 use Olz\Various\Components\OlzFuerEinsteiger\OlzFuerEinsteiger;
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 abstract class OlzSitemap extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

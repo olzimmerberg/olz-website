@@ -4,8 +4,9 @@ namespace Olz\Karten\Components\OlzKartenListItem;
 
 use Olz\Common\Components\OlzComponent;
 use Olz\Common\Components\OlzMapData\OlzMapData;
+use Olz\Entity\Karten\Karte;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{karte: Karte}> */
 class OlzKartenListItem extends OlzComponent {
     public function getHtml(mixed $args): string {
         $out = '';

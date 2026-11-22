@@ -17,7 +17,7 @@ use Olz\Startseite\Components\OlzTermineDeadlinesTile\OlzTermineDeadlinesTile;
 use Olz\Startseite\Components\OlzTermineUpcomingTile\OlzTermineUpcomingTile;
 use Olz\Startseite\Components\OlzWeeklyPictureTile\OlzWeeklyPictureTile;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzCustomizableHome extends OlzComponent {
     public function getHtml(mixed $args): string {
         $user = $this->authUtils()->getCurrentUser();

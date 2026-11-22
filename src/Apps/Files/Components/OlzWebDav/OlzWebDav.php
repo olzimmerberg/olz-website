@@ -6,7 +6,7 @@ use Olz\Apps\Files\Service\CallbackAuthBackend;
 use Olz\Common\Components\OlzComponent;
 use Sabre\DAV;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{path: string}> */
 class OlzWebDav extends OlzComponent {
     public function getHtml(mixed $args): string {
         $data_path = $this->envUtils()->getDataPath();

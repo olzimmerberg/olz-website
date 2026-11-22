@@ -18,7 +18,7 @@ use Olz\Startseite\Components\OlzCustomizableHome\OlzCustomizableHome;
 class OlzStartseiteParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzStartseite extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

@@ -13,7 +13,7 @@ use Olz\Repository\Roles\PredefinedRole;
 /**
  * @phpstan-type MenuItem array{name: string, ident: string, href: string}
  *
- * @extends OlzComponent<array<string, mixed>>
+ * @extends OlzComponent<array{back_link?: ?string}>
  */
 class OlzMenu extends OlzComponent {
     public function getHtml(mixed $args): string {

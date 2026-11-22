@@ -12,7 +12,7 @@ use Olz\Entity\Users\User;
 use Olz\Repository\Roles\PredefinedRole;
 use Olz\Roles\Components\OlzRoleInfoModal\OlzRoleInfoModal;
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: int}> */
 class OlzUserDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

@@ -4,7 +4,7 @@ namespace Olz\Common\Components\OlzFooter;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzFooter extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

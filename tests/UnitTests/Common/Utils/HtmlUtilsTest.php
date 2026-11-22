@@ -6,6 +6,8 @@ namespace Olz\Tests\UnitTests\Common\Utils;
 
 use Olz\Common\Utils\HtmlUtils;
 use Olz\Common\Utils\WithUtilsCache;
+use Olz\Entity\Measurement;
+use Olz\Tests\Fake\Entity\FakeMeasurementRepository;
 use Olz\Tests\UnitTests\Common\UnitTestCase;
 
 /**
@@ -14,6 +16,65 @@ use Olz\Tests\UnitTests\Common\UnitTestCase;
  * @covers \Olz\Common\Utils\HtmlUtils
  */
 final class HtmlUtilsTest extends UnitTestCase {
+    public function testRenderMarkdownEmbeds(): void {
+        $html_utils = new HtmlUtils();
+
+        $html = $html_utils->renderMarkdown("Vorher.\n\n{{TODO:noch offen}}\n\nNachher.");
+        $this->assertStringContainsString('olz-embed-todo', $html);
+        $this->assertStringContainsString('noch offen', $html);
+        $this->assertStringNotContainsString('{{TODO', $html);
+
+        $html = $html_utils->renderMarkdown('Vorher {{TODO:x}} nachher');
+        $this->assertStringContainsString('olz-embed-todo', $html);
+        $this->assertStringNotContainsString('{{TODO', $html);
+
+        $html = $html_utils->renderMarkdown('{{NOPE:x}}');
+        $this->assertStringContainsString('Embed-Fehler', $html);
+        $this->assertStringContainsString('Unbekannter Embed: NOPE', $html);
+        $this->assertSame(['WARNING Embed: Unknown embed key: NOPE'], $this->getLogs());
+    }
+
+    public function testRenderMarkdownEmbedWithEquals(): void {
+        $html_utils = new HtmlUtils();
+        /** @var FakeMeasurementRepository $measurement_repo */
+        $measurement_repo = $this->entityManager()->getRepository(Measurement::class);
+        $measurement_repo->entitiesToBeFoundForQuery = fn (array $criteria): array => [];
+
+        $html = $html_utils->renderMarkdown("Vorher.\n\n{{GRAPH:Mitglieder=num_members}}\n\nNachher.");
+
+        $this->assertStringContainsString('olz-embed-graph', $html);
+        $this->assertStringContainsString('<svg', $html);
+        $this->assertStringContainsString('Mitglieder', $html);
+        $this->assertStringContainsString('Vorher.', $html);
+        $this->assertStringContainsString('Nachher.', $html);
+        $this->assertStringNotContainsString('{{GRAPH', $html);
+    }
+
+    public function testRenderMarkdownEmbedMultiline(): void {
+        $html_utils = new HtmlUtils();
+        /** @var FakeMeasurementRepository $measurement_repo */
+        $measurement_repo = $this->entityManager()->getRepository(Measurement::class);
+        $measurement_repo->entitiesToBeFoundForQuery = fn (array $criteria): array => [];
+
+        $html = $html_utils->renderMarkdown("{{GRAPH:\n  Mitglieder=num_members,\n  Benutzer=num_users\n}}");
+
+        $this->assertStringContainsString('olz-embed-graph', $html);
+        $this->assertStringContainsString('Mitglieder', $html);
+        $this->assertStringContainsString('Benutzer', $html);
+        $this->assertStringNotContainsString('{{GRAPH', $html);
+    }
+
+    public function testRenderMarkdownRessortEmbed(): void {
+        $html_utils = new HtmlUtils();
+
+        $html = $html_utils->renderMarkdown('{{RESSORT:vorstand-role}}');
+
+        $this->assertStringContainsString('olz-embed-ressort', $html);
+        $this->assertStringContainsString('initOlzRoleInfoModal(3)', $html);
+        $this->assertStringContainsString('Vorstand Mitglied', $html);
+        $this->assertStringNotContainsString('{{RESSORT', $html);
+    }
+
     public function testEscapeMarkdown(): void {
         $html_utils = new HtmlUtils();
 

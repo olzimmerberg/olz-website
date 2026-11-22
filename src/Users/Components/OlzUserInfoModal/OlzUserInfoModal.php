@@ -3,11 +3,19 @@
 namespace Olz\Users\Components\OlzUserInfoModal;
 
 use Olz\Common\Components\OlzComponent;
+use Olz\Entity\Users\User;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   user: ?User,
+ *   mode?: string,
+ * }> */
 class OlzUserInfoModal extends OlzComponent {
     public function getHtml(mixed $args): string {
         $user = $args['user'];
+        if ($user === null) {
+            return '';
+        }
         $mode = $args['mode'] ?? 'name';
         $user_id = intval($user->getId());
         $esc_full_name = htmlspecialchars($user->getFullName());

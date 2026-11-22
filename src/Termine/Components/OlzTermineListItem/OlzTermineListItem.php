@@ -2,13 +2,29 @@
 
 namespace Olz\Termine\Components\OlzTermineListItem;
 
+use Doctrine\Common\Collections\Collection;
 use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Termine\Termin;
+use Olz\Entity\Termine\TerminLabel;
 use Olz\Entity\Users\User;
 use Olz\Termine\Components\OlzDateCalendar\OlzDateCalendar;
 use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   id: int,
+ *   owner_user_id?: ?int,
+ *   start_date: string,
+ *   start_time?: ?string,
+ *   end_date?: ?string,
+ *   end_time?: ?string,
+ *   organizer_user_id?: ?int,
+ *   title?: ?string,
+ *   text?: ?string,
+ *   labels: array<int|string, TerminLabel>|Collection<int|string, TerminLabel>,
+ *   location_id?: ?int,
+ *   image_ids?: ?array<string>,
+ * }> */
 class OlzTermineListItem extends OlzComponent {
     public function getHtml(mixed $args): string {
         $db = $this->dbUtils()->getDb();
@@ -18,17 +34,17 @@ class OlzTermineListItem extends OlzComponent {
         $out = '';
 
         $id = $args['id'];
-        $owner_user_id = $args['owner_user_id'];
+        $owner_user_id = $args['owner_user_id'] ?? null;
         $start_date = $args['start_date'];
-        $start_time = $args['start_time'];
-        $end_date = $args['end_date'];
-        $end_time = $args['end_time'];
-        $organizer_user_id = $args['organizer_user_id'];
-        $title = $args['title'];
-        $text = $args['text'];
-        $labels = $args['labels'];
-        $termin_location_id = $args['location_id'];
-        $image_ids = $args['image_ids'];
+        $start_time = $args['start_time'] ?? null;
+        $end_date = $args['end_date'] ?? null;
+        $end_time = $args['end_time'] ?? null;
+        $organizer_user_id = $args['organizer_user_id'] ?? null;
+        $title = $args['title'] ?? '';
+        $text = $args['text'] ?? '';
+        $labels = array_values([...$args['labels']]);
+        $termin_location_id = $args['location_id'] ?? null;
+        $image_ids = $args['image_ids'] ?? [];
         $is_deadline = count($labels) > 0 && $labels[0]->getIdent() === 'meldeschluss';
 
         $link = "{$code_href}termine/{$id}";
@@ -69,7 +85,7 @@ class OlzTermineListItem extends OlzComponent {
             $organizer_prefix = "{$pretty_organizer} ";
         }
         $image = '';
-        if (count($image_ids ?? []) > 0) {
+        if (count($image_ids) > 0) {
             $image = $this->imageUtils()->olzImage(
                 'termine',
                 $id,

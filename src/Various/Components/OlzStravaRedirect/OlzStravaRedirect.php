@@ -16,7 +16,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzStravaRedirectParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzStravaRedirect extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

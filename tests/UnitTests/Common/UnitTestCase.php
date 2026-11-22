@@ -7,8 +7,10 @@ namespace Olz\Tests\UnitTests\Common;
 use Monolog\LogRecord;
 use Olz\Apps\Members\Utils\MembersUtils;
 use Olz\Apps\Oev\Utils\CoordinateUtils;
+use Olz\Common\Utils\EmbedUtils;
 use Olz\Common\Utils\GeneralUtils;
 use Olz\Common\Utils\MapUtils;
+use Olz\Common\Utils\StatisticsUtils;
 use Olz\Common\Utils\WithUtilsCache;
 use Olz\Common\Utils\WithUtilsTrait;
 use Olz\Tests\Fake\Entity\Common\FakeEntity;
@@ -90,6 +92,7 @@ class UnitTestCase extends TestCase {
             'devDataUtils' => new FakeDevDataUtils(),
             'dbUtils' => new FakeDbUtils(),
             'emailUtils' => new FakeEmailUtils(),
+            'embedUtils' => new EmbedUtils(),
             'entityManager' => new FakeEntityManager(),
             'entityUtils' => new FakeEntityUtils(),
             'envUtils' => new FakeEnvUtils(),
@@ -105,6 +108,7 @@ class UnitTestCase extends TestCase {
             'newsUtils' => new FakeNewsUtils(),
             'searchUtils' => new FakeSearchUtils(),
             'session' => new FakeSession(),
+            'statisticsUtils' => new StatisticsUtils(),
             'stravaUtils' => new FakeStravaUtils(),
             'symfonyUtils' => new FakeSymfonyUtils(),
             'telegramUtils' => new FakeTelegramUtils(),

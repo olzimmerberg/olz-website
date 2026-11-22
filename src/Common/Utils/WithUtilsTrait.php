@@ -17,6 +17,7 @@ trait WithUtilsTrait {
     use DbUtilsTrait;
     use DevDataUtilsTrait;
     use EmailUtilsTrait;
+    use EmbedUtilsTrait;
     use EntityManagerTrait;
     use EntityUtilsTrait;
     use EnvUtilsTrait;
@@ -33,6 +34,7 @@ trait WithUtilsTrait {
     use SearchUtilsTrait;
     use SessionTrait;
     use SolvFetcherTrait;
+    use StatisticsUtilsTrait;
     use StravaUtilsTrait;
     use SymfonyUtilsTrait;
     use TelegramUtilsTrait;

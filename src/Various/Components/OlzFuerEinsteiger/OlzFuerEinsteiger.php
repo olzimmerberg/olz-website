@@ -324,36 +324,10 @@ class OlzFuerEinsteiger extends OlzRootComponent {
 
     /** @param array{lightgallery?: string} $options */
     protected function getTile(string $img_name, array $options = []): string {
-        $data_href = $this->envUtils()->getDataHref();
-        $img = <<<ZZZZZZZZZZ
-            <picture>
-                <source
-                    srcset='
-                        {$data_href}img/fuer_einsteiger/thumb/{$img_name}@2x.jpg 2x,
-                        {$data_href}img/fuer_einsteiger/thumb/{$img_name}.jpg 1x
-                    '
-                    type='image/jpeg'
-                >
-                <img
-                    src='{$data_href}img/fuer_einsteiger/thumb/{$img_name}.jpg'
-                    alt=''
-                    class='tile'
-                />
-            </picture>
-            ZZZZZZZZZZ;
-        if (($options['lightgallery'] ?? '') === 'off') {
-            return $img;
-        }
-        return <<<ZZZZZZZZZZ
-            <span class='lightgallery'>
-                <a 
-                    href='{$data_href}img/fuer_einsteiger/img/{$img_name}.jpg'
-                    data-src='{$data_href}img/fuer_einsteiger/img/{$img_name}.jpg'
-                    aria-label='Bild vergrössern'
-                >
-                    {$img}
-                </a>
-            </span>
-            ZZZZZZZZZZ;
+        return $this->imageUtils()->getStaticImageTile(
+            'img/fuer_einsteiger',
+            $img_name,
+            ($options['lightgallery'] ?? '') !== 'off',
+        );
     }
 }

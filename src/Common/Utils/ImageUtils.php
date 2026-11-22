@@ -73,6 +73,40 @@ class ImageUtils {
             ZZZZZZZZZZ;
     }
 
+    public function getStaticImageTile(string $img_dir, string $img_name, bool $use_lightgallery = true): string {
+        $data_href = $this->envUtils()->getDataHref();
+        $img = <<<ZZZZZZZZZZ
+            <picture>
+                <source
+                    srcset='
+                        {$data_href}{$img_dir}/thumb/{$img_name}@2x.jpg 2x,
+                        {$data_href}{$img_dir}/thumb/{$img_name}.jpg 1x
+                    '
+                    type='image/jpeg'
+                >
+                <img
+                    src='{$data_href}{$img_dir}/thumb/{$img_name}.jpg'
+                    alt=''
+                    class='tile'
+                />
+            </picture>
+            ZZZZZZZZZZ;
+        if (!$use_lightgallery) {
+            return $img;
+        }
+        return <<<ZZZZZZZZZZ
+            <span class='lightgallery'>
+                <a 
+                    href='{$data_href}{$img_dir}/img/{$img_name}.jpg'
+                    data-src='{$data_href}{$img_dir}/img/{$img_name}.jpg'
+                    aria-label='Bild vergrössern'
+                >
+                    {$img}
+                </a>
+            </span>
+            ZZZZZZZZZZ;
+    }
+
     public function getThumbSize(int $size): int {
         $ndim = $size - 1;
         for ($i = 1; $i < 9 && ($ndim >> $i) > 0; $i++) {

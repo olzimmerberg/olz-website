@@ -713,6 +713,53 @@ a {
             right: 0;
         }
     }
+
+    .olz-embed-graph {
+        overflow-x: auto;
+    }
+
+    .olz-embed-todo {
+        background-color: #fff3cd;
+        border: 1px solid #cc9900;
+        border-radius: 4px;
+        color: #663c00;
+        margin: 10px 0;
+        padding: 8px 12px;
+    }
+
+    .olz-embed-error {
+        background-color: #ffdddd;
+        border: 1px solid #cc0000;
+        color: #990000;
+        padding: 2px 6px;
+    }
+
+    .olz-embed-photos table {
+        margin: 0 auto;
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .olz-embed-photos td {
+        padding: 4px;
+        vertical-align: middle;
+    }
+
+    .olz-embed-photos img {
+        border-radius: 3px;
+        height: auto;
+        width: 100%;
+    }
+
+    .olz-embed-ressort .role-assignees {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .olz-embed-ressort .assignee {
+        text-align: center;
+    }
 }
 
 .responsive-flex {

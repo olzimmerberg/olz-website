@@ -44,6 +44,7 @@ class HtmlUtils {
     }
 
     public function postprocess(string $html): string {
+        $html = $this->embedUtils()->replaceInHtml($html);
         return $this->replaceEmailAdresses($html);
     }
 

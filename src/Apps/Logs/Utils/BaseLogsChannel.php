@@ -95,8 +95,8 @@ abstract class BaseLogsChannel {
     /** @return array{version?: string, modified: int, start_date: ?string, lines: array<int>} */
     protected function getOrCreateIndex(LogFileInterface $log_file): array {
         $index_path = $log_file->getIndexPath();
-        if (is_file($index_path)) {
-            $index = $this->readIndexFile($index_path);
+        $index = is_file($index_path) ? $this->readIndexFile($index_path) : null;
+        if ($index !== null) {
             $version_matches = self::INDEX_FILE_VERSION === ($index['version'] ?? '1.0');
             $modified_matches = $log_file->modified() === $index['modified'];
             $is_cache_hit = $version_matches && $modified_matches;
@@ -104,7 +104,9 @@ abstract class BaseLogsChannel {
                 return $index;
             }
             $this->log()->debug("Obsolete existing index {$index_path}");
-            unlink($index_path);
+            // Do not unlink the stale index here: the replacement is written
+            // atomically (temp file + rename), so leaving the old (valid gzip)
+            // file in place avoids a window in which no index exists at all.
         }
         // cache miss
         $this->log()->debug("Create new index {$index_path}");
@@ -147,15 +149,40 @@ abstract class BaseLogsChannel {
         return $index;
     }
 
-    /** @return array{version?: string, modified: int, start_date: ?string, lines: array<int>} */
-    protected function readIndexFile(string $index_path): array {
+    /** @return ?array{version?: string, modified: int, start_date: ?string, lines: array<int>} */
+    protected function readIndexFile(string $index_path): ?array {
+        // A partially-written or corrupt index (e.g. from a concurrent write, or a
+        // file removed between the is_file() check and this read) must be treated as
+        // a cache miss rather than emitting PHP warnings.
+        set_error_handler(static fn (int $errno, string $errstr): bool => true);
+        try {
+            $contents = file_get_contents($index_path);
+            $decoded = $contents === false ? false : gzdecode($contents);
+        } finally {
+            restore_error_handler();
+        }
+        if ($decoded === false) {
+            return null;
+        }
+        $index = json_decode($decoded, true);
+        if (!is_array($index)) {
+            return null;
+        }
         // @phpstan-ignore-next-line
-        return json_decode(gzdecode(file_get_contents($index_path) ?: ''), true);
+        return $index;
     }
 
     /** @param array{version?: string, modified: int, start_date: ?string, lines: array<int>} $content */
     protected function writeIndexFile(string $index_path, array $content): void {
-        file_put_contents($index_path, gzencode(json_encode($content) ?: '{}'));
+        // Write to a unique temporary file in the same directory and then rename it
+        // into place atomically. This prevents concurrent readers from observing a
+        // partially-written (corrupt) index file.
+        $temporary_path = "{$index_path}.tmp.".getmypid().'.'.bin2hex(random_bytes(8));
+        file_put_contents($temporary_path, gzencode(json_encode($content) ?: '{}'));
+        if (!rename($temporary_path, $index_path)) {
+            @unlink($temporary_path);
+            throw new \Exception("Failed to atomically replace index file {$index_path}");
+        }
     }
 
     /** @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query */

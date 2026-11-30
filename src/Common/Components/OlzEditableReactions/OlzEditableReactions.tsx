@@ -19,6 +19,8 @@ interface OlzEditableReactionsProps {
 
 export const OlzEditableReactions = (props: OlzEditableReactionsProps): React.ReactElement => {
     const [reactions, setReactions] = React.useState<Array<OlzReaction> | null>(null);
+    const [animationTimeout, setAnimationTimeout] = React.useState<number | null>(null);
+    const [lastEmoji, setLastEmoji] = React.useState<string>('X');
 
     React.useEffect(() => {
         props.listFn().then((newReactions) => {
@@ -37,6 +39,13 @@ export const OlzEditableReactions = (props: OlzEditableReactionsProps): React.Re
                     reaction.userId !== userId || reaction.emoji !== emoji));
             } else {
                 setReactions([...reactions, result]);
+                if (animationTimeout) {
+                    window.clearTimeout(animationTimeout);
+                }
+                setLastEmoji(emoji);
+                setAnimationTimeout(window.setTimeout(() => {
+                    setAnimationTimeout(null);
+                }, 500));
             }
         } catch {
             // TODO: Check if it actually was an HTTP 403 error
@@ -211,11 +220,21 @@ export const OlzEditableReactions = (props: OlzEditableReactionsProps): React.Re
         </div>
     ) : null;
 
+    const animationClass = animationTimeout !== null ? 'shown' : 'hidden';
+    const reactionAnimation = (
+        <div className={`animation-overlay ${animationClass}`}>
+            <div className={`animation-emoji ${animationClass}`}>
+                {lastEmoji}
+            </div>
+        </div>
+    );
+
     return (
         <div className='olz-editable-reactions'>
             {myReactions}
             {childReactions}
             {allReactionsTable}
+            {reactionAnimation}
         </div>
     );
 };

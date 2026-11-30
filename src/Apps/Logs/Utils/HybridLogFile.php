@@ -7,7 +7,7 @@ use Olz\Common\Utils\WithUtilsTrait;
 class HybridLogFile implements LogFileInterface {
     use WithUtilsTrait;
 
-    protected ?LogFileInterface $plainLogFile;
+    protected ?LogFileInterface $plainLogFile = null;
 
     public function __construct(
         public string $gzPath,
@@ -100,32 +100,51 @@ class HybridLogFile implements LogFileInterface {
     protected function copyToGz(): void {
         $this->log()->debug("Optimize hybrid log file {$this->plainPath} -> {$this->gzPath}");
         $fp = fopen($this->plainPath, 'r');
-        $gzp = gzopen($this->gzPath, 'wb');
         $this->generalUtils()->checkNotBool($fp, 'fopen failed');
+        $temporary_path = $this->getTemporaryPath($this->gzPath);
+        $gzp = gzopen($temporary_path, 'wb');
         $this->generalUtils()->checkNotBool($gzp, 'gzopen failed');
         while ($buf = fread($fp, 1024)) {
             gzwrite($gzp, $buf, 1024);
         }
         fclose($fp);
         gzclose($gzp);
+        $this->moveIntoPlace($temporary_path, $this->gzPath);
     }
 
     protected function copyToPlain(): void {
         $this->log()->debug("Cache hybrid log file {$this->gzPath} -> {$this->plainPath}");
         $gzp = gzopen($this->gzPath, 'rb');
-        $fp = fopen($this->plainPath, 'w');
         $this->generalUtils()->checkNotBool($gzp, 'gzopen failed');
+        $temporary_path = $this->getTemporaryPath($this->plainPath);
+        $fp = fopen($temporary_path, 'w');
         $this->generalUtils()->checkNotBool($fp, 'fopen failed');
         while ($buf = gzread($gzp, 1024)) {
             fwrite($fp, $buf, 1024);
         }
         gzclose($gzp);
         fclose($fp);
+        $this->moveIntoPlace($temporary_path, $this->plainPath);
     }
 
     protected function deletePlain(): void {
         $this->log()->debug("Remove redundant hybrid log file {$this->plainPath}");
         unlink($this->plainPath);
+    }
+
+    /**
+     * Returns a unique temporary path in the same directory as `$path`, so that a
+     * `rename()` to `$path` is atomic (same filesystem).
+     */
+    protected function getTemporaryPath(string $path): string {
+        return "{$path}.tmp.".getmypid().'.'.bin2hex(random_bytes(8));
+    }
+
+    protected function moveIntoPlace(string $temporary_path, string $path): void {
+        if (!rename($temporary_path, $path)) {
+            @unlink($temporary_path);
+            throw new \Exception("Failed to atomically replace {$path}");
+        }
     }
 
     public function purge(): void {
@@ -162,8 +181,8 @@ class HybridLogFile implements LogFileInterface {
             return null;
         }
         return new self(
-            $deserialized['plainPath'],
             $deserialized['gzPath'],
+            $deserialized['plainPath'],
             $deserialized['indexPath'],
         );
     }

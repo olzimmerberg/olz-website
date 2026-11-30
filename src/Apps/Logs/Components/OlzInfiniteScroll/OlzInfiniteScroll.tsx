@@ -67,7 +67,7 @@ export const OlzInfiniteScroll = <Item, Query>(
                 if (query !== prevQuery) {
                     return; // Drop the result; it's already outdated!
                 }
-                setItems([...result.items, ...items]);
+                setItems((currentItems) => [...result.items, ...currentItems]);
                 setPrevQuery(result.prevQuery);
                 setTimeout(() => {
                     setIsPrevLoading(false);
@@ -95,7 +95,7 @@ export const OlzInfiniteScroll = <Item, Query>(
                 if (query !== nextQuery) {
                     return; // Drop the result; it's already outdated!
                 }
-                setItems([...items, ...result.items]);
+                setItems((currentItems) => [...currentItems, ...result.items]);
                 setNextQuery(result.nextQuery);
                 setTimeout(() => {
                     setIsNextLoading(false);

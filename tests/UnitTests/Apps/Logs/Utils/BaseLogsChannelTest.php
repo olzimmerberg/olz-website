@@ -49,6 +49,13 @@ class TestOnlyBaseLogsChannel extends BaseLogsChannel {
         $index_path = "{$realpath}.index.json.gz";
         return new PlainLogFile($realpath, $index_path);
     }
+
+    /**
+     * @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query
+     */
+    public function testOnlyIsLineMatching(string $line, array $query): bool {
+        return $this->isLineMatching($line, $query);
+    }
 }
 
 /**
@@ -104,5 +111,64 @@ final class BaseLogsChannelTest extends UnitTestCase {
         ], $result->lines);
         $this->assertNull($result->previous);
         $this->assertNull($result->next);
+    }
+
+    public function testIsLineMatchingMinLogLevel(): void {
+        $channel = new TestOnlyBaseLogsChannel();
+
+        $query = ['minLogLevel' => 'warning'];
+        $this->assertTrue($channel->testOnlyIsLineMatching('[2020-03-13 12:00:00] OlzEndpoint.WARNING: x', $query));
+        $this->assertTrue($channel->testOnlyIsLineMatching('[2020-03-13 12:00:00] OlzEndpoint.ERROR: x', $query));
+        $this->assertTrue($channel->testOnlyIsLineMatching('[2020-03-13 12:00:00] OlzEndpoint.CRITICAL: x', $query));
+        $this->assertFalse($channel->testOnlyIsLineMatching('[2020-03-13 12:00:00] OlzEndpoint.INFO: x', $query));
+        $this->assertFalse($channel->testOnlyIsLineMatching('[2020-03-13 12:00:00] OlzEndpoint.DEBUG: x', $query));
+        // An unknown level is treated as "no filter".
+        $this->assertTrue($channel->testOnlyIsLineMatching('[2020-03-13 12:00:00] OlzEndpoint.INFO: x', ['minLogLevel' => 'nonsense']));
+    }
+
+    public function testIsLineMatchingTextSearch(): void {
+        $channel = new TestOnlyBaseLogsChannel();
+
+        $this->assertTrue($channel->testOnlyIsLineMatching('Hello World', ['textSearch' => 'hello']));
+        $this->assertTrue($channel->testOnlyIsLineMatching('Hello World', ['textSearch' => 'WORLD']));
+        $this->assertFalse($channel->testOnlyIsLineMatching('Hello World', ['textSearch' => 'nope']));
+        // Regex-special characters are matched literally.
+        $this->assertTrue($channel->testOnlyIsLineMatching('a.b', ['textSearch' => 'a.b']));
+        $this->assertFalse($channel->testOnlyIsLineMatching('axb', ['textSearch' => 'a.b']));
+    }
+
+    public function testContinueReadingInvalidMode(): void {
+        $channel = new TestOnlyBaseLogsChannel();
+        $location = new LineLocation(new PlainLogFile('fake-path', 'fake-index-path'), 0, 0);
+
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Mode must be 'previous' or 'next'");
+        $channel->continueReading($location, 'sideways', []);
+    }
+
+    public function testCorruptIndexIsRebuilt(): void {
+        $channel = new TestOnlyBaseLogsChannel();
+        mkdir(__DIR__.'/../../../tmp/private/logs/');
+        file_put_contents(__DIR__.'/../../../tmp/private/logs/fake-before.log', "[2020-03-12 12:00:00] before line\n");
+        file_put_contents(__DIR__.'/../../../tmp/private/logs/fake.log', "[2020-03-13 12:00:00] target line\n");
+        file_put_contents(__DIR__.'/../../../tmp/private/logs/fake-after.log', "[2020-03-14 12:00:00] after line\n");
+        $realpath = realpath(__DIR__.'/../../../tmp/private/logs/fake.log');
+        assert($realpath);
+        // Write a corrupt (non-gzip) index file.
+        file_put_contents("{$realpath}.index.json.gz", 'this is not a valid gzip index');
+
+        $result = $channel->readAroundDateTime(new \DateTime('2020-03-13 18:30:00'), [
+            'targetDate' => '2020-03-13 18:30:00',
+            'firstDate' => null,
+            'lastDate' => null,
+            'minLogLevel' => null,
+            'textSearch' => null,
+            'pageToken' => null,
+        ]);
+
+        // Reading must succeed despite the corrupt index (it is rebuilt).
+        $this->assertContains("[2020-03-13 12:00:00] target line\n", $result->lines);
+        // The corrupt index must have been replaced by a valid gzip index.
+        $this->assertNotFalse(gzdecode(file_get_contents("{$realpath}.index.json.gz") ?: ''));
     }
 }

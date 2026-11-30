@@ -81,26 +81,33 @@
         }
     }
 
-    .sub-termine {
-        display: flex;
-        gap: 8px;
-        margin: 8px 0 0 98px;
-
-        .sub-termin {
-            flex: 1 1 0;
-            border: 1px solid #aaa;
-            border-radius: 3px;
-            padding: 2px 4px;
-            font-weight: bold;
-
-            &.more {
-                flex: 0 0 50px;
-            }
-        }
-    }
-
     .image-container img {
         border: 0;
         border-radius: 3px;
+    }
+}
+
+.olz-termine-list-item-sub-termine {
+    display: flex;
+    gap: 8px;
+    margin: 2px 0 8px 104px;
+
+    .sub-termin {
+        color: #000;
+        flex: 1 1 0;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        padding: 2px 4px;
+        font-weight: bold;
+        pointer-events: all;
+
+        &:hover {
+            background-color: colors.$banner-bg;
+            text-decoration: none;
+        }
+
+        &.more {
+            flex: 0 0 50px;
+        }
     }
 }

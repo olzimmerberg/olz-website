@@ -254,7 +254,7 @@ a {
 }
 
 .auth-section {
-    background-color: rgba(#42f, 0.2);
+    background-color: rgba(#42f, 0.1);
     border-top: 3px solid #42f;
     border-bottom: 3px solid #42f;
     border-radius: 3px;
@@ -426,6 +426,15 @@ a {
     padding: 0 6px 0 19px;
     background-image: url('../../../../assets/icns/link_null_16.svg');
 
+    &[href$='.html'], &[href*='.html?'],
+    &[href$='.htm'], &[href*='.htm?'] {
+        background-image: url('../../../../assets/icns/link_html_16.svg');
+
+        &:hover {
+            filter: brightness(0.75);
+        }
+    }
+
     &[href^='#'], &[href^='/'], &[href^='https://olzimmerberg.ch'], &[href^='https://www.olzimmerberg.ch'] {
         background-image: url('../../../../assets/icns/link_internal_16.svg');
 
@@ -500,15 +509,6 @@ a {
     &[href$='.vcf'], &[href*='.vcf?'],
     &[href$='.xml'], &[href*='.xml?'] {
         background-image: url('../../../../assets/icns/link_txt_16.svg');
-
-        &:hover {
-            filter: brightness(0.75);
-        }
-    }
-
-    &[href$='.html'], &[href*='.html?'],
-    &[href$='.htm'], &[href*='.htm?'] {
-        background-image: url('../../../../assets/icns/link_html_16.svg');
 
         &:hover {
             filter: brightness(0.75);

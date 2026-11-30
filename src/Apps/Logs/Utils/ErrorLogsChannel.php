@@ -36,15 +36,14 @@ class ErrorLogsChannel extends LogrotateLogsChannel {
         $log_name = 'error_log';
         $syslog_path = $this->envUtils()->getSyslogPath();
         $esc_syslog_path = preg_quote($syslog_path, '/');
-        $pattern = "/^{$esc_syslog_path}{$log_name}($|\\.(\\d+)$)/";
+        $pattern = "/^{$esc_syslog_path}{$log_name}(?:\\.(\\d+))?(?:\\.gz)?$/";
         $res = preg_match($pattern, $file_path, $matches);
         if (!$res) {
             throw new \Exception("Not an OLZ Log file path: {$file_path}");
         }
-        if ($matches[1] === '') {
-            return 0;
-        }
-        $index = intval($matches[2]) + 1;
+        // Inverse of getLogFileForIndex: `error_log` → 0, `error_log.N` → N.
+        // The optional `.gz` suffix is accepted for compressed (hybrid) log files.
+        $index = intval($matches[1] ?? '0');
         if ($index < 0) {
             throw new \Exception("Index is below 0. This should never happen, due to the regex.");
         }

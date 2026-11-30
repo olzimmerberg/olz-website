@@ -6,6 +6,7 @@ namespace Olz\Tests\UnitTests\Apps\Logs\Endpoints;
 
 use Olz\Apps\Logs\Endpoints\GetLogsEndpoint;
 use Olz\Apps\Logs\Utils\BaseLogsChannel;
+use Olz\Apps\Logs\Utils\HybridLogFile;
 use Olz\Apps\Logs\Utils\LineLocation;
 use Olz\Apps\Logs\Utils\PlainLogFile;
 use Olz\Common\Utils\WithUtilsCache;
@@ -223,5 +224,112 @@ final class GetLogsEndpointTest extends UnitTestCase {
         $this->assertSame(321, $result['lineLocation']->lineNumber);
         $this->assertSame(-1, $result['lineLocation']->comparison);
         $this->assertSame('next', $result['mode']);
+    }
+
+    public function testGetLogsEndpointHybridPageTokenRoundTrip(): void {
+        $endpoint = new TestOnlyGetLogsEndpoint();
+        $log_file = new HybridLogFile('/a/log.gz', '/a/log', '/a/log.index.json.gz');
+        $line_location = new LineLocation($log_file, 7, -1);
+
+        $serialized = $endpoint->testOnlySerializePageToken($line_location, 'previous');
+        $this->assertNotNull($serialized);
+        $deserialized = $endpoint->testOnlyDeserializePageToken($serialized);
+
+        // The gz/plain paths must survive the round-trip (they used to be swapped).
+        $this->assertSame('/a/log.gz', $deserialized['lineLocation']->logFile->getPath());
+        $this->assertSame('/a/log.index.json.gz', $deserialized['lineLocation']->logFile->getIndexPath());
+        $this->assertSame(7, $deserialized['lineLocation']->lineNumber);
+        $this->assertSame(-1, $deserialized['lineLocation']->comparison);
+        $this->assertSame('previous', $deserialized['mode']);
+    }
+
+    public function testGetLogsEndpointChannelNotFound(): void {
+        WithUtilsCache::get('authUtils')->has_permission_by_query = ['all' => true];
+        WithUtilsCache::get('authUtils')->current_user = FakeUser::adminUser();
+        $endpoint = new GetLogsEndpoint();
+        $endpoint->setup();
+
+        try {
+            $endpoint->call([
+                'query' => [
+                    'channel' => 'does-not-exist',
+                    'targetDate' => '2020-03-13 12:00:00',
+                    'firstDate' => null,
+                    'lastDate' => null,
+                    'minLogLevel' => null,
+                    'textSearch' => null,
+                    'pageToken' => null,
+                ],
+            ]);
+            $this->fail('Exception expected.');
+        } catch (HttpError $httperr) {
+            $this->assertSame('Channel not found', $httperr->getMessage());
+        }
+    }
+
+    public function testGetLogsEndpointMissingTargetDateOrPageToken(): void {
+        WithUtilsCache::get('authUtils')->has_permission_by_query = ['all' => true];
+        WithUtilsCache::get('authUtils')->current_user = FakeUser::adminUser();
+        $endpoint = new GetLogsEndpoint();
+        $endpoint->setup();
+
+        try {
+            $endpoint->call([
+                'query' => [
+                    'channel' => 'olz-logs',
+                    'targetDate' => null,
+                    'firstDate' => null,
+                    'lastDate' => null,
+                    'minLogLevel' => null,
+                    'textSearch' => null,
+                    'pageToken' => null,
+                ],
+            ]);
+            $this->fail('Exception expected.');
+        } catch (HttpError $httperr) {
+            $this->assertSame('Need to provide targetDate or pageToken', $httperr->getMessage());
+        }
+    }
+
+    public function testGetLogsEndpointFiltersByMinLogLevelAndTextSearch(): void {
+        WithUtilsCache::get('authUtils')->has_permission_by_query = ['all' => true];
+        WithUtilsCache::get('authUtils')->current_user = FakeUser::adminUser();
+        $endpoint = new GetLogsEndpoint();
+        $endpoint->setup();
+
+        mkdir(__DIR__.'/../../../tmp/private/logs/', 0o777, true);
+        $warning = "[2020-03-13 10:00:00] OlzEndpoint.WARNING foo warning\n";
+        $info = "[2020-03-13 11:00:00] OlzEndpoint.INFO bar info\n";
+        $error = "[2020-03-13 12:00:00] OlzEndpoint.ERROR foo error\n";
+        file_put_contents(
+            __DIR__.'/../../../tmp/private/logs/merged-2020-03-13.log',
+            "{$warning}{$info}{$error}",
+        );
+
+        $by_level = $endpoint->call(['query' => [
+            'channel' => 'olz-logs',
+            'targetDate' => '2020-03-13 12:00:00',
+            'firstDate' => null,
+            'lastDate' => null,
+            'minLogLevel' => 'error',
+            'textSearch' => null,
+            'pageToken' => null,
+        ]]);
+        $this->assertContains($error, $by_level['content']);
+        $this->assertNotContains($info, $by_level['content']);
+        $this->assertNotContains($warning, $by_level['content']);
+
+        $by_text = $endpoint->call(['query' => [
+            'channel' => 'olz-logs',
+            'targetDate' => '2020-03-13 12:00:00',
+            'firstDate' => null,
+            'lastDate' => null,
+            'minLogLevel' => null,
+            'textSearch' => 'foo',
+            'pageToken' => null,
+        ]]);
+        $this->assertContains($warning, $by_text['content']);
+        $this->assertContains($error, $by_text['content']);
+        $this->assertNotContains($info, $by_text['content']);
     }
 }

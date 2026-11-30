@@ -41,7 +41,7 @@ const elementFromHash = (
         value,
         (newValue: string) => {
             setValue(newValue);
-            const arr = deserializeHash(hash) ?? ['', '', '', ''];
+            const arr = deserializeHash(window.location.hash) ?? ['', '', '', ''];
             arr[index] = newValue;
             setHash(serializeHash(arr[0], arr[1], arr[2], arr[3]));
         },

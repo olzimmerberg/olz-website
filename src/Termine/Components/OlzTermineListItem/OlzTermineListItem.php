@@ -87,14 +87,15 @@ class OlzTermineListItem extends OlzComponent {
             )];
             $num_sub_termine = count($sub_termine);
             if ($num_sub_termine > 0) {
-                $sub_out .= "<div class='sub-termine'>";
+                $sub_out .= "<div class='olz-termine-list-item-sub-termine'>";
                 for ($i = 0; $i < $num_sub_termine && $i < 3; $i++) {
                     $sub_termin = $sub_termine[$i];
+                    $sub_link = "{$code_href}termine/{$sub_termin->getId()}";
                     $sub_out .= <<<ZZZZZZZZZZ
-                        <div class='sub-termin'>
+                        <a href='{$sub_link}' class='sub-termin'>
                             <img src="{$code_href}assets/icns/termine_type_all_20.svg" alt="Termine" class="text-icon">
                             {$sub_termin->getTitle()}
-                        </div>
+                        </a>
                         ZZZZZZZZZZ;
                 }
                 $num_more = $num_sub_termine - 3;
@@ -139,10 +140,8 @@ class OlzTermineListItem extends OlzComponent {
                         {$image}
                     </div>
                 </div>
-                <div class='sub'>
-                    {$sub_out}
-                </div>
             </div>
+            {$sub_out}
             ZZZZZZZZZZ;
         return $out;
     }

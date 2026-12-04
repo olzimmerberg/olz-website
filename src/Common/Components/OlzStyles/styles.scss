@@ -647,6 +647,72 @@ a {
             background-color: rgba(#00f, 0.25);
         }
     }
+
+    .fotos {
+        background-color: #888;
+        border-radius: 3px;
+        margin: 10px 0;
+        display: flex;
+        justify-content: center;
+        overflow-x: hidden;
+
+        * {
+            padding: 0;
+        }
+
+        img {
+            height: 150px;
+            width: auto;
+            padding: 0;
+            border-radius: 0;
+        }
+    }
+
+    .foto-matrix {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        border-radius: 3px;
+        overflow: hidden;
+        float: left;
+        margin-right: 10px;
+
+        * {
+            padding: 0;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        > :nth-child(1) {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        > :nth-child(2) {
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+
+        > :nth-child(3) {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        > :nth-child(4) {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+    }
 }
 
 .responsive-flex {

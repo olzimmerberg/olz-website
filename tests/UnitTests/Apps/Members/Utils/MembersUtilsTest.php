@@ -151,6 +151,11 @@ final class MembersUtilsTest extends UnitTestCase {
         $user->setStreet(null);
         $user->setPostalCode(null);
         $user->setCity(null);
+        $user->setGender(null);
+        $user->setBirthdate(null);
+        $user->setSolvNumber(null);
+        $user->setSiCardNumber(null);
+        $user->setEmail(null);
         $user->setJoinedOn(null);
         $user->setLeftOn(null);
         $member = new Member();
@@ -169,5 +174,171 @@ final class MembersUtilsTest extends UnitTestCase {
             'INFO Field Vorname was updated.',
             'INFO Field Benutzer-Id was updated.',
         ], $this->getLogs());
+    }
+
+    private function makeUser(): User {
+        $user = new User();
+        $user->setId(1);
+        $user->setUsername('user');
+        $user->setFirstName('First');
+        $user->setLastName('Last');
+        $user->setStreet(null);
+        $user->setPostalCode(null);
+        $user->setCity(null);
+        $user->setGender(null);
+        $user->setBirthdate(null);
+        $user->setSolvNumber(null);
+        $user->setSiCardNumber(null);
+        $user->setEmail(null);
+        $user->setJoinedOn(null);
+        $user->setLeftOn(null);
+        return $user;
+    }
+
+    /** @param array<string, string> $data */
+    private function makeMemberForUser(User $user, array $data): Member {
+        $member = new Member();
+        $member->setIdent('1000001');
+        $member->setUser($user);
+        $member->setData(json_encode($data) ?: '');
+        $member->setUpdates(null);
+        return $member;
+    }
+
+    /** @return array<string, string> */
+    private function getUpdates(Member $member): array {
+        $decoded = json_decode($member->getUpdates() ?? 'null', true);
+        return is_array($decoded) ? $decoded : [];
+    }
+
+    public function testUpdateGender(): void {
+        $utils = new MembersUtils();
+        /** @var array<array{0: ?string, 1: string}> $cases */
+        $cases = [['M', 'männlich'], ['F', 'weiblich'], ['O', ''], [null, '']];
+        foreach ($cases as [$gender, $expected]) {
+            $user = $this->makeUser();
+            $user->setGender($gender);
+            $member = $this->makeMemberForUser($user, []);
+            $utils->update($member, $user);
+            $updates = $this->getUpdates($member);
+            if ($expected === '') {
+                $this->assertArrayNotHasKey('Geschlecht', $updates);
+            } else {
+                $this->assertSame($expected, $updates['Geschlecht']);
+            }
+        }
+    }
+
+    public function testUpdateBirthdate(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $user->setBirthdate(new \DateTime('2000-01-31'));
+        $member = $this->makeMemberForUser($user, []);
+        $utils->update($member, $user);
+        $updates = $this->getUpdates($member);
+        $this->assertSame('31.01.2000', $updates['Geburtsdatum']);
+        $this->assertSame('2000', $updates['Geburtsjahr']);
+        $this->assertStringContainsString(
+            "[2020-03-13 19:30] Geburtsdatum: \"\" -> \"31.01.2000\"\n",
+            $updates['Bemerkungen'] ?? ''
+        );
+        $this->assertStringContainsString(
+            "[2020-03-13 19:30] Geburtsjahr: \"\" -> \"2000\"",
+            $updates['Bemerkungen'] ?? ''
+        );
+    }
+
+    public function testUpdateSolvNumberAndSiCardNumber(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $user->setSolvNumber('AD1ADA');
+        $user->setSiCardNumber('1234567');
+        $member = $this->makeMemberForUser($user, []);
+        $utils->update($member, $user);
+        $updates = $this->getUpdates($member);
+        $this->assertSame('AD1ADA', $updates['SOLV NR']);
+        $this->assertSame('1234567', $updates['Badge Nummer']);
+    }
+
+    public function testUpdateEmailLeavesAlternativeUntouched(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $user->setEmail('new@example.com');
+        $member = $this->makeMemberForUser($user, [
+            'E-Mail' => 'old@example.com',
+            'E-Mail Alternativ' => 'alt@example.com',
+        ]);
+        $utils->update($member, $user);
+        $updates = $this->getUpdates($member);
+        $this->assertSame('new@example.com', $updates['E-Mail']);
+        $this->assertArrayNotHasKey('E-Mail Alternativ', $updates);
+        $this->assertStringContainsString(
+            '[2020-03-13 19:30] E-Mail: "old@example.com" -> "new@example.com"',
+            $updates['Bemerkungen'] ?? ''
+        );
+    }
+
+    public function testUpdateEmailDoesNotSyncIfUnchangedOrEmpty(): void {
+        $utils = new MembersUtils();
+
+        $user = $this->makeUser();
+        $user->setEmail('same@example.com');
+        $member = $this->makeMemberForUser($user, ['E-Mail' => 'same@example.com']);
+        $utils->update($member, $user);
+        $this->assertArrayNotHasKey('E-Mail', $this->getUpdates($member));
+
+        $user_empty = $this->makeUser();
+        $user_empty->setEmail('');
+        $member_empty = $this->makeMemberForUser($user_empty, ['E-Mail' => 'old@example.com']);
+        $utils->update($member_empty, $user_empty);
+        $this->assertArrayNotHasKey('E-Mail', $this->getUpdates($member_empty));
+    }
+
+    public function testUpdateAuditTrailIsIdempotent(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $user->setEmail('new@example.com');
+        $member = $this->makeMemberForUser($user, ['E-Mail' => 'old@example.com']);
+        $utils->update($member, $user);
+        $first = $this->getUpdates($member);
+        $utils->update($member, $user);
+        $second = $this->getUpdates($member);
+        $this->assertSame($first, $second);
+        $this->assertSame(
+            1,
+            substr_count($second['Bemerkungen'] ?? '', 'E-Mail: "old@example.com" -> "new@example.com"')
+        );
+    }
+
+    public function testUpdateAuditTrailAppendsToExistingBemerkungen(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $user->setEmail('new@example.com');
+        $member = $this->makeMemberForUser($user, [
+            'E-Mail' => 'old@example.com',
+            'Bemerkungen' => "Die spinnen,\ndie Römer",
+        ]);
+        $utils->update($member, $user);
+        $updates = $this->getUpdates($member);
+        $this->assertStringStartsWith("Die spinnen,\ndie Römer\n", $updates['Bemerkungen'] ?? '');
+        $this->assertStringContainsString(
+            '[2020-03-13 19:30] E-Mail: "old@example.com" -> "new@example.com"',
+            $updates['Bemerkungen'] ?? ''
+        );
+    }
+
+    public function testUpdateClearsUpdatesWhenEverythingIsApplied(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $user->setEmail('new@example.com');
+        $member = $this->makeMemberForUser($user, [
+            'Nachname' => 'Last',
+            'Vorname' => 'First',
+            'Benutzer-Id' => 'user',
+            'E-Mail' => 'new@example.com',
+            'Bemerkungen' => '[2020-03-13 19:30] E-Mail: "old@example.com" -> "new@example.com"',
+        ]);
+        $utils->update($member, $user);
+        $this->assertNull($member->getUpdates());
     }
 }

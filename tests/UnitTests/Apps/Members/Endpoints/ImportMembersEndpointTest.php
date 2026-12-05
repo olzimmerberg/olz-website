@@ -64,6 +64,25 @@ final class ImportMembersEndpointTest extends UnitTestCase {
                         'Adresse' => ['old' => '', 'new' => 'Data Hwy. 42'],
                         'PLZ' => ['old' => '', 'new' => '19216811'],
                         'Ort' => ['old' => '', 'new' => 'Test'],
+                        'Geschlecht' => ['old' => '', 'new' => 'männlich'],
+                        'Geburtsdatum' => ['old' => '', 'new' => '13.03.2020'],
+                        'Geburtsjahr' => ['old' => '', 'new' => '2020'],
+                        'SOLV NR' => ['old' => '', 'new' => '000ADM'],
+                        'Badge Nummer' => ['old' => '', 'new' => '127001'],
+                        'E-Mail' => ['old' => '', 'new' => 'maximal-user@staging.olzimmerberg.ch'],
+                        'Bemerkungen' => [
+                            'old' => '',
+                            'new' => "[2020-03-13 19:30] Vorname: \"Max\" -> \"Maximal\"\n"
+                                .'[2020-03-13 19:30] Adresse: "" -> "Data Hwy. 42"'."\n"
+                                .'[2020-03-13 19:30] PLZ: "" -> "19216811"'."\n"
+                                .'[2020-03-13 19:30] Ort: "" -> "Test"'."\n"
+                                .'[2020-03-13 19:30] Geschlecht: "" -> "männlich"'."\n"
+                                .'[2020-03-13 19:30] Geburtsdatum: "" -> "13.03.2020"'."\n"
+                                .'[2020-03-13 19:30] Geburtsjahr: "" -> "2020"'."\n"
+                                .'[2020-03-13 19:30] SOLV NR: "" -> "000ADM"'."\n"
+                                .'[2020-03-13 19:30] Badge Nummer: "" -> "127001"'."\n"
+                                .'[2020-03-13 19:30] E-Mail: "" -> "maximal-user@staging.olzimmerberg.ch"',
+                        ],
                     ],
                 ],
                 [
@@ -87,6 +106,12 @@ final class ImportMembersEndpointTest extends UnitTestCase {
             "INFO Field Adresse was updated.",
             "INFO Field PLZ was updated.",
             "INFO Field Ort was updated.",
+            "INFO Field Geschlecht was updated.",
+            "INFO Field Geburtsdatum was updated.",
+            "INFO Field Geburtsjahr was updated.",
+            "INFO Field SOLV NR was updated.",
+            "INFO Field Badge Nummer was updated.",
+            "INFO Field E-Mail was updated.",
             "INFO Valid user response",
         ], $this->getLogs());
 

@@ -194,22 +194,52 @@ class MembersUtils {
         }
         $member_data = $this->getMemberData($member);
         $this->updateUserMembershipDates($user, $member_data);
-        $user_data = $this->getUserData($user);
+        $changes = $this->getChanges($user, $member_data);
         $update = [];
-        foreach ($user_data as $key => $user_value) {
-            $member_value = $member_data[$key] ?? '';
-            if ($member_value !== $user_value && $user_value !== '') {
-                $this->log()->info("Field {$key} was updated.");
-                $update[$key] = $user_value;
-            }
+        foreach ($changes as $key => $change) {
+            $this->log()->info("Field {$key} was updated.");
+            $update[$key] = $change['new'];
         }
         if ($update) {
+            $update['Bemerkungen'] = $this->buildAuditNotes($member_data['Bemerkungen'] ?? '', $changes);
             $enc_update = json_encode($update);
             $this->generalUtils()->checkNotFalse($enc_update, 'JSON encode failed');
             $member->setUpdates($enc_update);
         } else {
             $member->setUpdates(null);
         }
+    }
+
+    /**
+     * All detected differences between the OLZ user account and the external (Clubdesk) data.
+     *
+     * @param array<string, string> $member_data
+     *
+     * @return array<string, array{old: string, new: string}>
+     */
+    protected function getChanges(User $user, array $member_data): array {
+        $changes = [];
+        foreach ($this->getUserData($user) as $key => $new_value) {
+            $old_value = $member_data[$key] ?? '';
+            if ($old_value !== $new_value && $new_value !== '') {
+                $changes[$key] = ['old' => $old_value, 'new' => $new_value];
+            }
+        }
+        return $changes;
+    }
+
+    /**
+     * Appends a human-readable audit trail entry for each change to the existing "Bemerkungen".
+     *
+     * @param array<string, array{old: string, new: string}> $changes
+     */
+    protected function buildAuditNotes(string $base_bemerkungen, array $changes): string {
+        $notes = $base_bemerkungen !== '' ? [$base_bemerkungen] : [];
+        $timestamp = $this->dateUtils()->getCurrentDateInFormat('Y-m-d H:i');
+        foreach ($changes as $key => $change) {
+            $notes[] = "[{$timestamp}] {$key}: \"{$change['old']}\" -> \"{$change['new']}\"";
+        }
+        return implode("\n", $notes);
     }
 
     /**
@@ -264,13 +294,15 @@ class MembersUtils {
             'PLZ' => $user->getPostalCode() ?? '',
             'Ort' => $user->getCity() ?? '',
             'Benutzer-Id' => $user->getUsername(),
-            // 'Land' => $user->getCountryCode() ?? '',
-            // 'E-Mail' => $user->getEmail() ?? '',
-            // 'Geschlecht' => $user->getGender() ?? '',
-            // 'Geburtsdatum' => $user->getBirthdate()?->format('Y-m-d') ?? '',
-            // 'SOLV NR' => $user->getSolvNumber() ?? '',
-            // 'Badge Nummer' => $user->getSiCardNumber() ?? '',
-            // 'Rechnungsversand' => 'E-Mail', // All online accounts get invoices by email
+            'Geschlecht' => $this->getClubdeskGender($user->getGender()),
+            'Geburtsdatum' => $user->getBirthdate()?->format('d.m.Y') ?? '',
+            'Geburtsjahr' => $user->getBirthdate()?->format('Y') ?? '',
+            'SOLV NR' => $user->getSolvNumber() ?? '',
+            'Badge Nummer' => $user->getSiCardNumber() ?? '',
+            'E-Mail' => $user->getEmail() ?? '',
+            // Not synced: 'Land' => $user->getCountryCode() ?? '', // German name in Clubdesk vs. ISO code here
+            // Not synced: 'E-Mail Alternativ', // Left untouched; changes are recorded in "Bemerkungen"
+            // Not synced: 'Rechnungsversand' => 'E-Mail', // All online accounts get invoices by email
 
             // TODO: Think about the other fields:
             // "Telefon Privat" => $user->getPhone(),
@@ -296,5 +328,13 @@ class MembersUtils {
             // "Werbegrund"
             // "Geburtsjahr"
         ];
+    }
+
+    protected function getClubdeskGender(?string $gender): string {
+        return match ($gender) {
+            'M' => 'männlich',
+            'F' => 'weiblich',
+            default => '',
+        };
     }
 }

@@ -74,23 +74,21 @@ final class AppMembersTest extends SystemTestCase {
             Adresse: "" ➡️ "Administratorweg 1234"
             PLZ: "" ➡️ "8134"
             Ort: "" ➡️ "Admiswil"
-            Geburtsdatum: "" ➡️ "01.01.1970"
             Geburtsjahr: "" ➡️ "1970"
             SOLV NR: "" ➡️ "AD1ADA"
             Badge Nummer: "" ➡️ "1234567"
-            Bemerkungen: "" ➡️ "[2020-08-15 16:51] Nachname: "Admin" -> "Admin 🤣" [2020-08-15 16:51] Vorname: "Armin" -> "Armin 😂" [2020-08-15 16:51] Adresse: "" -> "Administratorweg 1234" [2020-08-15 16:51] PLZ: "" -> "8134" [2020-08-15 16:51] Ort: "" -> "Admiswil" [2020-08-15 16:51] Geburtsdatum: "" -> "01.01.1970" [2020-08-15 16:51] Geburtsjahr: "" -> "1970" [2020-08-15 16:51] SOLV NR: "" -> "AD1ADA" [2020-08-15 16:51] Badge Nummer: "" -> "1234567""
+            Bemerkungen: "" ➡️ "[2020-08-15 16:51] Nachname: "Admin" -> "Admin 🤣" [2020-08-15 16:51] Vorname: "Armin" -> "Armin 😂" [2020-08-15 16:51] Adresse: "" -> "Administratorweg 1234" [2020-08-15 16:51] PLZ: "" -> "8134" [2020-08-15 16:51] Ort: "" -> "Admiswil" [2020-08-15 16:51] Geburtsjahr: "" -> "1970" [2020-08-15 16:51] SOLV NR: "" -> "AD1ADA" [2020-08-15 16:51] Badge Nummer: "" -> "1234567""
             ZZZZZZZZZZ, $this->filter('#member-table #row-0 .updates')->getText());
         $this->assertSame(<<<'ZZZZZZZZZZ'
             Adresse: "" ➡️ "Vorstandgasse 9"
             PLZ: "" ➡️ "5200"
             Ort: "" ➡️ "Vorstadt"
             Geschlecht: "" ➡️ "männlich"
-            Geburtsdatum: "" ➡️ "13.01.2006"
             Geburtsjahr: "" ➡️ "2006"
             SOLV NR: "" ➡️ "VO0VOV"
             Badge Nummer: "" ➡️ "7270270"
             E-Mail: "" ➡️ "vorstand@staging.olzimmerberg.ch"
-            Bemerkungen: "" ➡️ "[2020-08-15 16:51] Adresse: "" -> "Vorstandgasse 9" [2020-08-15 16:51] PLZ: "" -> "5200" [2020-08-15 16:51] Ort: "" -> "Vorstadt" [2020-08-15 16:51] Geschlecht: "" -> "männlich" [2020-08-15 16:51] Geburtsdatum: "" -> "13.01.2006" [2020-08-15 16:51] Geburtsjahr: "" -> "2006" [2020-08-15 16:51] SOLV NR: "" -> "VO0VOV" [2020-08-15 16:51] Badge Nummer: "" -> "7270270" [2020-08-15 16:51] E-Mail: "" -> "vorstand@staging.olzimmerberg.ch""
+            Bemerkungen: "" ➡️ "[2020-08-15 16:51] Adresse: "" -> "Vorstandgasse 9" [2020-08-15 16:51] PLZ: "" -> "5200" [2020-08-15 16:51] Ort: "" -> "Vorstadt" [2020-08-15 16:51] Geschlecht: "" -> "männlich" [2020-08-15 16:51] Geburtsjahr: "" -> "2006" [2020-08-15 16:51] SOLV NR: "" -> "VO0VOV" [2020-08-15 16:51] Badge Nummer: "" -> "7270270" [2020-08-15 16:51] E-Mail: "" -> "vorstand@staging.olzimmerberg.ch""
             ZZZZZZZZZZ, $this->filter('#member-table #row-1 .updates')->getText());
         $this->assertSame(<<<'ZZZZZZZZZZ'
             Benutzer-Id: "kartenverkauf" ➡️ "karten"
@@ -134,7 +132,6 @@ final class AppMembersTest extends SystemTestCase {
             'Ort' => 'Admiswil',
             'Benutzer-Id' => 'admin',
             'Geschlecht' => '',
-            'Geburtsdatum' => '01.01.1970',
             'Geburtsjahr' => '1970',
             'SOLV NR' => 'AD1ADA',
             'Badge Nummer' => '1234567',
@@ -145,7 +142,6 @@ final class AppMembersTest extends SystemTestCase {
                 '[2020-08-15 16:51] Adresse: "" -> "Administratorweg 1234"',
                 '[2020-08-15 16:51] PLZ: "" -> "8134"',
                 '[2020-08-15 16:51] Ort: "" -> "Admiswil"',
-                '[2020-08-15 16:51] Geburtsdatum: "" -> "01.01.1970"',
                 '[2020-08-15 16:51] Geburtsjahr: "" -> "1970"',
                 '[2020-08-15 16:51] SOLV NR: "" -> "AD1ADA"',
                 '[2020-08-15 16:51] Badge Nummer: "" -> "1234567"',
@@ -159,7 +155,6 @@ final class AppMembersTest extends SystemTestCase {
             'Ort' => 'Vorstadt',
             'Benutzer-Id' => 'vorstand',
             'Geschlecht' => 'männlich',
-            'Geburtsdatum' => '13.01.2006',
             'Geburtsjahr' => '2006',
             'SOLV NR' => 'VO0VOV',
             'Badge Nummer' => '7270270',
@@ -169,7 +164,6 @@ final class AppMembersTest extends SystemTestCase {
                 '[2020-08-15 16:51] PLZ: "" -> "5200"',
                 '[2020-08-15 16:51] Ort: "" -> "Vorstadt"',
                 '[2020-08-15 16:51] Geschlecht: "" -> "männlich"',
-                '[2020-08-15 16:51] Geburtsdatum: "" -> "13.01.2006"',
                 '[2020-08-15 16:51] Geburtsjahr: "" -> "2006"',
                 '[2020-08-15 16:51] SOLV NR: "" -> "VO0VOV"',
                 '[2020-08-15 16:51] Badge Nummer: "" -> "7270270"',
@@ -184,7 +178,6 @@ final class AppMembersTest extends SystemTestCase {
             'Ort' => '',
             'Benutzer-Id' => 'karten',
             'Geschlecht' => '',
-            'Geburtsdatum' => '',
             'Geburtsjahr' => '',
             'SOLV NR' => '',
             'Badge Nummer' => '',
@@ -199,7 +192,6 @@ final class AppMembersTest extends SystemTestCase {
             'Ort' => '',
             'Benutzer-Id' => 'hackerman',
             'Geschlecht' => '',
-            'Geburtsdatum' => '',
             'Geburtsjahr' => '',
             'SOLV NR' => '',
             'Badge Nummer' => '',

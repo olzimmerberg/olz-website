@@ -236,12 +236,7 @@ final class MembersUtilsTest extends UnitTestCase {
         $member = $this->makeMemberForUser($user, []);
         $utils->update($member, $user);
         $updates = $this->getUpdates($member);
-        $this->assertSame('31.01.2000', $updates['Geburtsdatum']);
         $this->assertSame('2000', $updates['Geburtsjahr']);
-        $this->assertStringContainsString(
-            "[2020-03-13 19:30] Geburtsdatum: \"\" -> \"31.01.2000\"\n",
-            $updates['Bemerkungen'] ?? ''
-        );
         $this->assertStringContainsString(
             "[2020-03-13 19:30] Geburtsjahr: \"\" -> \"2000\"",
             $updates['Bemerkungen'] ?? ''

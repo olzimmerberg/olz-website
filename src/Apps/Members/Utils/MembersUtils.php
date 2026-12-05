@@ -295,11 +295,11 @@ class MembersUtils {
             'Ort' => $user->getCity() ?? '',
             'Benutzer-Id' => $user->getUsername(),
             'Geschlecht' => $this->getClubdeskGender($user->getGender()),
-            'Geburtsdatum' => $user->getBirthdate()?->format('d.m.Y') ?? '',
             'Geburtsjahr' => $user->getBirthdate()?->format('Y') ?? '',
             'SOLV NR' => $user->getSolvNumber() ?? '',
             'Badge Nummer' => $user->getSiCardNumber() ?? '',
             'E-Mail' => $user->getEmail() ?? '',
+            // Not synced: 'Geburtsdatum' => $user->getBirthdate()?->format('d.m.Y') ?? '', // Geburtsjahr ist genug
             // Not synced: 'Land' => $user->getCountryCode() ?? '', // German name in Clubdesk vs. ISO code here
             // Not synced: 'E-Mail Alternativ', // Left untouched; changes are recorded in "Bemerkungen"
             // Not synced: 'Rechnungsversand' => 'E-Mail', // All online accounts get invoices by email

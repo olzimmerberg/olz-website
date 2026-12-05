@@ -69,6 +69,9 @@ class TerminTemplate extends OlzEntity implements DataStorageInterface, Searchab
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $text;
 
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $documentation;
+
     /** @var Collection<int|string, TerminLabel>&iterable<TerminLabel> */
     #[ORM\JoinTable(name: 'termin_template_label_map')]
     #[ORM\JoinColumn(name: 'termin_template_id', referencedColumnName: 'id')]
@@ -189,6 +192,14 @@ class TerminTemplate extends OlzEntity implements DataStorageInterface, Searchab
 
     public function setText(?string $new_value): void {
         $this->text = $new_value;
+    }
+
+    public function getDocumentation(): ?string {
+        return $this->documentation;
+    }
+
+    public function setDocumentation(?string $new_value): void {
+        $this->documentation = $new_value;
     }
 
     /** @return Collection<int|string, TerminLabel>&iterable<TerminLabel> */

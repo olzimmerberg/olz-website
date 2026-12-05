@@ -31,6 +31,7 @@ final class UpdateTerminLocationEndpointTest extends UnitTestCase {
                 'longitude' => 8.5591936,
             ],
             'imageIds' => ['uploaded_image.jpg', 'inexistent.png'],
+            'fileIds' => ['uploaded_file.pdf', 'inexistent.txt'],
         ],
     ];
 
@@ -128,6 +129,10 @@ final class UpdateTerminLocationEndpointTest extends UnitTestCase {
             [
                 ['uploaded_image.jpg', 'inexistent.png'],
                 realpath(__DIR__.'/../../../')."/Fake/../UnitTests/tmp/img/termin_locations/{$id}/img/",
+            ],
+            [
+                ['uploaded_file.pdf', 'inexistent.txt'],
+                realpath(__DIR__.'/../../../Fake/')."/../UnitTests/tmp/files/termin_locations/{$id}/",
             ],
         ], WithUtilsCache::get('uploadUtils')->move_uploads_calls);
         $this->assertSame([

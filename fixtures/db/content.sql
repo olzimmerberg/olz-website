@@ -1,5 +1,5 @@
 -- Der Test-Inhalt der Datenbank der Webseite der OL Zimmerberg
--- MIGRATION: DoctrineMigrations\Version20261108141121
+-- MIGRATION: DoctrineMigrations\Version20261205120000
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -124,7 +124,8 @@ VALUES
     ('DoctrineMigrations\\Version20261020152243', '2026-10-20 22:20:15', '157'),
     ('DoctrineMigrations\\Version20261030134507', '2026-11-01 17:35:30', '26'),
     ('DoctrineMigrations\\Version20261105194303', '2026-11-05 20:44:22', '10'),
-    ('DoctrineMigrations\\Version20261108141121', '2026-11-08 15:25:52', '2117');
+    ('DoctrineMigrations\\Version20261108141121', '2026-11-08 15:25:52', '2117'),
+    ('DoctrineMigrations\\Version20261205120000', '2026-12-05 12:00:00', '10');
 
 -- Table downloads
 INSERT INTO downloads
@@ -786,7 +787,7 @@ INSERT INTO termin_locations
 VALUES
     ('1', NULL, NULL, NULL, NULL, 'Chilbiplatz (Thalwil)', '**Infrastruktur:** keine, Garderoben im Freien, keine WCs vorhanden\n\n**öV:** Bus bis \"Thalwil, Chilbiplatz\", oder Zug bis \"Thalwil\", dann 10 min Fussmarsch\n\n**Parkplätze:** auf dem Chilbiplatz', '47.288245737451', '8.5627673724772', '[\"2ZiW6T9biPNjEERzj5xjLRDz.jpg\"]', '2023-06-11 19:39:06', '2023-06-11 19:39:06', NULL, NULL),
     ('2', NULL, NULL, NULL, NULL, 'Stumpenhölzlimooshütte (Landforst)', NULL, '47.267405813501', '8.5698615816165', NULL, '2023-06-11 19:39:06', '2023-06-11 19:39:06', NULL, NULL),
-    ('3', NULL, NULL, NULL, NULL, 'Sportanlage Brand', NULL, '47.288737009648', '8.5510643251822', NULL, '2023-06-11 19:39:06', '2023-06-11 19:39:06', NULL, NULL),
+    ('3', NULL, NULL, NULL, NULL, 'Sportanlage Brand', '**Parkplätze:** beim Sportzentrum Brand. [Wegbeschreibung](./3aF9qLbM7wXkS2vNcR8pYtGd.pdf)', '47.288737009648', '8.5510643251822', '[\"7HdE5kTqX2ZvN8RfQbC4lJmW.jpg\"]', '2023-06-11 19:39:06', '2023-06-11 19:39:06', NULL, NULL),
     ('4', NULL, NULL, NULL, NULL, 'SOFT DELETED', NULL, '47.2631769788326', '8.589723706823843', NULL, '2023-06-11 19:39:06', '2023-06-11 19:39:06', '2020-01-01 00:00:00', '42');
 
 -- Table termin_notification_templates
@@ -872,15 +873,15 @@ VALUES
 
 -- Table termin_templates
 INSERT INTO termin_templates
-    (`id`, `location_id`, `owner_user_id`, `owner_role_id`, `created_by_user_id`, `last_modified_by_user_id`, `start_time`, `duration_seconds`, `deadline_earlier_seconds`, `deadline_time`, `min_participants`, `max_participants`, `min_volunteers`, `max_volunteers`, `newsletter`, `title`, `text`, `image_ids`, `created_at`, `last_modified_at`, `should_promote`, `organizer_user_id`, `deleted_at`, `deleted_by_user_id`)
+    (`id`, `location_id`, `owner_user_id`, `owner_role_id`, `created_by_user_id`, `last_modified_by_user_id`, `start_time`, `duration_seconds`, `deadline_earlier_seconds`, `deadline_time`, `min_participants`, `max_participants`, `min_volunteers`, `max_volunteers`, `newsletter`, `title`, `text`, `documentation`, `image_ids`, `created_at`, `last_modified_at`, `should_promote`, `organizer_user_id`, `deleted_at`, `deleted_by_user_id`)
 VALUES
-    ('1', '3', '2', '47', '2', '2', '18:15:00', '5400', NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Hallentraining Brand', 'für alle ab 14 Jahren\n\n', '[]', '2023-10-02 17:03:21', '2023-10-02 17:03:21', '0', '9', NULL, NULL),
-    ('2', NULL, '2', '46', '2', '2', '18:30:00', '5400', '172800', '23:59:59', NULL, NULL, NULL, NULL, '0', 'Kartentraining: <<< TODO >>>', 'Karte: <<< TODO >>>\n\n[Datei](./qjhUey6Lc6svXsmUcSaguWkJ.pdf)[Link](https://solv.ch)\n\nAnmeldung: [Daumen hoch](#react-👍) und Kategorie wählen: [leicht](#react-🟢), [mittel](#react-🔵) oder [schwer](#react-🔴)', '[\"bv3KeYVKDJNg3MTyjhSQsDRx.jpg\"]', '2023-10-02 17:06:51', '2023-10-02 17:06:51', '1', NULL, NULL, NULL),
-    ('3', NULL, '2', '10', '2', '2', '09:00:00', '108000', '604800', '23:59:59', NULL, NULL, NULL, NULL, '1', '<<< TODO >>> Weekend', '\n\n', NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', '2', NULL, NULL),
-    ('4', NULL, '2', '10', '2', '2', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '<<< TODO >>> Minimal', '\n\n', NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42'),
-    ('5', NULL, '2', '10', '2', '2', '22:00:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '<<< TODO >>> Open end', '\n\n', NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42'),
-    ('6', NULL, '2', '10', '2', '2', NULL, '3600', NULL, NULL, NULL, NULL, NULL, NULL, '0', '<<< TODO >>> Unknown start', '\n\n', NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42'),
-    ('7', NULL, '2', '10', '2', '2', NULL, '3600', NULL, NULL, NULL, NULL, NULL, NULL, '0', 'SOFT DELETED', 'SOFT DELETED', NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42');
+    ('1', '3', '2', '47', '2', '2', '18:15:00', '5400', NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Hallentraining Brand', 'für alle ab 14 Jahren\n\n', NULL, '[]', '2023-10-02 17:03:21', '2023-10-02 17:03:21', '0', '9', NULL, NULL),
+    ('2', NULL, '2', '46', '2', '2', '18:30:00', '5400', '172800', '23:59:59', NULL, NULL, NULL, NULL, '0', 'Kartentraining: <<< TODO >>>', 'Karte: <<< TODO >>>\n\n[Datei](./qjhUey6Lc6svXsmUcSaguWkJ.pdf)[Link](https://solv.ch)\n\nAnmeldung: [Daumen hoch](#react-👍) und Kategorie wählen: [leicht](#react-🟢), [mittel](#react-🔵) oder [schwer](#react-🔴)', '**Ablauf:** Besammlung 15 Minuten vor dem Start. [Trainingsdatenblatt](./qjhUey6Lc6svXsmUcSaguWkJ.pdf).', '[\"bv3KeYVKDJNg3MTyjhSQsDRx.jpg\"]', '2023-10-02 17:06:51', '2023-10-02 17:06:51', '1', NULL, NULL, NULL),
+    ('3', NULL, '2', '10', '2', '2', '09:00:00', '108000', '604800', '23:59:59', NULL, NULL, NULL, NULL, '1', '<<< TODO >>> Weekend', '\n\n', NULL, NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', '2', NULL, NULL),
+    ('4', NULL, '2', '10', '2', '2', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '<<< TODO >>> Minimal', '\n\n', NULL, NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42'),
+    ('5', NULL, '2', '10', '2', '2', '22:00:00', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '<<< TODO >>> Open end', '\n\n', NULL, NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42'),
+    ('6', NULL, '2', '10', '2', '2', NULL, '3600', NULL, NULL, NULL, NULL, NULL, NULL, '0', '<<< TODO >>> Unknown start', '\n\n', NULL, NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42'),
+    ('7', NULL, '2', '10', '2', '2', NULL, '3600', NULL, NULL, NULL, NULL, NULL, NULL, '0', 'SOFT DELETED', 'SOFT DELETED', NULL, NULL, '2023-10-02 18:20:53', '2023-10-02 18:20:53', '0', NULL, '2020-01-01 00:00:00', '42');
 
 -- Table termine
 INSERT INTO termine

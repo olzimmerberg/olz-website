@@ -17,6 +17,7 @@ interface OlzEditTerminTemplateForm {
     durationSeconds: string;
     title: string;
     text: string;
+    documentation: string;
     locationId: number | null;
     organizerUserId: number | null;
     deadlineEarlierSeconds: string;
@@ -44,6 +45,7 @@ function getFormFromApi(labels: Entity<OlzTerminLabelData>[], apiData?: OlzTermi
         durationSeconds: getFormNumber(apiData?.durationSeconds),
         title: getFormString(apiData?.title),
         text: getFormString(apiData?.text),
+        documentation: getFormString(apiData?.documentation),
         locationId: apiData?.locationId ?? null,
         organizerUserId: apiData?.organizerUserId ?? null,
         deadlineEarlierSeconds: getFormNumber(apiData?.deadlineEarlierSeconds),
@@ -67,6 +69,7 @@ function getApiFromForm(labels: Entity<OlzTerminLabelData>[], formData: OlzEditT
         durationSeconds: getApiNumber(formData.durationSeconds),
         title: getApiString(formData.title) ?? '',
         text: getApiString(formData.text) ?? '',
+        documentation: getApiString(formData.documentation) ?? '',
         locationId: formData.locationId,
         organizerUserId: formData.organizerUserId,
         deadlineEarlierSeconds: getApiNumber(formData.deadlineEarlierSeconds),
@@ -186,6 +189,35 @@ export const OlzEditTerminTemplateModal = (props: OlzEditTerminTemplateModalProp
                     register={register}
                 />
             </div>
+            <div className='mb-3 auth-section test-flaky'>
+                <OlzTextField
+                    mode='textarea'
+                    title={<>Intern (nur für OLZ-Mitglieder sichtbar) {MARKDOWN_NOTICE}</>}
+                    name='documentation'
+                    errors={errors}
+                    register={register}
+                />
+            </div>
+            <div className='row'>
+                <div className='col mb-3' id='images-upload'>
+                    <OlzMultiImageField
+                        title='Bilder'
+                        name='imageIds'
+                        errors={errors}
+                        control={control}
+                        setIsLoading={setIsImagesLoading}
+                    />
+                </div>
+                <div className='col mb-3' id='files-upload'>
+                    <OlzMultiFileField
+                        title='Dateien'
+                        name='fileIds'
+                        errors={errors}
+                        control={control}
+                        setIsLoading={setIsFilesLoading}
+                    />
+                </div>
+            </div>
             <div className='row'>
                 <div className='col mb-3'>
                     <OlzEntityField
@@ -259,24 +291,6 @@ export const OlzEditTerminTemplateModal = (props: OlzEditTerminTemplateModalProp
                         </span>
                     ))}
                 </div>
-            </div>
-            <div className='mb-3' id='images-upload'>
-                <OlzMultiImageField
-                    title='Bilder'
-                    name='imageIds'
-                    errors={errors}
-                    control={control}
-                    setIsLoading={setIsImagesLoading}
-                />
-            </div>
-            <div className='mb-3' id='files-upload'>
-                <OlzMultiFileField
-                    title='Dateien'
-                    name='fileIds'
-                    errors={errors}
-                    control={control}
-                    setIsLoading={setIsFilesLoading}
-                />
             </div>
             <div className='hasNewsletter-container'>
                 <input

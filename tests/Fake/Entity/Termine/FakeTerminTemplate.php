@@ -27,6 +27,7 @@ class FakeTerminTemplate extends FakeEntity {
                 $entity->setDurationSeconds(null);
                 $entity->setTitle(null);
                 $entity->setText(null);
+                $entity->setDocumentation(null);
                 $entity->setOrganizerUser(null);
                 $entity->setDeadlineEarlierSeconds(null);
                 $entity->setDeadlineTime(null);
@@ -50,6 +51,7 @@ class FakeTerminTemplate extends FakeEntity {
                 $entity->setDurationSeconds(null);
                 $entity->setTitle(null);
                 $entity->setText(null);
+                $entity->setDocumentation(null);
                 $entity->setOrganizerUser(null);
                 $entity->setDeadlineEarlierSeconds(null);
                 $entity->setDeadlineTime(null);
@@ -84,6 +86,7 @@ class FakeTerminTemplate extends FakeEntity {
                 $entity->setDurationSeconds(7200);
                 $entity->setTitle("Fake title!");
                 $entity->setText("Fake text!");
+                $entity->setDocumentation("Fake documentation");
                 $entity->setOrganizerUser($organizer_user);
                 $entity->setDeadlineEarlierSeconds(86400 * 2);
                 $entity->setDeadlineTime(new Time('18:00:00'));

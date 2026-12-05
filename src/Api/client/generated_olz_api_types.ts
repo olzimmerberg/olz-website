@@ -1254,7 +1254,7 @@ export type Olz_Termine_Endpoints_CreateTerminLocationEndpoint_OlzTerminLocation
 
 export type Olz_Termine_Endpoints_CreateTerminLocationEndpoint_OlzTerminLocationId = Olz_Termine_Endpoints_TerminLocationEndpointTrait_OlzTerminLocationId;
 
-export type Olz_Termine_Endpoints_TerminLocationEndpointTrait_OlzTerminLocationData = {'name': string, 'details': string, 'location': Olz_Termine_Endpoints_TerminLocationEndpointTrait_OlzLocationCoordinates, 'imageIds': Array<string>};
+export type Olz_Termine_Endpoints_TerminLocationEndpointTrait_OlzTerminLocationData = {'name': string, 'details': string, 'location': Olz_Termine_Endpoints_TerminLocationEndpointTrait_OlzLocationCoordinates, 'imageIds': Array<string>, 'fileIds': Array<string>};
 
 export type Olz_Termine_Endpoints_TerminLocationEndpointTrait_OlzTerminLocationId = number;
 
@@ -1520,7 +1520,7 @@ export type Olz_Termine_Endpoints_CreateTerminTemplateEndpoint_OlzTerminTemplate
 
 export type Olz_Termine_Endpoints_CreateTerminTemplateEndpoint_OlzTerminTemplateId = Olz_Termine_Endpoints_TerminTemplateEndpointTrait_OlzTerminTemplateId;
 
-export type Olz_Termine_Endpoints_TerminTemplateEndpointTrait_OlzTerminTemplateData = {'startTime'?: (PhpTypeScriptApi_PhpStan_IsoTime | null), 'durationSeconds'?: (number | null), 'title': string, 'text': string, 'organizerUserId': (number | null), 'deadlineEarlierSeconds'?: (number | null), 'deadlineTime'?: (PhpTypeScriptApi_PhpStan_IsoTime | null), 'shouldPromote': boolean, 'newsletter': boolean, 'types': Array<string>, 'locationId'?: (number | null), 'imageIds': Array<string>, 'fileIds': Array<string>};
+export type Olz_Termine_Endpoints_TerminTemplateEndpointTrait_OlzTerminTemplateData = {'startTime'?: (PhpTypeScriptApi_PhpStan_IsoTime | null), 'durationSeconds'?: (number | null), 'title': string, 'text': string, 'documentation': string, 'organizerUserId': (number | null), 'deadlineEarlierSeconds'?: (number | null), 'deadlineTime'?: (PhpTypeScriptApi_PhpStan_IsoTime | null), 'shouldPromote': boolean, 'newsletter': boolean, 'types': Array<string>, 'locationId'?: (number | null), 'imageIds': Array<string>, 'fileIds': Array<string>};
 
 export type Olz_Termine_Endpoints_TerminTemplateEndpointTrait_OlzTerminTemplateId = number;
 

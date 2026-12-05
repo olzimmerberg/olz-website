@@ -62,6 +62,7 @@ final class GetTerminLocationEndpointTest extends UnitTestCase {
                     'longitude' => 0.0,
                 ],
                 'imageIds' => [],
+                'fileIds' => [],
             ],
         ], $result);
     }
@@ -94,6 +95,7 @@ final class GetTerminLocationEndpointTest extends UnitTestCase {
                     'longitude' => 0.0,
                 ],
                 'imageIds' => [],
+                'fileIds' => [],
             ],
         ], $result);
     }
@@ -106,8 +108,8 @@ final class GetTerminLocationEndpointTest extends UnitTestCase {
         mkdir(__DIR__.'/../../tmp/files/');
         mkdir(__DIR__.'/../../tmp/files/termin_locations/');
         mkdir(__DIR__.'/../../tmp/files/termin_locations/1234/');
-        file_put_contents(__DIR__.'/../../tmp/files/termin_locations/1234/file1.pdf', '');
-        file_put_contents(__DIR__.'/../../tmp/files/termin_locations/1234/file2.pdf', '');
+        file_put_contents(__DIR__.'/../../tmp/files/termin_locations/1234/file___________________1.pdf', '');
+        file_put_contents(__DIR__.'/../../tmp/files/termin_locations/1234/file___________________2.pdf', '');
 
         $result = $endpoint->call([
             'id' => 1234,
@@ -132,6 +134,7 @@ final class GetTerminLocationEndpointTest extends UnitTestCase {
                     'longitude' => 8.5591936,
                 ],
                 'imageIds' => ['image__________________1.jpg', 'image__________________2.png'],
+                'fileIds' => ['file___________________1.pdf', 'file___________________2.pdf'],
             ],
         ], $result);
     }

@@ -501,6 +501,10 @@ class DevDataUtils {
         $this->mkdir("{$data_path}files/termin_labels/4");
         $this->copy("{$sample_path}sample-icon_20.svg", "{$data_path}files/termin_labels/4/EM8hA6vye74doeon2RWzZyRf.svg");
 
+        $this->mkdir("{$data_path}files/termin_locations");
+        $this->mkdir("{$data_path}files/termin_locations/3");
+        $this->copy("{$sample_path}sample-document.pdf", "{$data_path}files/termin_locations/3/3aF9qLbM7wXkS2vNcR8pYtGd.pdf");
+
         $this->mkdir("{$data_path}files/termin_templates");
         $this->mkdir("{$data_path}files/termin_templates/2");
         $this->copy("{$sample_path}sample-document.pdf", "{$data_path}files/termin_templates/2/qjhUey6Lc6svXsmUcSaguWkJ.pdf");
@@ -683,6 +687,9 @@ class DevDataUtils {
         $this->mkdir("{$data_path}img/termin_locations/1");
         $this->mkdir("{$data_path}img/termin_locations/1/img");
         $this->mkimg("{$sample_path}sample-picture.jpg", $data_path, "img/termin_locations/1/img/2ZiW6T9biPNjEERzj5xjLRDz.jpg", 800, 600);
+        $this->mkdir("{$data_path}img/termin_locations/3");
+        $this->mkdir("{$data_path}img/termin_locations/3/img");
+        $this->mkimg("{$sample_path}sample-picture.jpg", $data_path, "img/termin_locations/3/img/7HdE5kTqX2ZvN8RfQbC4lJmW.jpg", 800, 600);
 
         $this->mkdir("{$data_path}img/termin_templates");
         $this->mkdir("{$data_path}img/termin_templates/2");

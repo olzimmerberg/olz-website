@@ -10,6 +10,7 @@ export interface TerminUpdate {
     endTime: string;
     title: string;
     text: string;
+    documentation: string;
     deadline: string;
     shouldPromote: string;
     hasNewsletter: string | boolean;
@@ -77,6 +78,7 @@ export function getTerminUpdateFromTemplate(
         endTime,
         title: getFormString(templateData.title),
         text: getFormString(templateData.text),
+        documentation: getFormString(templateData.documentation),
         deadline,
         shouldPromote: getFormBoolean(templateData.shouldPromote),
         hasNewsletter: getFormBoolean(templateData.newsletter),

@@ -5,6 +5,7 @@ import {initOlzEditModal, MARKDOWN_NOTICE, OlzEditModal, OlzEditModalStatus} fro
 import {OlzLocationField, deserializeLocation, serializeLocation, validateLocation} from '../../../Common/Components/OlzLocationField/OlzLocationField';
 import {OlzTextField} from '../../../Common/Components/OlzTextField/OlzTextField';
 import {OlzMultiImageField} from '../../../Common/Components/OlzMultiImageField/OlzMultiImageField';
+import {OlzMultiFileField} from '../../../Common/Components/OlzMultiFileField/OlzMultiFileField';
 import {getApiString, getFormString, getResolverResult, validateNotEmpty} from '../../../Common/Utils/formUtils';
 import {assert} from '../../../Common/Utils/generalUtils';
 
@@ -15,6 +16,7 @@ interface OlzEditTerminLocationForm {
     details: string;
     location: string;
     imageIds: string[];
+    fileIds: string[];
 }
 
 const resolver: Resolver<OlzEditTerminLocationForm> = async (values) => {
@@ -30,6 +32,7 @@ function getFormFromApi(apiData?: OlzTerminLocationData): OlzEditTerminLocationF
         details: getFormString(apiData?.details),
         location: apiData?.location ? serializeLocation(apiData?.location) : '',
         imageIds: apiData?.imageIds ?? [],
+        fileIds: apiData?.fileIds ?? [],
     };
 }
 
@@ -39,6 +42,7 @@ function getApiFromForm(formData: OlzEditTerminLocationForm): OlzTerminLocationD
         details: getApiString(formData.details) ?? '',
         location: deserializeLocation(formData.location) ?? {latitude: 0, longitude: 0},
         imageIds: formData.imageIds,
+        fileIds: formData.fileIds,
     };
 }
 
@@ -58,6 +62,7 @@ export const OlzEditTerminLocationModal = (props: OlzEditTerminLocationModalProp
 
     const [status, setStatus] = React.useState<OlzEditModalStatus>({id: 'IDLE'});
     const [isImagesLoading, setIsImagesLoading] = React.useState<boolean>(false);
+    const [isFilesLoading, setIsFilesLoading] = React.useState<boolean>(false);
 
     const onSubmit: SubmitHandler<OlzEditTerminLocationForm> = async (values) => {
         setStatus({id: 'SUBMITTING'});
@@ -96,7 +101,7 @@ export const OlzEditTerminLocationModal = (props: OlzEditTerminLocationModalProp
         ? 'Ort-Eintrag erstellen'
         : 'Ort-Eintrag bearbeiten'
     );
-    const editModalStatus: OlzEditModalStatus = isImagesLoading ? {id: 'LOADING'} : status;
+    const editModalStatus: OlzEditModalStatus = (isImagesLoading || isFilesLoading) ? {id: 'LOADING'} : status;
 
     return (
         <OlzEditModal
@@ -124,20 +129,31 @@ export const OlzEditTerminLocationModal = (props: OlzEditTerminLocationModalProp
                 />
             </div>
             <div className='row'>
+                <div id='images-upload' className='col mb-3'>
+                    <OlzMultiImageField
+                        title='Bilder'
+                        name='imageIds'
+                        errors={errors}
+                        control={control}
+                        setIsLoading={setIsImagesLoading}
+                    />
+                </div>
+                <div id='files-upload' className='col mb-3'>
+                    <OlzMultiFileField
+                        title='Dateien'
+                        name='fileIds'
+                        errors={errors}
+                        control={control}
+                        setIsLoading={setIsFilesLoading}
+                    />
+                </div>
+            </div>
+            <div className='row'>
                 <OlzLocationField
                     title='Geografische Position'
                     name='location'
                     errors={errors}
                     control={control}
-                />
-            </div>
-            <div id='images-upload' className='mb-3'>
-                <OlzMultiImageField
-                    title='Bilder'
-                    name='imageIds'
-                    errors={errors}
-                    control={control}
-                    setIsLoading={setIsImagesLoading}
                 />
             </div>
         </OlzEditModal>

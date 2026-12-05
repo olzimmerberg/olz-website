@@ -17,6 +17,7 @@ use PhpTypeScriptApi\PhpStan\IsoTime;
  *   durationSeconds?: ?int<0, max>,
  *   title: string,
  *   text: string,
+ *   documentation: string,
  *   organizerUserId: ?int,
  *   deadlineEarlierSeconds?: ?int<0, max>,
  *   deadlineTime?: ?IsoTime,
@@ -43,6 +44,7 @@ trait TerminTemplateEndpointTrait {
             'durationSeconds' => $this->getDurationSeconds($entity),
             'title' => $entity->getTitle() ?? '',
             'text' => $entity->getText() ?? '',
+            'documentation' => $entity->getDocumentation() ?? '',
             'organizerUserId' => $entity->getOrganizerUser()?->getId(),
             'deadlineEarlierSeconds' => $this->getDeadlineEarlierSeconds($entity),
             'deadlineTime' => IsoTime::fromDateTime($entity->getDeadlineTime()),
@@ -70,6 +72,7 @@ trait TerminTemplateEndpointTrait {
         $entity->setDurationSeconds($input_data['durationSeconds'] ?? null);
         $entity->setTitle($input_data['title']);
         $entity->setText($input_data['text']);
+        $entity->setDocumentation($input_data['documentation']);
         $entity->setOrganizerUser($organizer_user);
         $entity->setDeadlineEarlierSeconds($input_data['deadlineEarlierSeconds'] ?? null);
         $entity->setDeadlineTime($input_data['deadlineTime'] ?? null);

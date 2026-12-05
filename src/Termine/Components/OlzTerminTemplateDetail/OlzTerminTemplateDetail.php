@@ -115,6 +115,7 @@ class OlzTerminTemplateDetail extends OlzRootComponent {
         $duration_seconds = $termin_template->getDurationSeconds() ?? '';
         $title = $termin_template->getTitle() ?? '';
         $text = $termin_template->getText() ?? '';
+        $documentation = $termin_template->getDocumentation() ?? '';
         $organizer = $termin_template->getOrganizerUser();
         $labels = [...$termin_template->getLabels()];
         $termin_location = $termin_template->getLocation();
@@ -191,6 +192,18 @@ class OlzTerminTemplateDetail extends OlzRootComponent {
         $text_html = $termin_template->replaceImagePaths($text_html);
         $text_html = $termin_template->replaceFilePaths($text_html);
         $out .= "<div class='text'>{$text_html}</div>";
+
+        if ($documentation !== '') {
+            $documentation_html = $this->htmlUtils()->renderMarkdown($documentation);
+            $documentation_html = $termin_template->replaceImagePaths($documentation_html);
+            $documentation_html = $termin_template->replaceFilePaths($documentation_html);
+            $out .= <<<ZZZZZZZZZZ
+                <div class='documentation auth-section'>
+                    <h2>Intern (nur für OLZ-Mitglieder sichtbar)</h2>
+                    {$documentation_html}
+                </div>
+                ZZZZZZZZZZ;
+        }
 
         if (count($image_ids) > 0) {
             $out .= "<h3>Bilder</h3><div class='lightgallery gallery-container'>";

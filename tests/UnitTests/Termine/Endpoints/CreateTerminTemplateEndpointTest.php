@@ -27,6 +27,7 @@ final class CreateTerminTemplateEndpointTest extends UnitTestCase {
             'durationSeconds' => 5400,
             'title' => 'Fake title!',
             'text' => 'Fake text!',
+            'documentation' => 'Fake documentation!',
             'organizerUserId' => 1234,
             'deadlineEarlierSeconds' => 86400,
             'deadlineTime' => '22:00:00',
@@ -86,6 +87,7 @@ final class CreateTerminTemplateEndpointTest extends UnitTestCase {
         $this->assertSame(5400, $entity->getDurationSeconds());
         $this->assertSame('Fake title!', $entity->getTitle());
         $this->assertSame('Fake text!', $entity->getText());
+        $this->assertSame('Fake documentation!', $entity->getDocumentation());
         $this->assertSame(86400, $entity->getDeadlineEarlierSeconds());
         $this->assertSame('22:00:00', $entity->getDeadlineTime()->format('H:i:s'));
         $this->assertTrue($entity->getNewsletter());

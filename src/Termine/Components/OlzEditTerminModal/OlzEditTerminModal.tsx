@@ -201,6 +201,7 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
         setValue('endTime', terminUpdate.endTime);
         setValue('title', terminUpdate.title);
         setValue('text', terminUpdate.text);
+        setValue('documentation', terminUpdate.documentation);
         setValue('deadline', terminUpdate.deadline);
         setValue('shouldPromote', terminUpdate.shouldPromote);
         setValue('hasNewsletter', terminUpdate.hasNewsletter);

@@ -1,5 +1,5 @@
 -- Die Struktur der Datenbank der Webseite der OL Zimmerberg
--- MIGRATION: DoctrineMigrations\Version20261108141121
+-- MIGRATION: DoctrineMigrations\Version20261205120000
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -1101,6 +1101,7 @@ CREATE TABLE `termin_templates` (
   `newsletter` tinyint(1) NOT NULL DEFAULT 0,
   `title` longtext DEFAULT NULL,
   `text` longtext DEFAULT NULL,
+  `documentation` longtext DEFAULT NULL,
   `image_ids` longtext DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `last_modified_at` datetime NOT NULL DEFAULT current_timestamp(),

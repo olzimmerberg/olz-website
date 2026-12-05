@@ -17,6 +17,7 @@ use PhpTypeScriptApi\HttpError;
  *   details: string,
  *   location: OlzLocationCoordinates,
  *   imageIds: array<non-empty-string>,
+ *   fileIds: array<non-empty-string>,
  * }
  */
 trait TerminLocationEndpointTrait {
@@ -25,6 +26,7 @@ trait TerminLocationEndpointTrait {
     /** @return OlzTerminLocationData */
     public function getEntityData(TerminLocation $entity): array {
         $valid_image_ids = $this->uploadUtils()->getValidUploadIds($entity->getImageIds());
+        $file_ids = $entity->getStoredFileUploadIds();
 
         return [
             'name' => $entity->getName() ?: '-',
@@ -34,6 +36,7 @@ trait TerminLocationEndpointTrait {
                 'longitude' => $entity->getLongitude(),
             ],
             'imageIds' => $valid_image_ids,
+            'fileIds' => $file_ids,
         ];
     }
 
@@ -48,12 +51,15 @@ trait TerminLocationEndpointTrait {
         $entity->setImageIds($valid_image_ids);
     }
 
-    public function persistUploads(TerminLocation $entity): void {
+    /** @param OlzTerminLocationData $input_data */
+    public function persistUploads(TerminLocation $entity, array $input_data): void {
         $this->persistOlzImages($entity, $entity->getImageIds());
+        $this->persistOlzFiles($entity, $input_data['fileIds']);
     }
 
     public function editUploads(TerminLocation $entity): void {
         $this->editOlzImages($entity, $entity->getImageIds());
+        $this->editOlzFiles($entity);
     }
 
     protected function getEntityById(int $id): TerminLocation {

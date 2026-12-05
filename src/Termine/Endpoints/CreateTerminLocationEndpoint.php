@@ -23,7 +23,7 @@ class CreateTerminLocationEndpoint extends OlzCreateEntityTypedEndpoint {
 
         $this->entityManager()->persist($entity);
         $this->entityManager()->flush();
-        $this->persistUploads($entity);
+        $this->persistUploads($entity, $input['data']);
 
         return [
             'id' => $entity->getId() ?? 0,

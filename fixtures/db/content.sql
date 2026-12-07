@@ -13,7 +13,8 @@ VALUES
     ('1', '1', 'Test', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2021-09-13 22:59:11', NULL, NULL, NULL, '1'),
     ('2', '3', 'WebDAV', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2021-09-13 23:00:00', NULL, NULL, NULL, '1'),
     ('3', '1', 'Calendar', 'cccccccccccccccccccccccccccccccc', '2026-06-16 23:00:00', NULL, NULL, NULL, '1'),
-    ('42', '42', 'access', 'public_dev_data_access_token', '2023-04-22 14:00:00', NULL, NULL, NULL, '1');
+    ('42', '42', 'access', 'public_dev_data_access_token', '2023-04-22 14:00:00', NULL, NULL, NULL, '1'),
+    ('11', '1', 'refresh', '538feada88145fad7a3dbe88036cfca3ae4ca89617cf4cf67504002fd5303b5d', '2020-08-15 16:51:00', '2021-08-15 16:51:00', NULL, NULL, '1');
 
 -- Table anmelden_bookings
 

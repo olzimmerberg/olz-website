@@ -25,6 +25,22 @@ class ReadResult {
     }
 }
 
+/**
+ * @phpstan-type LogsQuery array{
+ *   targetDate?: ?string,
+ *   firstDate?: ?string,
+ *   lastDate?: ?string,
+ *   minLogLevel?: ?string,
+ *   textSearch?: ?string,
+ *   pageToken?: ?string,
+ * }
+ * @phpstan-type LogFileIndex array{
+ *   version?: string,
+ *   modified: int,
+ *   start_date: ?string,
+ *   lines: array<int>,
+ * }
+ */
 abstract class BaseLogsChannel {
     use WithUtilsTrait;
 
@@ -57,7 +73,7 @@ abstract class BaseLogsChannel {
         \DateTime $date_time,
     ): LineLocation;
 
-    /** @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query */
+    /** @param LogsQuery $query */
     public function continueReading(
         LineLocation $line_location,
         string $mode,
@@ -76,7 +92,48 @@ abstract class BaseLogsChannel {
         throw new \Exception("Mode must be 'previous' or 'next', was '{$mode}'.");
     }
 
-    /** @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query */
+    /**
+     * Guards against stale page tokens. A page token stores a line number that is
+     * only meaningful relative to the log file's current index. If the log file has
+     * been rotated/replaced in the meantime, the stored line number can be out of
+     * range, which previously led to an "Undefined array key" warning followed by a
+     * `HybridLogFile::seek(): Argument #2 ($offset) must be of type int, null given`
+     * TypeError. Instead of crashing, we detect the stale line number and re-anchor
+     * from the requested target date (or stop gracefully).
+     *
+     * @param LogFileIndex $file_index
+     * @param LogsQuery    $query
+     */
+    protected function revalidateLineLocation(
+        LineLocation $line_location,
+        array $file_index,
+        array $query,
+    ): ?LineLocation {
+        // Valid stored line numbers range from -1 (the "last line" sentinel) up to
+        // count(lines) - 1 (the file_size sentinel). Only line numbers >= count(lines)
+        // would index out of bounds and must be treated as stale.
+        $max_line_number = count($file_index['lines']) - 1;
+        $line_number = $line_location->lineNumber;
+        if ($line_number >= -1 && $line_number <= $max_line_number) {
+            return $line_location;
+        }
+        // E.g. the log file was rotated and replaced, so the stored line number no
+        // longer exists. Re-anchor instead of indexing out of bounds.
+        $this->log()->warning(
+            "Stale page token line number {$line_number} for {$line_location->logFile->getPath()} (max {$max_line_number})."
+        );
+        $target_date = $query['targetDate'] ?? null;
+        if ($target_date === null) {
+            return null; // No date to re-anchor to -> stop gracefully.
+        }
+        try {
+            return $this->getLineLocationForDateTime(new \DateTime($target_date));
+        } catch (\Throwable $th) {
+            return null;
+        }
+    }
+
+    /** @param LogsQuery $query */
     public function readAroundDateTime(\DateTime $date_time, array $query): ReadResult {
         $line_location = $this->getLineLocationForDateTime($date_time);
         $line_limit = intval(self::$pageSize / 2);
@@ -92,7 +149,7 @@ abstract class BaseLogsChannel {
         ], $lines_before->previous, $lines_after->next);
     }
 
-    /** @return array{version?: string, modified: int, start_date: ?string, lines: array<int>} */
+    /** @return LogFileIndex */
     protected function getOrCreateIndex(LogFileInterface $log_file): array {
         $index_path = $log_file->getIndexPath();
         $index = is_file($index_path) ? $this->readIndexFile($index_path) : null;
@@ -119,7 +176,7 @@ abstract class BaseLogsChannel {
         return $index;
     }
 
-    /** @return array{version?: string, modified: int, start_date: ?string, lines: array<int>} */
+    /** @return LogFileIndex */
     protected function indexFile(LogFileInterface $log_file): array {
         $index = [];
         $index['version'] = self::INDEX_FILE_VERSION;
@@ -149,7 +206,7 @@ abstract class BaseLogsChannel {
         return $index;
     }
 
-    /** @return ?array{version?: string, modified: int, start_date: ?string, lines: array<int>} */
+    /** @return ?LogFileIndex */
     protected function readIndexFile(string $index_path): ?array {
         // A partially-written or corrupt index (e.g. from a concurrent write, or a
         // file removed between the is_file() check and this read) must be treated as
@@ -172,7 +229,7 @@ abstract class BaseLogsChannel {
         return $index;
     }
 
-    /** @param array{version?: string, modified: int, start_date: ?string, lines: array<int>} $content */
+    /** @param LogFileIndex $content */
     protected function writeIndexFile(string $index_path, array $content): void {
         // Write to a unique temporary file in the same directory and then rename it
         // into place atomically. This prevents concurrent readers from observing a
@@ -185,7 +242,7 @@ abstract class BaseLogsChannel {
         }
     }
 
-    /** @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query */
+    /** @param LogsQuery $query */
     protected function readMatchingLinesBefore(
         LineLocation $line_location,
         array $query,
@@ -194,6 +251,16 @@ abstract class BaseLogsChannel {
     ): ReadResult {
         $log_file = $line_location->logFile;
         $file_index = $this->getOrCreateIndex($log_file);
+        $revalidated_location = $this->revalidateLineLocation($line_location, $file_index, $query);
+        if ($revalidated_location === null) {
+            return new ReadResult([], null, null);
+        }
+        if ($revalidated_location !== $line_location) {
+            // The stale page token was re-anchored; refresh the log file and index.
+            $line_location = $revalidated_location;
+            $log_file = $line_location->logFile;
+            $file_index = $this->getOrCreateIndex($log_file);
+        }
         $fp = $log_file->open('r');
 
         $continuation_location = clone $line_location;
@@ -240,7 +307,7 @@ abstract class BaseLogsChannel {
         return new ReadResult($matching_lines, $continuation_location, $line_location);
     }
 
-    /** @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query */
+    /** @param LogsQuery $query */
     protected function readMatchingLinesAfter(
         LineLocation $line_location,
         array $query,
@@ -249,6 +316,15 @@ abstract class BaseLogsChannel {
     ): ReadResult {
         $log_file = $line_location->logFile;
         $file_index = $this->getOrCreateIndex($log_file);
+        $revalidated_location = $this->revalidateLineLocation($line_location, $file_index, $query);
+        if ($revalidated_location === null) {
+            return new ReadResult([], null, null);
+        }
+        if ($revalidated_location !== $line_location) {
+            $line_location = $revalidated_location;
+            $log_file = $line_location->logFile;
+            $file_index = $this->getOrCreateIndex($log_file);
+        }
         $fp = $log_file->open('r');
         // last line is empty
         $number_of_lines = count($file_index['lines']) - 1;
@@ -297,7 +373,7 @@ abstract class BaseLogsChannel {
         return new ReadResult($matching_lines, $line_location, $continuation_location);
     }
 
-    /** @param array{targetDate?: ?string, firstDate?: ?string, lastDate?: ?string, minLogLevel?: ?string, textSearch?: ?string, pageToken?: ?string} $query */
+    /** @param LogsQuery $query */
     protected function isLineMatching(string $line, array $query): bool {
         $min_log_level = $query['minLogLevel'] ?? null;
         if (!$this->isLineMatchingMinLogLevel($line, $min_log_level)) {

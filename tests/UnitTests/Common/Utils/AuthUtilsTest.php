@@ -734,6 +734,29 @@ final class AuthUtilsTest extends UnitTestCase {
         $this->assertSame('2021-03-13 19:30:00', $access_token->getExpiresAt()?->format('Y-m-d H:i:s'));
     }
 
+    public function testIssueRefreshTokenIsDeterministicInDev(): void {
+        WithUtilsCache::get('envUtils')->app_env = 'dev';
+        $auth_utils = new FakeAuthUtils();
+        $entity_manager = WithUtilsCache::get('entityManager');
+        $user = FakeUser::adminUser();
+
+        $raw_token_1 = $auth_utils->issueRefreshToken($user);
+        $raw_token_2 = $auth_utils->issueRefreshToken($user);
+
+        $expected = str_replace(
+            ['+', '/', '='],
+            ['-', '_', ''],
+            base64_encode("dev-refresh-token:{$user->getId()}")
+        );
+        $this->assertSame($expected, $raw_token_1);
+        $this->assertSame($expected, $raw_token_2);
+        $this->assertCount(2, $entity_manager->flushed_persisted);
+        $access_token = $entity_manager->flushed_persisted[0];
+        $this->assertInstanceOf(AccessToken::class, $access_token);
+        $this->assertSame(hash('sha256', $expected), $access_token->getToken());
+        $this->assertSame($user, $access_token->getUser());
+    }
+
     public function testCreateRefreshTokenCookie(): void {
         $auth_utils = new FakeAuthUtils();
 

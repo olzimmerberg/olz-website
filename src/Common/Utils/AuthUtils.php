@@ -119,7 +119,7 @@ class AuthUtils {
      * high-entropy random value, so there is nothing to brute-force or precompute.
      */
     public function issueRefreshToken(User $user): string {
-        $raw_token = $this->generateRefreshToken();
+        $raw_token = $this->generateRefreshToken($user);
         $now = new \DateTime($this->dateUtils()->getIsoNow());
         $access_token = new AccessToken();
         $access_token->setUser($user);
@@ -132,8 +132,16 @@ class AuthUtils {
         return $raw_token;
     }
 
-    /** Generates a new high-entropy (raw) refresh token. */
-    protected function generateRefreshToken(): string {
+    /**
+     * Generates a new (raw) refresh token. In the `dev` environment this is a
+     * deterministic, per-user value (so that local sessions are not lost due to
+     * token churn); everywhere else it is a high-entropy random value.
+     */
+    protected function generateRefreshToken(?User $user = null): string {
+        if ($this->envUtils()->getAppEnv() === 'dev') {
+            $user_id = $user?->getId() ?? 0;
+            return $this->generalUtils()->base64EncodeUrl("dev-refresh-token:{$user_id}");
+        }
         return $this->generalUtils()->base64EncodeUrl(openssl_random_pseudo_bytes(32));
     }
 
@@ -243,7 +251,7 @@ class AuthUtils {
             return null;
         }
         // Rotate the refresh token.
-        $new_raw_token = $this->generateRefreshToken();
+        $new_raw_token = $this->generateRefreshToken($user);
         $refresh_token->setOldToken($refresh_token->getToken());
         $refresh_token->setToken(hash('sha256', $new_raw_token));
         $refresh_token->setRotatedAt($now);

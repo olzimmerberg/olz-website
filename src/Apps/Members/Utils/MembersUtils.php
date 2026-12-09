@@ -14,6 +14,10 @@ class MembersUtils {
 
     private int $first_data_row = 1;
 
+    // Members without a recorded "Eintritt" date are assumed to have joined when the
+    // club started keeping records (2006-01-13), provided their status is an active one.
+    private const DEFAULT_JOINED_ON = '2006-01-13';
+
     /** @var array<MemberCsvColumn, string> */
     private array $csv_columns = [
         'ident' => '[Id]',
@@ -155,7 +159,14 @@ class MembersUtils {
 
     /** @param array<string, string> $member */
     public function getMemberJoinedOn(array $member): ?\DateTime {
-        return $this->parseMemberDate($member[$this->csv_columns['joined_on']] ?? '');
+        $joined_on = $this->parseMemberDate($member[$this->csv_columns['joined_on']] ?? '');
+        if ($joined_on !== null) {
+            return $joined_on;
+        }
+        // Active members without a recorded "Eintritt" date joined before records began.
+        return $this->getMemberStatusEnabled($member)
+            ? new \DateTime(self::DEFAULT_JOINED_ON.' 00:00:00')
+            : null;
     }
 
     /** @param array<string, string> $member */

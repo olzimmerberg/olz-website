@@ -5,13 +5,20 @@ namespace Olz\Command;
 use Olz\Command\Common\OlzCommand;
 use Olz\Entity\AccessToken;
 use Olz\Entity\Anmelden\Booking;
+use Olz\Entity\Anniversary\RunRecord;
+use Olz\Entity\ForwardedEmail;
+use Olz\Entity\Members\Member;
 use Olz\Entity\News\NewsEntry;
+use Olz\Entity\News\NewsReaction;
 use Olz\Entity\NotificationSubscription;
 use Olz\Entity\Quiz\SkillLevel;
 use Olz\Entity\StravaLink;
 use Olz\Entity\TelegramLink;
+use Olz\Entity\Termine\Termin;
 use Olz\Entity\Termine\TerminNotification;
 use Olz\Entity\Termine\TerminNotificationTemplate;
+use Olz\Entity\Termine\TerminReaction;
+use Olz\Entity\Termine\TerminTemplate;
 use Olz\Entity\Users\User;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -101,6 +108,34 @@ class UserMergeCommand extends OlzCommand {
         $access_tokens = $access_token_repo->findBy(['user' => $user]);
         $num_access_tokens = count($access_tokens);
 
+        $member_repo = $this->entityManager()->getRepository(Member::class);
+        $members = $member_repo->findBy(['user' => $user]);
+        $num_members = count($members);
+
+        $run_record_repo = $this->entityManager()->getRepository(RunRecord::class);
+        $run_records = $run_record_repo->findBy(['user' => $user]);
+        $num_run_records = count($run_records);
+
+        $news_reaction_repo = $this->entityManager()->getRepository(NewsReaction::class);
+        $news_reactions = $news_reaction_repo->findBy(['user' => $user]);
+        $num_news_reactions = count($news_reactions);
+
+        $termin_reaction_repo = $this->entityManager()->getRepository(TerminReaction::class);
+        $termin_reactions = $termin_reaction_repo->findBy(['user' => $user]);
+        $num_termin_reactions = count($termin_reactions);
+
+        $termin_repo = $this->entityManager()->getRepository(Termin::class);
+        $termine = $termin_repo->findBy(['organizer_user' => $user]);
+        $num_termine = count($termine);
+
+        $termin_template_repo = $this->entityManager()->getRepository(TerminTemplate::class);
+        $termin_templates = $termin_template_repo->findBy(['organizer_user' => $user]);
+        $num_termin_templates = count($termin_templates);
+
+        $forwarded_email_repo = $this->entityManager()->getRepository(ForwardedEmail::class);
+        $forwarded_emails = $forwarded_email_repo->findBy(['recipient_user' => $user]);
+        $num_forwarded_emails = count($forwarded_emails);
+
         return <<<ZZZZZZZZZZ
                 {$overview}
                 News ({$num_news_entries})
@@ -108,6 +143,13 @@ class UserMergeCommand extends OlzCommand {
                 Telegram links ({$num_telegram_links})
                 Strava links ({$num_strava_links})
                 Access tokens ({$num_access_tokens})
+                Members ({$num_members})
+                Runs ({$num_run_records})
+                News reactions ({$num_news_reactions})
+                Termin reactions ({$num_termin_reactions})
+                Termine as organizer ({$num_termine})
+                Termin templates as organizer ({$num_termin_templates})
+                Forwarded emails ({$num_forwarded_emails})
 
             ZZZZZZZZZZ;
     }
@@ -265,6 +307,55 @@ class UserMergeCommand extends OlzCommand {
             $this->entityManager()->remove($skill_level);
         }
 
+        $member_repo = $this->entityManager()->getRepository(Member::class);
+        $members = $member_repo->findBy(['user' => $source_user]);
+        foreach ($members as $member) {
+            $this->log()->info("Member::setUser {$member->getId()}");
+            $member->setUser($target_user);
+        }
+
+        $forwarded_email_repo = $this->entityManager()->getRepository(ForwardedEmail::class);
+        $forwarded_emails = $forwarded_email_repo->findBy(['recipient_user' => $source_user]);
+        foreach ($forwarded_emails as $forwarded_email) {
+            $this->log()->info("ForwardedEmail::setRecipientUser {$forwarded_email->getId()}");
+            $forwarded_email->setRecipientUser($target_user);
+        }
+
+        $run_record_repo = $this->entityManager()->getRepository(RunRecord::class);
+        $run_records = $run_record_repo->findBy(['user' => $source_user]);
+        foreach ($run_records as $run_record) {
+            $this->log()->info("RunRecord::setUser {$run_record->getId()}");
+            $run_record->setUser($target_user);
+        }
+
+        $news_reaction_repo = $this->entityManager()->getRepository(NewsReaction::class);
+        $news_reactions = $news_reaction_repo->findBy(['user' => $source_user]);
+        foreach ($news_reactions as $news_reaction) {
+            $this->log()->info("NewsReaction::setUser {$news_reaction->getId()}");
+            $news_reaction->setUser($target_user);
+        }
+
+        $termin_reaction_repo = $this->entityManager()->getRepository(TerminReaction::class);
+        $termin_reactions = $termin_reaction_repo->findBy(['user' => $source_user]);
+        foreach ($termin_reactions as $termin_reaction) {
+            $this->log()->info("TerminReaction::setUser {$termin_reaction->getId()}");
+            $termin_reaction->setUser($target_user);
+        }
+
+        $termin_repo = $this->entityManager()->getRepository(Termin::class);
+        $termine = $termin_repo->findBy(['organizer_user' => $source_user]);
+        foreach ($termine as $termin) {
+            $this->log()->info("Termin::setOrganizerUser {$termin->getId()}");
+            $termin->setOrganizerUser($target_user);
+        }
+
+        $termin_template_repo = $this->entityManager()->getRepository(TerminTemplate::class);
+        $termin_templates = $termin_template_repo->findBy(['organizer_user' => $source_user]);
+        foreach ($termin_templates as $termin_template) {
+            $this->log()->info("TerminTemplate::setOrganizerUser {$termin_template->getId()}");
+            $termin_template->setOrganizerUser($target_user);
+        }
+
         foreach ($this->entityUtils()->olzEntityClasses() as $class) {
             $olz_entity_repo = $this->entityManager()->getRepository($class);
             $olz_entities = $olz_entity_repo->findBy(['owner_user' => $source_user]);
@@ -281,6 +372,11 @@ class UserMergeCommand extends OlzCommand {
             foreach ($olz_entities as $olz_entity) {
                 $this->log()->info("{$class}::setLastModifiedByUser (created at {$olz_entity->getCreatedAt()->format('Y-m-d H:i:s')})");
                 $olz_entity->setLastModifiedByUser($target_user);
+            }
+            $olz_entities = $olz_entity_repo->findBy(['deleted_by_user' => $source_user]);
+            foreach ($olz_entities as $olz_entity) {
+                $this->log()->info("{$class}::setDeletedByUser (created at {$olz_entity->getCreatedAt()->format('Y-m-d H:i:s')})");
+                $olz_entity->setDeletedByUser($target_user);
             }
         }
 

@@ -24,7 +24,7 @@ class UpdateMeasurementsCommand extends OlzCommand {
     use MembersUtilsTrait;
 
     /** Bump to trigger a backfill whenever the measurement calculation changes. */
-    public const CALCULATION_VERSION = 4;
+    public const CALCULATION_VERSION = 5;
 
     private const EARLIEST_YEAR = 2006;
     private const EARLIEST_MONTH = 1;

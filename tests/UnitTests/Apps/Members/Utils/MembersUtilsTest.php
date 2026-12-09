@@ -113,6 +113,40 @@ final class MembersUtilsTest extends UnitTestCase {
         $this->assertFalse($utils->getMemberStatusEnabled([]));
     }
 
+    public function testGetMemberJoinedOnFallsBackToDefaultForActiveStatuses(): void {
+        $utils = new MembersUtils();
+        // Active statuses without a recorded "Eintritt" joined when records began.
+        foreach (['E', 'A', 'Sp', 'Passivmitglied', 'Aktivmitglied'] as $status) {
+            $this->assertSame(
+                '2006-01-13',
+                $utils->getMemberJoinedOn(['Status' => $status, 'Eintritt' => ''])?->format('Y-m-d'),
+                "Status {$status} should fall back to 2006-01-13",
+            );
+        }
+    }
+
+    public function testGetMemberJoinedOnDoesNotFallBackForInactiveStatuses(): void {
+        $utils = new MembersUtils();
+        // Inactive / unknown statuses keep a missing joined date.
+        foreach (['Kein Mitglied', 'Ehemaliges Mitglied', 'Verstorben', 'V', 'Unbekannter Status', ''] as $status) {
+            $this->assertNull(
+                $utils->getMemberJoinedOn(['Status' => $status, 'Eintritt' => '']),
+                "Status {$status} should not get a fallback joined date",
+            );
+        }
+        // No status at all (e.g. partial data) does not get a fallback either.
+        $this->assertNull($utils->getMemberJoinedOn(['Eintritt' => '']));
+    }
+
+    public function testGetMemberJoinedOnPrefersExplicitEintritt(): void {
+        $utils = new MembersUtils();
+        // A recorded "Eintritt" always wins over the fallback.
+        $this->assertSame(
+            '2020-03-13',
+            $utils->getMemberJoinedOn(['Status' => 'E', 'Eintritt' => '13.03.2020'])?->format('Y-m-d')
+        );
+    }
+
     public function testIsMemberActiveAt(): void {
         $utils = new MembersUtils();
         /** @param array<string, string> $data */
@@ -174,6 +208,17 @@ final class MembersUtilsTest extends UnitTestCase {
             'INFO Field Vorname was updated.',
             'INFO Field Benutzer-Id was updated.',
         ], $this->getLogs());
+    }
+
+    public function testUpdateFallsBackJoinedOnForActiveStatusWithoutEintritt(): void {
+        $utils = new MembersUtils();
+        $user = $this->makeUser();
+        $member = $this->makeMemberForUser($user, ['Status' => 'A', 'Eintritt' => '']);
+
+        $utils->update($member, $user);
+
+        $this->assertSame('2006-01-13', $user->getJoinedOn()?->format('Y-m-d'));
+        $this->assertNull($user->getLeftOn());
     }
 
     private function makeUser(): User {

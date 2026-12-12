@@ -37,6 +37,7 @@ final class ProfilTest extends SystemTestCase {
     public function testProfilUpdateUser(): void {
         $this->login('karten', 'kar73n');
         $this->loadUrl($this->getUrl());
+        $this->assertSame('Mitgliedschaft: 🚫', $this->filter('.info-container.membership')->text(''));
         $this->assertSame('Benutzername: karten', $this->filter('.info-container.username')->text(''));
         $this->assertSame("(Keine Adresse)\n(Keine PLZ) (Kein Ort) (Keine Region, Kein Land)", $this->filter('.info-container.address')->getText());
         $this->assertSame('Geburtsdatum: (Unbekannt)', $this->filter('.info-container.birthdate')->text(''));
@@ -60,6 +61,7 @@ final class ProfilTest extends SystemTestCase {
         $this->click('#edit-user-modal #submit-button');
 
         $this->loadUrl($this->getUrl());
+        $this->assertSame('Mitgliedschaft: 🚫', $this->filter('.info-container.membership')->text(''));
         $this->assertSame('Benutzername: karten', $this->filter('.info-container.username')->text(''));
         $this->assertSame("Zimmerbergstrasse 270\n8800 Thalwil (ZH, CH)", $this->filter('.info-container.address')->getText());
         $this->assertSame('Geburtsdatum: 12.03.1999', $this->filter('.info-container.birthdate')->text(''));

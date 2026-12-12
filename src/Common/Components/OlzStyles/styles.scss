@@ -452,6 +452,20 @@ a {
         }
     }
 
+    &[href='#login-dialog'] {
+        background-image: none;
+        background-color: #42f;
+        border-radius: 5px;
+        color: #fff;
+        margin: 1px 2px;
+        padding: 2px 4px;
+
+        &:hover {
+            filter: none;
+            background-color: #31d;
+        }
+    }
+
     &[href^='http://'], &[href^='https://'] {
         background-image: url('../../../../assets/icns/link_external_16.svg');
 

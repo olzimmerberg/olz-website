@@ -139,10 +139,15 @@ class OlzUserDetail extends OlzRootComponent {
             }
         }
 
+        $membership = $user->isMember()
+            ? ($user->getJoinedOn() ? "✅ seit {$user->getJoinedOn()->format('d.m.Y')}" : "✅")
+            : ($user->getLeftOn() ? "🚫 seit {$user->getLeftOn()->format('d.m.Y')}" : "🚫");
+
         $out .= <<<ZZZZZZZZZZ
             <div class='edit-user-container'>{$edit_admin}</div>
             <div class='image-container'>{$img_html}</div>
             <h1 class='name-container'>{$user->getFullName()}</h1>
+            <div class='info-container membership'>Mitgliedschaft: {$membership}</div>
             <div class='info-container username'>Benutzername: {$user->getUsername()}</div>
             ZZZZZZZZZZ;
         if ($can_edit) {

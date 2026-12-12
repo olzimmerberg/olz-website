@@ -39,6 +39,8 @@ class IntegrationTestCase extends KernelTestCase {
             'HTTP_USER_AGENT' => 'Mozilla/5.0 (cloud; RiscV) Selenium (like Gecko)',
             'PHP_SELF' => 'fake-php-self',
         ];
+        // Panther's PHPUnit extension reads the CLI arguments (e.g. on test failure).
+        $_SERVER['argv'] = $this->previous_server['argv'] ?? [];
         WithUtilsCache::reset();
 
         $kernel = self::bootKernel();

@@ -40,6 +40,26 @@ CREATE OR REPLACE VIEW users_latest_login AS
 ```
 
 ```
+CREATE OR REPLACE VIEW users_members AS
+    SELECT
+        u.id AS user_id,
+        u.username,
+        u.last_name,
+        u.first_name,
+        u.city,
+        IF(u.password IS NULL OR u.password = '', '', '***') AS password,
+        DATE(u.deleted_at) AS user_deleted_at,
+        DATE(u.last_login_at) AS last_login_at,
+        DATE(u.joined_on) AS joined_on,
+        DATE(u.left_on) AS left_on,
+        m.id AS member_id,
+        DATE(m.deleted_at) AS member_deleted_at
+    FROM users u
+        LEFT JOIN members m ON (m.user_id = u.id)
+    ORDER BY u.last_name ASC, u.first_name ASC;
+```
+
+```
 CREATE OR REPLACE VIEW counter_angebot AS
     SELECT date_range, page, counter
     FROM counter

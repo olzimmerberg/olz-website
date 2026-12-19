@@ -9,7 +9,7 @@ namespace Olz\Startseite\Components\AbstractOlzTile;
 use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Users\User;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 abstract class AbstractOlzTile extends OlzComponent {
     abstract public function getRelevance(?User $user): float;
 

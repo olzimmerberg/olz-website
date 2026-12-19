@@ -8,7 +8,12 @@ namespace Olz\Common\Components\OlzMapData;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   name?: string,
+ *   year?: ?string,
+ *   scale?: ?string,
+ * }> */
 class OlzMapData extends OlzComponent {
     public function getHtml(mixed $args): string {
         $name = $args['name'] ?? '';

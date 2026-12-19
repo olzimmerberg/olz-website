@@ -13,7 +13,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzPanini2024MasksParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{mask?: string}> */
 class OlzPanini2024Masks extends OlzRootComponent {
     public function hasAccess(): bool {
         return (new Metadata())->isAccessibleToUser($this->authUtils()->getCurrentUser());

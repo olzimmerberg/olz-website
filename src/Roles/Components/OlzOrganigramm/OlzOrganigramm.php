@@ -6,7 +6,7 @@ use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Roles\Role;
 use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzOrganigramm extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

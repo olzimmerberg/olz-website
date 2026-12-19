@@ -13,7 +13,7 @@ use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 class OlzRoleDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{ressort: string}> */
 class OlzRoleDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

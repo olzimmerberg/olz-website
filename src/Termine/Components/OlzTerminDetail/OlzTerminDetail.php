@@ -21,7 +21,7 @@ use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 class OlzTerminDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: int}> */
 class OlzTerminDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;
@@ -112,7 +112,7 @@ class OlzTerminDetail extends OlzRootComponent {
         $entityManager = $this->dbUtils()->getEntityManager();
         $user = $this->authUtils()->getCurrentUser();
         $is_member = $this->authUtils()->hasPermission('termine') || ($user?->isMember() ?? false);
-        $id = $args['id'] ?? null;
+        $id = $args['id'];
 
         $termin_repo = $entityManager->getRepository(Termin::class);
         $is_not_archived = $this->termineUtils()->getIsNotArchivedCriteria();
@@ -209,7 +209,7 @@ class OlzTerminDetail extends OlzRootComponent {
         if ($parent_termin) {
             $out .= "<div class='parent-termin-container'>";
             $out .= OlzTermineListItem::render([
-                'id' => $parent_termin->getId(),
+                'id' => $parent_termin->getId() ?? 0,
                 'owner_user_id' => $parent_termin->getOwnerUser()?->getId(),
                 'start_date' => $parent_termin->getStartDate()->format('Y-m-d'),
                 'start_time' => $parent_termin->getStartTime()?->format('H:i:s'),
@@ -328,7 +328,7 @@ class OlzTerminDetail extends OlzRootComponent {
         ]);
         foreach ($sub_termine as $sub_termin) {
             $out .= OlzTermineListItem::render([
-                'id' => $sub_termin->getId(),
+                'id' => $sub_termin->getId() ?? 0,
                 'owner_user_id' => $sub_termin->getOwnerUser()?->getId(),
                 'start_date' => $sub_termin->getStartDate()->format('Y-m-d'),
                 'start_time' => $sub_termin->getStartTime()?->format('H:i:s'),

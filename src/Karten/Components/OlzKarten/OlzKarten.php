@@ -15,7 +15,7 @@ use Olz\Repository\Snippets\PredefinedSnippet;
 class OlzKartenParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzKarten extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

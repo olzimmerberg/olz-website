@@ -2,10 +2,11 @@
 
 namespace Olz\Apps\Common\Components\OlzNoAppAccess;
 
+use Olz\Apps\BaseAppMetadata;
 use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Users\User;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{app: BaseAppMetadata}> */
 class OlzNoAppAccess extends OlzComponent {
     public function getHtml(mixed $args): string {
         $no_access_out = <<<'ZZZZZZZZZZ'

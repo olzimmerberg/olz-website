@@ -16,7 +16,7 @@ use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 class OlzTerminTemplateDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: int}> */
 class OlzTerminTemplateDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return $this->authUtils()->hasPermission('termine');
@@ -68,7 +68,7 @@ class OlzTerminTemplateDetail extends OlzRootComponent {
 
         $code_href = $this->envUtils()->getCodeHref();
         $code_path = $this->envUtils()->getCodePath();
-        $id = $args['id'] ?? null;
+        $id = $args['id'];
 
         $termin_template = $this->getTerminTemplateById($id);
 

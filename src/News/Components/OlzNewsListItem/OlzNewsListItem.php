@@ -4,9 +4,14 @@ namespace Olz\News\Components\OlzNewsListItem;
 
 use Olz\Common\Components\OlzComponent;
 use Olz\Common\Components\OlzPostingListItem\OlzPostingListItem;
+use Olz\Entity\News\NewsEntry;
 use Olz\News\Components\OlzAuthorBadge\OlzAuthorBadge;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   news_entry: NewsEntry,
+ *   json_mode?: string,
+ * }> */
 class OlzNewsListItem extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();
@@ -44,7 +49,7 @@ class OlzNewsListItem extends OlzComponent {
         }
 
         $author_badge = OlzAuthorBadge::render([
-            'news_id' => $news_entry->getId(),
+            'news_id' => $news_entry->getId() ?? 0,
             'user' => $author_user,
             'role' => $author_role,
             'name' => $author_name,
@@ -59,7 +64,7 @@ class OlzNewsListItem extends OlzComponent {
         $edit_admin = '';
         if ($can_edit) {
             $json_id = json_encode($id);
-            $json_mode = $args['json_mode'];
+            $json_mode = $args['json_mode'] ?? '';
             $edit_admin = <<<ZZZZZZZZZZ
                 <button
                     class='btn btn-outline-auth btn-sm edit-news-list-button'

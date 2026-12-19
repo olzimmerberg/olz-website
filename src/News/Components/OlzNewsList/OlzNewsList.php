@@ -23,7 +23,7 @@ use Olz\News\Utils\NewsUtils;
 class OlzNewsListParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzNewsList extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

@@ -13,8 +13,8 @@ VALUES
     ('1', '1', 'Test', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2021-09-13 22:59:11', NULL, NULL, NULL, '1'),
     ('2', '3', 'WebDAV', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2021-09-13 23:00:00', NULL, NULL, NULL, '1'),
     ('3', '1', 'Calendar', 'cccccccccccccccccccccccccccccccc', '2026-06-16 23:00:00', NULL, NULL, NULL, '1'),
-    ('42', '42', 'access', 'public_dev_data_access_token', '2023-04-22 14:00:00', NULL, NULL, NULL, '1'),
-    ('11', '1', 'refresh', '538feada88145fad7a3dbe88036cfca3ae4ca89617cf4cf67504002fd5303b5d', '2020-08-15 16:51:00', '2021-08-15 16:51:00', NULL, NULL, '1');
+    ('11', '1', 'refresh', '538feada88145fad7a3dbe88036cfca3ae4ca89617cf4cf67504002fd5303b5d', '2020-08-15 16:51:00', '2021-08-15 16:51:00', '538feada88145fad7a3dbe88036cfca3ae4ca89617cf4cf67504002fd5303b5d', '2020-08-15 16:51:00', '2'),
+    ('42', '42', 'access', 'public_dev_data_access_token', '2023-04-22 14:00:00', NULL, NULL, NULL, '1');
 
 -- Table anmelden_bookings
 
@@ -647,13 +647,13 @@ VALUES
     ('26', 'holz', NULL, 'Heftli \"HOLZ\"', '# Heftli \"HOLZ\"\n\n', '3', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '2', NULL, NULL, NULL),
     ('27', 'revisoren', NULL, 'Revisoren', '# Revisoren\n\n', '4', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '0', NULL, NULL, NULL),
     ('28', 'ersatzrevisoren', NULL, 'Ersatzrevisor', '# Ersatzrevisor\n\n', '27', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '0', NULL, NULL, NULL),
-    ('29', 'sektionen', NULL, 'Sektionen', '# Sektionen\n\n', '5', '1', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '0', NULL, NULL, NULL),
-    ('30', 'sektion-adliswil', NULL, 'Adliswil', '# Orientierungslauf-Verein Adliswil\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '0', NULL, NULL, NULL),
-    ('31', 'sektion-horgen', NULL, 'Horgen', '# Orientierungslauf-Verein Horgen\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '1', NULL, NULL, NULL),
-    ('32', 'sektion-langnau', NULL, 'Langnau', '# Orientierungslauf-Verein Langnau am Albis\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '2', NULL, NULL, NULL),
-    ('33', 'sektion-richterswil', NULL, 'Richterswil', '# Orientierungslauf-Verein Richterswil\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '3', NULL, NULL, NULL),
-    ('34', 'sektion-thalwil', NULL, 'Thalwil', '# Orientierungslauf-Verein Thalwil\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '4', NULL, NULL, NULL),
-    ('35', 'sektion-waedenswil', NULL, 'Wädenswil', '# Orientierungslauf-Verein Wädenswil\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '5', NULL, NULL, NULL),
+    ('29', 'sektionen', NULL, 'Sektionen', '# Sektionen\n\n{{GRAPH:\n  Adliswil=num_members_in_8134,\n  Horgen=num_members_in_8810+num_members_in_8815+num_members_in_8816,\n  Langnau am Albis=num_members_in_8135,\n  Oberrieden=num_members_in_8942,\n  Richterswil=num_members_in_8805+num_members_in_8833+num_members_in_8832,\n  Thalwil=num_members_in_8136+num_members_in_8800+num_members_in_8802+num_members_in_8803,\n  Wädenswil=num_members_in_8804+num_members_in_8820+num_members_in_8824+num_members_in_8825,\n  Zürich=num_members_in_8000+num_members_in_8032+num_members_in_8045+num_members_in_8038+num_members_in_8050+num_members_in_8003+num_members_in_8048+num_members_in_8047+num_members_in_8055+num_members_in_8057+num_members_in_8041+num_members_in_8052+num_members_in_8049\n}}\n\n', '5', '1', '', '', NULL, NULL, NULL, '1', '2024-03-13 20:52:06', '2020-08-15 16:51:00', '0.5', NULL, NULL, NULL),
+    ('30', 'sektion-adliswil', NULL, 'Adliswil', '# Orientierungslauf-Verein Adliswil\n\n{{GRAPH:Adliswil=num_members_in_8134}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '0', NULL, NULL, NULL),
+    ('31', 'sektion-horgen', NULL, 'Horgen', '# Orientierungslauf-Verein Horgen\n\n{{GRAPH:Horgen=num_members_in_8810+num_members_in_8815+num_members_in_8816}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '1', NULL, NULL, NULL),
+    ('32', 'sektion-langnau', NULL, 'Langnau', '# Orientierungslauf-Verein Langnau am Albis\n\n{{GRAPH:Langnau am Albis=num_members_in_8135}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '2', NULL, NULL, NULL),
+    ('33', 'sektion-richterswil', NULL, 'Richterswil', '# Orientierungslauf-Verein Richterswil\n\n{{GRAPH:Richterswil=num_members_in_8805+num_members_in_8833+num_members_in_8832}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '3', NULL, NULL, NULL),
+    ('34', 'sektion-thalwil', NULL, 'Thalwil', '# Orientierungslauf-Verein Thalwil\n\n{{GRAPH:Thalwil=num_members_in_8136+num_members_in_8800+num_members_in_8802+num_members_in_8803}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '4', NULL, NULL, NULL),
+    ('35', 'sektion-waedenswil', NULL, 'Wädenswil', '# Orientierungslauf-Verein Wädenswil\n\n{{GRAPH:Wädenswil=num_members_in_8804+num_members_in_8820+num_members_in_8824+num_members_in_8825}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '5', NULL, NULL, NULL),
     ('36', 'ol-und-umwelt', NULL, 'OL und Umwelt', '# OL und Umwelt\n\n', '5', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '1', NULL, NULL, NULL),
     ('37', 'versa', 'mira', 'Prävention sexueller Ausbeutung', '# Prävention sexueller Ausbeutung\n\n', '5', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '2', NULL, NULL, NULL),
     ('38', 'archiv', NULL, 'Chronik & Archiv', '# Chronik & Archiv\n\n', '6', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '0', NULL, NULL, NULL),
@@ -671,7 +671,7 @@ VALUES
     ('50', 'gold-athleten', NULL, 'Athleten', '# Athleten\n\n', '44', '0', '', 'kaderblog', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '1', NULL, NULL, NULL),
     ('51', 'fan-olz-elite', NULL, 'Fan OLZ Elite', '# Fan OLZ Elite\n\n', '8', '1', '', '', NULL, NULL, NULL, NULL, '2024-03-20 20:52:06', '2024-03-20 20:52:06', '3', '4', NULL, NULL),
     ('52', 'deleted-role', NULL, 'SOFT DELETED', '# SOFT DELETED\n\n', '5', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-20 20:52:06', '2024-03-20 20:52:06', '4', NULL, '2020-01-01 00:00:00', '42'),
-    ('53', 'sektion-oberrieden', NULL, 'Oberrieden', '# Orientierungslauf-Verein Oberrieden\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '6', NULL, NULL, NULL);
+    ('53', 'sektion-oberrieden', NULL, 'Oberrieden', '# Orientierungslauf-Verein Oberrieden\n\n{{GRAPH:Oberrieden=num_members_in_8942}}\n\n', '29', '0', '', '', NULL, NULL, NULL, NULL, '2024-03-13 20:52:06', '2024-03-13 20:52:06', '6', NULL, NULL, NULL);
 
 -- Table sessions
 -- (sessions omitted)

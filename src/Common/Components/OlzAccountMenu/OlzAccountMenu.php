@@ -5,7 +5,7 @@ namespace Olz\Common\Components\OlzAccountMenu;
 use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Users\User;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzAccountMenu extends OlzComponent {
     public function getHtml(mixed $args): string {
         $out = '';

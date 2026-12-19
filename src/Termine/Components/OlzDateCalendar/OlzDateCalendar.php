@@ -4,7 +4,14 @@ namespace Olz\Termine\Components\OlzDateCalendar;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   date?: \DateTime|string|null,
+ *   size?: string,
+ *   weekday?: string,
+ *   day?: string,
+ *   month?: string,
+ * }> */
 class OlzDateCalendar extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

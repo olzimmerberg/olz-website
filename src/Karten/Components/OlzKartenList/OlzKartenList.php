@@ -6,7 +6,7 @@ use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Karten\Karte;
 use Olz\Karten\Components\OlzKartenListItem\OlzKartenListItem;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzKartenList extends OlzComponent {
     public function getHtml(mixed $args): string {
         $out = '';

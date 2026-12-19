@@ -4,7 +4,7 @@ namespace Olz\News\Components\OlzArticleMetadata;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{id: int}> */
 class OlzArticleMetadata extends OlzComponent {
     public function getHtml(mixed $args): string {
         $db = $this->dbUtils()->getDb();

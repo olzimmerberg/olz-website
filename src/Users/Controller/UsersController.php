@@ -34,7 +34,7 @@ class UsersController extends AbstractController {
     ): Response {
         return $httpUtils->measure($request, [], function () use ($olzUserDetail, $authUtils) {
             $out = $olzUserDetail->getHtml([
-                'id' => $authUtils->getCurrentUser()?->getId(),
+                'id' => $authUtils->getCurrentUser()?->getId() ?? 0,
             ]);
             return new Response($out);
         });

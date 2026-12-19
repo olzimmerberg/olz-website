@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Olz\Tests\Fake\Entity\Roles;
 
+use Olz\Common\Utils\LogTrait;
 use Olz\Entity\Roles\Role;
 use Olz\Repository\Roles\PredefinedRole;
 use Olz\Tests\Fake\Entity\Common\FakeOlzRepository;
@@ -12,12 +13,33 @@ use Olz\Tests\Fake\Entity\Common\FakeOlzRepository;
  * @extends FakeOlzRepository<Role>
  */
 class FakeRoleRepository extends FakeOlzRepository {
+    use LogTrait;
+
     public string $olzEntityClass = Role::class;
     public string $fakeOlzEntityClass = FakeRole::class;
 
     public function getPredefinedRole(PredefinedRole $predefined_role): ?Role {
         $role = FakeRole::defaultRole(fresh: true);
         $role->setUsername("{$predefined_role->value}.fake");
+        return $role;
+    }
+
+    public function findActiveByUsername(string $username): ?Role {
+        $role = $this->findOneBy(['username' => $username, 'deleted_at' => null]);
+        if ($role !== null) {
+            return $role;
+        }
+
+        $role = $this->findOneBy(['old_username' => $username, 'deleted_at' => null]);
+        if ($role === null) {
+            return null;
+        }
+
+        $this->log()->notice(
+            "Old username {$role->getOldUsername()} of Role {$role->getId()}"
+            ." is still used. Use {$role->getUsername()} instead!"
+        );
+
         return $role;
     }
 

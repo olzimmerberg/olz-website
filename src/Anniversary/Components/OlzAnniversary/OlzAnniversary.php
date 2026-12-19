@@ -18,7 +18,7 @@ use Olz\Repository\Snippets\PredefinedSnippet;
 class OlzAnniversaryParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzAnniversary extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

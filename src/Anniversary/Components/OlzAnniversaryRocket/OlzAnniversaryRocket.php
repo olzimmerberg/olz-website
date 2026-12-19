@@ -9,7 +9,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzAnniversaryRocketParams extends HttpParams {
 }
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzAnniversaryRocket extends OlzComponent {
     public function getHtml(mixed $args): string {
         $this->httpUtils()->validateGetParams(OlzAnniversaryRocketParams::class);

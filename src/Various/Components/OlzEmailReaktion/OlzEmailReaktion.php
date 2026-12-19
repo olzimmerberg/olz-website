@@ -11,7 +11,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzEmailReaktionParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzEmailReaktion extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

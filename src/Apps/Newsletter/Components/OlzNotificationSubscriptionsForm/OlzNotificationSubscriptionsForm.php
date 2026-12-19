@@ -4,8 +4,13 @@ namespace Olz\Apps\Newsletter\Components\OlzNotificationSubscriptionsForm;
 
 use Olz\Common\Components\OlzComponent;
 use Olz\Constants\NotificationType;
+use Olz\Entity\NotificationSubscription;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   subscriptions: list<NotificationSubscription>,
+ *   disabled?: bool,
+ * }> */
 class OlzNotificationSubscriptionsForm extends OlzComponent {
     public function getHtml(mixed $args): string {
         $subscriptions = $args['subscriptions'];
@@ -32,7 +37,7 @@ class OlzNotificationSubscriptionsForm extends OlzComponent {
         $weekly_summary_termine_checked = '';
         foreach ($subscriptions as $subscription) {
             $notification_type = $subscription->getNotificationType();
-            $args = json_decode($subscription->getNotificationTypeArgs(), true);
+            $args = json_decode($subscription->getNotificationTypeArgs() ?? '', true);
             switch ($notification_type) {
                 case NotificationType::DAILY_SUMMARY:
                     $daily_summary_checked = ' checked';

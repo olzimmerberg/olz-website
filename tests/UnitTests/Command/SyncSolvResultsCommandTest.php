@@ -7,6 +7,7 @@ namespace Olz\Tests\UnitTests\Command;
 use Olz\Command\SyncSolvResultsCommand;
 use Olz\Common\Utils\WithUtilsCache;
 use Olz\Entity\SolvEvent;
+use Olz\Entity\SolvResult;
 use Olz\Fetchers\SolvFetcher;
 use Olz\Tests\UnitTests\Common\UnitTestCase;
 use Symfony\Component\Console\Input\ArrayInput;
@@ -158,6 +159,8 @@ final class SyncSolvResultsCommandTest extends UnitTestCase {
 
         $solv_event_repo = $entity_manager->getRepository(SolvEvent::class);
         $this->assertSame([20201 => '1234'], $solv_event_repo->updatedRankIdBySolvUid);
+        $solv_result_repo = $entity_manager->getRepository(SolvResult::class);
+        $this->assertSame([20201], $solv_result_repo->deletedUnassignedResultsForEventUids);
         $this->assertSame('Martin Tester', $flushed[0]->getName());
         $this->assertSame('Unser Gewinner', $flushed[1]->getName());
         $this->assertSame('Toni Pfister', $flushed[2]->getName());

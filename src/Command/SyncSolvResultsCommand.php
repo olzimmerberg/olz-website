@@ -4,6 +4,7 @@ namespace Olz\Command;
 
 use Olz\Command\Common\OlzCommand;
 use Olz\Entity\SolvEvent;
+use Olz\Entity\SolvResult;
 use Olz\Parsers\SolvResultParser;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -88,6 +89,11 @@ class SyncSolvResultsCommand extends OlzCommand {
                 $results = $this->solvResultParser->parse_solv_event_result_html($html, $solv_uid);
                 $results_count = count($results);
                 $this->logAndOutput("Number of results fetched & parsed: {$results_count}");
+                // Remove any unassigned results left behind by an aborted
+                // previous run, so that re-importing them does not create
+                // duplicate rows.
+                $solv_result_repo = $this->entityManager()->getRepository(SolvResult::class);
+                $solv_result_repo->deleteUnassignedResultsForEvent($solv_uid);
                 foreach ($results as $result) {
                     try {
                         $this->entityManager()->persist($result);

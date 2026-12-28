@@ -70,6 +70,17 @@ class SolvResultRepository extends OlzRepository {
         return $query->execute();
     }
 
+    public function deleteUnassignedResultsForEvent(int $event_uid): mixed {
+        $sane_event_uid = intval($event_uid);
+        $dql = "
+            DELETE {$this->entityClass} sr
+            WHERE sr.event = '{$sane_event_uid}'
+            AND sr.person = '0'
+        ";
+        $query = $this->getEntityManager()->createQuery($dql);
+        return $query->execute();
+    }
+
     public function solvPersonHasResults(int $id): bool {
         $sane_id = intval($id);
         $dql = "

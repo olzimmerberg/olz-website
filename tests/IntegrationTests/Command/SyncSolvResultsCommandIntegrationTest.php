@@ -239,6 +239,29 @@ final class SyncSolvResultsCommandIntegrationTest extends IntegrationTestCase {
         });
     }
 
+    public function testMultipleRunsDoNotDuplicateResults(): void {
+        $this->withLockedDb(function () {
+            $job = $this->getSut();
+            WithUtilsCache::set('solvFetcher', new FakeSyncSolvResultsCommandIntegrationTestSolvFetcher());
+            $input = new ArrayInput(['year' => '2020']);
+            $output = new BufferedOutput();
+
+            $job->run($input, $output);
+
+            $entity_manager = $this->getEntityManager();
+            $solv_result_repo = $entity_manager->getRepository(SolvResult::class);
+            $count_after_first_run = count($solv_result_repo->findAll());
+
+            // A second run (e.g. after an aborted sync) must not insert the
+            // same results again.
+            $job->run($input, $output);
+            $count_after_second_run = count($solv_result_repo->findAll());
+
+            $this->assertGreaterThan(0, $count_after_first_run);
+            $this->assertSame($count_after_first_run, $count_after_second_run);
+        });
+    }
+
     protected function getSut(): SyncSolvResultsCommand {
         // @phpstan-ignore-next-line
         return self::getContainer()->get(SyncSolvResultsCommand::class);

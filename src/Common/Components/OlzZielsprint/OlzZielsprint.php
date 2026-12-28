@@ -4,7 +4,7 @@ namespace Olz\Common\Components\OlzZielsprint;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzZielsprint extends OlzComponent {
     public function getHtml(mixed $args): string {
         $out = '';

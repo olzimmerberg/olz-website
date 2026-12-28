@@ -3,11 +3,19 @@
 namespace Olz\Users\Components\OlzUserInfoModal;
 
 use Olz\Common\Components\OlzComponent;
+use Olz\Entity\Users\User;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   user: ?User,
+ *   mode?: string,
+ * }> */
 class OlzUserInfoModal extends OlzComponent {
     public function getHtml(mixed $args): string {
         $user = $args['user'];
+        if ($user === null) {
+            return '';
+        }
         $mode = $args['mode'] ?? 'name';
         $user_id = intval($user->getId());
         $esc_full_name = htmlspecialchars($user->getFullName());
@@ -18,7 +26,7 @@ class OlzUserInfoModal extends OlzComponent {
                     href='#'
                     title='{$esc_full_name}'
                     onclick='return olz.initOlzUserInfoModal({$user_id})'
-                    class='olz-user-info-modal-trigger name'
+                    class='no-style olz-user-info-modal-trigger name'
                 >
                     {$esc_full_name}
                 </a>
@@ -33,7 +41,7 @@ class OlzUserInfoModal extends OlzComponent {
                 <a
                     href='#'
                     onclick='return olz.initOlzUserInfoModal({$user_id})'
-                    class='olz-user-info-modal-trigger'
+                    class='no-style olz-user-info-modal-trigger'
                 >
                     {$img_html}
                     <div title='{$esc_full_name}' class='name'>{$esc_full_name}</div>

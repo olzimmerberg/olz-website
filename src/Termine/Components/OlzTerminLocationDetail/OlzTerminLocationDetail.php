@@ -13,7 +13,7 @@ use Olz\Entity\Termine\TerminLocation;
 class OlzTerminLocationDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: int}> */
 class OlzTerminLocationDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return $this->authUtils()->hasPermission('termine');
@@ -57,7 +57,7 @@ class OlzTerminLocationDetail extends OlzRootComponent {
 
         $code_href = $this->envUtils()->getCodeHref();
         $user = $this->authUtils()->getCurrentUser();
-        $id = $args['id'] ?? null;
+        $id = $args['id'];
 
         $termin_location = $this->getTerminLocationById($id);
 

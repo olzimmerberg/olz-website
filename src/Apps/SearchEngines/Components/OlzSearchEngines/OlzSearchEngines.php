@@ -12,7 +12,7 @@ use Olz\Common\Utils\HttpParams;
 class OlzSearchEnginesParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzSearchEngines extends OlzRootComponent {
     public function hasAccess(): bool {
         return (new Metadata())->isAccessibleToUser($this->authUtils()->getCurrentUser());

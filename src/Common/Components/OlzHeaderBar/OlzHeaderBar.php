@@ -10,7 +10,11 @@ use Olz\Common\Components\OlzAccountMenu\OlzAccountMenu;
 use Olz\Common\Components\OlzComponent;
 use Olz\Common\Components\OlzMenu\OlzMenu;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   back_link?: ?string,
+ *   skip_auth_menu?: bool,
+ * }> */
 class OlzHeaderBar extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

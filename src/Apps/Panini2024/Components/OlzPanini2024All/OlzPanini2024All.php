@@ -16,7 +16,7 @@ use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 class OlzPanini2024AllParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{}> */
 class OlzPanini2024All extends OlzRootComponent {
     public function hasAccess(): bool {
         return (new Metadata())->isAccessibleToUser($this->authUtils()->getCurrentUser());

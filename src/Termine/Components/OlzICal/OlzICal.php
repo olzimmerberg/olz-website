@@ -12,7 +12,7 @@ use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Termine\Termin;
 use Olz\Entity\Termine\TerminReaction;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzICal extends OlzComponent {
     public function getHtml(mixed $args): string {
         $jahr = $this->dateUtils()->getCurrentDateInFormat('Y');

@@ -21,6 +21,25 @@ class RoleRepository extends OlzRepository {
         return $role;
     }
 
+    /**
+     * Finds an active role by username, falling back to the old username with a notice.
+     */
+    public function findActiveByUsername(string $username): ?Role {
+        $role = $this->findOneBy(['username' => $username, 'deleted_at' => null]);
+        if ($role !== null) {
+            return $role;
+        }
+        $role = $this->findOneBy(['old_username' => $username, 'deleted_at' => null]);
+        if ($role === null) {
+            return null;
+        }
+        $this->log()->notice(
+            "Old username {$role->getOldUsername()} of Role {$role->getId()}"
+            ." is still used. Use {$role->getUsername()} instead!"
+        );
+        return $role;
+    }
+
     public function findRoleFuzzilyByUsername(string $username): ?Role {
         $dql = "SELECT r FROM {$this->entityClass} r WHERE r.username LIKE ?1";
         $query = $this->getEntityManager()->createQuery($dql)->setParameter(1, $username);

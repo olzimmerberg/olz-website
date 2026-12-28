@@ -8,7 +8,7 @@ namespace Olz\Common\Components\OlzOrganizationData;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzOrganizationData extends OlzComponent {
     public function getHtml(mixed $args): string {
         $sports_organization_data = [

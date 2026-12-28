@@ -54,7 +54,7 @@ class FilesController extends AbstractController {
         Request $request,
         LoggerInterface $logger,
         OlzWebDav $olzWebDav,
-        ?string $path = null,
+        string $path = '',
     ): Response {
         $html_out = $olzWebDav->getHtml(['path' => $path]);
         $response = new Response($html_out);

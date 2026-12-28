@@ -7,7 +7,7 @@ use Olz\Common\Components\OlzComponent;
 use Olz\Entity\NotificationSubscription;
 use Olz\Entity\Users\User;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzEmailCard extends OlzComponent {
     public function getHtml(mixed $args): string {
         $code_href = $this->envUtils()->getCodeHref();

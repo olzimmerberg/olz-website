@@ -7,7 +7,7 @@ use Doctrine\Common\Collections\Order;
 use Olz\Common\Components\OlzComponent;
 use Olz\Entity\Service\Link;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{}> */
 class OlzLinks extends OlzComponent {
     public function getHtml(mixed $args): string {
         $has_permission = $this->authUtils()->hasPermission('links');

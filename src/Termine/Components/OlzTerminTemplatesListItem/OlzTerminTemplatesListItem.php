@@ -3,10 +3,11 @@
 namespace Olz\Termine\Components\OlzTerminTemplatesListItem;
 
 use Olz\Common\Components\OlzComponent;
+use Olz\Entity\Termine\TerminTemplate;
 use Olz\Termine\Components\OlzDateCalendar\OlzDateCalendar;
 use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{termin_template: TerminTemplate}> */
 class OlzTerminTemplatesListItem extends OlzComponent {
     public function getHtml(mixed $args): string {
         $db = $this->dbUtils()->getDb();
@@ -19,7 +20,7 @@ class OlzTerminTemplatesListItem extends OlzComponent {
         $id = $termin_template->getId();
         $start_time = $termin_template->getStartTime();
         $duration_seconds = $termin_template->getDurationSeconds();
-        $title = $termin_template->getTitle();
+        $title = $this->htmlUtils()->renderRaw($termin_template->getTitle() ?? '');
         $text = $termin_template->getText();
         $organizer = $termin_template->getOrganizerUser();
         $termin_location = $termin_template->getLocation();

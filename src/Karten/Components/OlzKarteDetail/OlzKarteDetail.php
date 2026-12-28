@@ -10,7 +10,7 @@ use Olz\Common\Components\OlzRootComponent;
 use Olz\Entity\Karten\Karte;
 use Olz\Repository\Snippets\PredefinedSnippet;
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: ?int}> */
 class OlzKarteDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

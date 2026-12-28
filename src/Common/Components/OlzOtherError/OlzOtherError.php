@@ -8,7 +8,7 @@ use Olz\Common\Components\OlzHeaderWithoutRouting\OlzHeaderWithoutRouting;
 use Olz\Entity\Roles\Role;
 use Olz\Repository\Roles\PredefinedRole;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/** @extends OlzComponent<array{http_status_code?: int}> */
 class OlzOtherError extends OlzComponent {
     public function getHtml(mixed $args): string {
         $http_status_code = $args['http_status_code'] ?? 500;

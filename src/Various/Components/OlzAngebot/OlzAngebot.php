@@ -13,7 +13,7 @@ use Olz\Repository\Snippets\PredefinedSnippet;
 class OlzAngebotParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{audience?: string}> */
 class OlzAngebot extends OlzRootComponent {
     public function hasAccess(): bool {
         return true;

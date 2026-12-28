@@ -92,7 +92,7 @@ class OlzFuerEinsteiger extends OlzRootComponent {
             function ($training) use ($code_href) {
                 $id = $training->getId();
                 $date = $this->dateUtils()->compactDate($training->getStartDate());
-                $title = $training->getTitle();
+                $title = $this->htmlUtils()->renderRaw($training->getTitle() ?? '');
                 return "<li><a href='{$code_href}termine/{$id}'>
                     <b>{$date}</b> {$title}
                 </a></li>";

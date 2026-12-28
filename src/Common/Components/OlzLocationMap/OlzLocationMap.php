@@ -4,7 +4,15 @@ namespace Olz\Common\Components\OlzLocationMap;
 
 use Olz\Common\Components\OlzComponent;
 
-/** @extends OlzComponent<array<string, mixed>> */
+/**
+ * @extends OlzComponent<array{
+ *   xkoord?: ?float,
+ *   ykoord?: ?float,
+ *   latitude?: ?float,
+ *   longitude?: ?float,
+ *   zoom?: int,
+ *   name?: string,
+ * }> */
 class OlzLocationMap extends OlzComponent {
     public static int $nonce = 0;
 

@@ -14,11 +14,6 @@
         border-radius: 4px;
         padding: 0 5px;
         cursor: pointer;
-
-        &:hover {
-            background-color: rgba(colors.$olz-bg-dark, 0.3);
-            color: colors.$olz-bg-dark;
-        }
     }
 
     .image {
@@ -31,10 +26,19 @@
         transition: width 0.5s, height 0.5s, margin 0.5s;
         width: 84px;
     }
-}
 
-.olz-user-info-modal-trigger:hover {
-    color: rgb(0, 0, 0);
+    &:hover {
+        color: rgb(0, 0, 0);
+
+        &.name {
+            background-color: rgba(colors.$olz-bg-dark, 0.3);
+            color: colors.$olz-bg-dark;
+        }
+
+        .image {
+            filter: brightness(0.75);
+        }
+    }
 }
 
 #user-info-modal {

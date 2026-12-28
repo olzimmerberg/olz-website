@@ -40,3 +40,15 @@
         }
     }
 }
+
+.olz-role-info-modal {
+    .role-assignees {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .assignee {
+        text-align: center;
+    }
+}

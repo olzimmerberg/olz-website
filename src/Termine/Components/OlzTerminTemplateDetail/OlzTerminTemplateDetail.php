@@ -16,7 +16,7 @@ use Olz\Users\Components\OlzUserInfoModal\OlzUserInfoModal;
 class OlzTerminTemplateDetailParams extends HttpParams {
 }
 
-/** @extends OlzRootComponent<array<string, mixed>> */
+/** @extends OlzRootComponent<array{id: int}> */
 class OlzTerminTemplateDetail extends OlzRootComponent {
     public function hasAccess(): bool {
         return $this->authUtils()->hasPermission('termine');
@@ -68,7 +68,7 @@ class OlzTerminTemplateDetail extends OlzRootComponent {
 
         $code_href = $this->envUtils()->getCodeHref();
         $code_path = $this->envUtils()->getCodePath();
-        $id = $args['id'] ?? null;
+        $id = $args['id'];
 
         $termin_template = $this->getTerminTemplateById($id);
 
@@ -113,7 +113,7 @@ class OlzTerminTemplateDetail extends OlzRootComponent {
 
         $start_time = $termin_template->getStartTime() ?? '';
         $duration_seconds = $termin_template->getDurationSeconds() ?? '';
-        $title = $termin_template->getTitle() ?? '';
+        $title = $this->htmlUtils()->renderRaw($termin_template->getTitle() ?? '');
         $text = $termin_template->getText() ?? '';
         $documentation = $termin_template->getDocumentation() ?? '';
         $organizer = $termin_template->getOrganizerUser();
@@ -261,7 +261,7 @@ class OlzTerminTemplateDetail extends OlzRootComponent {
                     $this->termineUtils()->formatNotificationRecipients($termin_notification),
                 ));
                 $out .= "<td>{$row_admin}{$pretty_fires_earlier} vorher</td>";
-                $out .= "<td><b>{$termin_notification->getTitle()}</b></td>";
+                $out .= "<td><b>".$this->htmlUtils()->renderRaw($termin_notification->getTitle())."</b></td>";
                 $out .= "<td>{$pretty_recipients}</td>";
                 $out .= "</tr>";
             }

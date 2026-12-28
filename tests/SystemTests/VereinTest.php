@@ -80,6 +80,12 @@ final class VereinTest extends SystemTestCase {
         $this->loadUrl("{$this->getUrl()}/praesi");
         $this->screenshot('verein_praesi');
 
+        $this->loadUrl("{$this->getUrl()}/sektionen");
+        $this->screenshot('verein_sektionen');
+        if ($this->isInModes(['dev_rw', 'dev'])) {
+            $this->assertCount(1, $this->filter('.olz-embed-error'));
+        }
+
         $this->loadUrl("{$this->getUrl()}/finanzen");
         $this->screenshot('verein_finanzen');
 

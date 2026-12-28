@@ -15,6 +15,7 @@ use Olz\Entity\Common\DataStorageTrait;
 use Olz\Entity\Common\OlzEntity;
 use Olz\Entity\Common\SearchableInterface;
 use Olz\Entity\Common\TestableInterface;
+use Olz\Entity\SolvEvent;
 use Olz\Entity\Users\User;
 use Olz\Repository\Termine\TerminRepository;
 
@@ -116,6 +117,10 @@ class Termin extends OlzEntity implements DataStorageInterface, SearchableInterf
 
     #[ORM\Column(type: 'integer', nullable: true)]
     private ?int $solv_uid;
+
+    #[ORM\ManyToOne(targetEntity: SolvEvent::class)]
+    #[ORM\JoinColumn(name: 'solv_event_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?SolvEvent $solv_event;
 
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $image_ids;
@@ -247,6 +252,14 @@ class Termin extends OlzEntity implements DataStorageInterface, SearchableInterf
 
     public function setSolvId(?int $new_value): void {
         $this->solv_uid = $new_value;
+    }
+
+    public function getSolvEvent(): ?SolvEvent {
+        return $this->solv_event ?? null;
+    }
+
+    public function setSolvEvent(?SolvEvent $new_value): void {
+        $this->solv_event = $new_value;
     }
 
     public function getLatitude(): ?float {

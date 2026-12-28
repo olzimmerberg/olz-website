@@ -65,8 +65,8 @@ final class SyncSolvEventsCommandIntegrationTest extends IntegrationTestCase {
                 '6. Nationaler OL 🥶',
                 '59. Schweizer 5er Staffel',
                 'Zimmerberg Berg-OL',
-                '13. Zimmerberg-OL / JOM-Schlusslauf',
                 '4. Milchsuppe-Abend OL 2020',
+                '13. Zimmerberg-OL / JOM-Schlusslauf',
             ], array_map(function ($event) {
                 return $event->getName();
             }, $all_events));

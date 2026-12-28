@@ -13,12 +13,18 @@ use Olz\Repository\SolvEventRepository;
 
 #[ORM\Table(name: 'solv_events')]
 #[ORM\Index(name: 'date_index', columns: ['date'])]
+#[ORM\Index(name: 'solv_uid_index', columns: ['solv_uid'])]
+#[ORM\UniqueConstraint(name: 'solv_id_index', columns: ['solv_id'])]
 #[ORM\Entity(repositoryClass: SolvEventRepository::class)]
 class SolvEvent implements SearchableInterface, TestableInterface {
+    #[ORM\Id]
+    #[ORM\Column(type: 'integer', nullable: false)]
+    #[ORM\GeneratedValue]
+    private int $id;
+
     #[ORM\Column(type: 'string', length: 36, nullable: true)]
     private ?string $solv_id;
 
-    #[ORM\Id]
     #[ORM\Column(type: 'integer', nullable: false)]
     private int $solv_uid;
 
@@ -114,6 +120,7 @@ class SolvEvent implements SearchableInterface, TestableInterface {
 
     /** @var array<string, true> */
     private array $valid_field_names = [
+        'id' => true,
         'solv_id' => true,
         'solv_uid' => true,
         'date' => true,
@@ -147,7 +154,14 @@ class SolvEvent implements SearchableInterface, TestableInterface {
         'result_lists' => true,
         'last_modification' => true,
     ];
-    // PRIMARY KEY (`solv_uid`)
+
+    public function getId(): ?int {
+        return $this->id ?? null;
+    }
+
+    public function setId(int $new_value): void {
+        $this->id = $new_value;
+    }
 
     public function getSolvUid(): int {
         return $this->solv_uid;
@@ -426,11 +440,11 @@ class SolvEvent implements SearchableInterface, TestableInterface {
     }
 
     public static function getIdFieldNameForSearch(): string {
-        return 'solv_uid';
+        return 'id';
     }
 
     public function getIdForSearch(): int {
-        return $this->getSolvUid();
+        return intval($this->getId());
     }
 
     public function getTitleForSearch(): string {

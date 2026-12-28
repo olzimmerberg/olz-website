@@ -143,8 +143,8 @@ final class TermineTest extends SystemTestCase {
         $this->click('#create-termin-button');
         $this->waitForModal('#edit-termin-modal');
         $this->waitABit(); // Wait for TerminLabels
-        $this->click('#edit-termin-modal #solvId-field #dropdown-menu-button');
-        $this->click('#edit-termin-modal #solvId-field #entity-index-1');
+        $this->click('#edit-termin-modal #solvEventId-field #dropdown-menu-button');
+        $this->click('#edit-termin-modal #solvEventId-field #entity-index-1');
         $this->click('#edit-termin-modal #types-programm-input');
         $this->click('#edit-termin-modal #types-ol-input');
 

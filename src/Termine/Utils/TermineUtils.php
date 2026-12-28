@@ -338,19 +338,18 @@ class TermineUtils {
 
     public function updateTerminFromSolvEvent(Termin $termin, ?SolvEvent $solv_event_arg = null): void {
         $solv_id = $termin->getSolvId();
-        if (!$solv_id) {
-            $this->log()->warning("Update termin {$termin->getId()} from SOLV: no SOLV ID.");
+        $solv_event = $solv_event_arg ?? $termin->getSolvEvent();
+        if ($solv_event_arg !== null && $solv_id !== $solv_event_arg->getSolvUid()) {
+            $this->log()->warning("Update termin {$termin->getId()} from SOLV: SOLV ID mismatch ({$solv_id} vs. {$solv_event_arg->getSolvUid()}).");
             return;
         }
-        $solv_event = $solv_event_arg;
-        if ($solv_event_arg === null) {
-            $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
-            $solv_event = $solv_event_repo->findOneBy(['solv_uid' => $solv_id]);
-        } else {
-            if ($solv_id !== $solv_event_arg->getSolvUid()) {
-                $this->log()->warning("Update termin {$termin->getId()} from SOLV: SOLV ID mismatch ({$solv_id} vs. {$solv_event_arg->getSolvUid()}).");
+        if ($solv_event === null) {
+            if (!$solv_id) {
+                $this->log()->warning("Update termin {$termin->getId()} from SOLV: no SOLV ID.");
                 return;
             }
+            $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
+            $solv_event = $solv_event_repo->findOneBy(['solv_uid' => $solv_id]);
         }
         $this->generalUtils()->checkNotNull($solv_event, "No SolvEvent for termin update");
 

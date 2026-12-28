@@ -15,7 +15,9 @@ final class Version20261228214523 extends AbstractMigration {
     public function up(Schema $schema): void {
         // Surrogate primary key for solv_events. `solv_uid` remains as an
         // indexed attribute (legacy numeric id); `solv_id` becomes unique.
-        $this->addSql('ALTER TABLE solv_events ADD id INT AUTO_INCREMENT NOT NULL FIRST, DROP PRIMARY KEY, ADD PRIMARY KEY (id)');
+        $this->addSql('ALTER TABLE solv_events ADD id INT NOT NULL AUTO_INCREMENT, ADD UNIQUE KEY `id_index` (`id`)');
+        $this->addSql('ALTER TABLE solv_events DROP PRIMARY KEY, ADD PRIMARY KEY (`id`)');
+        $this->addSql('ALTER TABLE solv_events DROP INDEX `id_index`');
         $this->addSql('CREATE INDEX solv_uid_index ON solv_events (solv_uid)');
         $this->addSql('CREATE UNIQUE INDEX solv_id_index ON solv_events (solv_id)');
 
@@ -37,7 +39,8 @@ final class Version20261228214523 extends AbstractMigration {
         $this->addSql('DROP INDEX solv_uid_index ON solv_events');
         $this->addSql('DROP INDEX solv_id_index ON solv_events');
         $this->addSql('ALTER TABLE solv_events MODIFY id INT NOT NULL');
-        $this->addSql('ALTER TABLE solv_events DROP id, DROP PRIMARY KEY, ADD PRIMARY KEY (solv_uid)');
+        $this->addSql('ALTER TABLE solv_events DROP PRIMARY KEY, ADD PRIMARY KEY (`solv_uid`)');
+        $this->addSql('ALTER TABLE solv_events DROP `id`');
         $this->addSql('ALTER TABLE solv_results DROP FOREIGN KEY FK_2D8673344A2BEDD4');
         $this->addSql('DROP INDEX IDX_2D8673344A2BEDD4 ON solv_results');
         $this->addSql('ALTER TABLE solv_results DROP solv_event_id');

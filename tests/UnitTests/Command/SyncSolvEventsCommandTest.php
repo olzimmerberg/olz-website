@@ -15,15 +15,16 @@ use Symfony\Component\Console\Output\BufferedOutput;
 
 class FakeSyncSolvEventsCommandSolvFetcher extends SolvFetcher {
     public function fetchEventsCsvForYear(int|string $year): ?string {
+        $header = 'id;fixture_type;start_date;end_date;discipline_slug;distance_slug;terrain_slug;name;is_night;short_code;classification_slug;championship_slug;format_slug;map_name;location_name;coords_wgs84;clubs;end_of_registration;region_slug;sponsors;entry_portal_slug;urls;is_ranking_event;grouped_with;published_result_lists;published_start_lists;legacy_unique_id;updated_at';
         switch ($year) {
             case 2020:
             case '2020':
                 return
-                "unique_id;date;duration;kind;day_night;national;region;type;event_name;event_link;club;map;location;coord_x;coord_y;deadline;entryportal;last_modification\n".
-                "20203;2020-04-01;1;foot;day;0;ZH/SH;*1;Inserted Event;http://staging.olzimmerberg.ch;OLC Kapreolo;Dübendorf;Dübendorf;689225;250900;;2;2020-03-13 09:13:27\n".
-                "20202;2020-04-02;1;foot;day;0;ZH/SH;*1;Modified Event (after);;OL Zimmerberg;Sihlwald;Albispass;681240;237075;;2;2020-03-13 13:09:27";
+                "{$header}\n".
+                "id-new;race;2020-04-01;2020-04-01;foot;;;Inserted Event;0;;ordinary;;individual;Dübendorf;Dübendorf;47.397|8.618;OLC Kapreolo;;zhsh;;pico-events;http://staging.olzimmerberg.ch;0;;;;20203;2020-03-13T09:13:27+01:00\n".
+                "id-mod;race;2020-04-02;2020-04-02;foot;;;Modified Event (after);0;;ordinary;;individual;Sihlwald;Albispass;47.27|8.56;OL Zimmerberg;;zhsh;;pico-events;;0;;;;20202;2020-03-13T13:09:27+01:00";
             default:
-                return "unique_id;date;duration;kind;day_night;national;region;type;event_name;event_link;club;map;location;coord_x;coord_y;deadline;entryportal;last_modification\n";
+                return "{$header}\n";
         }
     }
 }
@@ -47,7 +48,7 @@ final class SyncSolvEventsCommandTest extends UnitTestCase {
         $this->assertSame([
             'INFO Running command Olz\Command\SyncSolvEventsCommand...',
             'INFO Syncing SOLV events for 2020...',
-            "INFO Successfully read CSV: unique_id;date;duration;kind;day_night;national;region;type;event_name;event_link;club;map;location;coord_x;coord_y;deadline;entryportal;last_modification\n20203;2020-04-01;1;foot;day;0;ZH/SH;*1;Inserted Event;http://staging.olzimmerberg.ch;OLC Kapreolo;Dü... (442).",
+            'INFO Successfully read CSV: id;fixture_type;start_date;end_date;discipline_slug;distance_slug;terrain_slug;name;is_night;short_code;classification_slug;championship_slug;format_slug;map_name;location_name;coords_wgs84;clubs;end_of_registration;region_slug;sponsors;entry_portal_slug;... (764).',
             'INFO Parsed 2 events out of CSV.',
             'INFO INSERTED 20203',
             'INFO UPDATED 20202',
@@ -67,5 +68,42 @@ final class SyncSolvEventsCommandTest extends UnitTestCase {
         $this->assertSame('Modified Event (after)', $modified_event->getName());
         $this->assertSame('2020-03-13 13:09:27', $modified_event->getLastModification()->format('Y-m-d H:i:s'));
         $this->assertSame([20201], $solv_event_repo->deletedBySolvUid);
+    }
+
+    public function testSyncSolvEventsCommandBackfillOnly(): void {
+        $solv_fetcher = new FakeSyncSolvEventsCommandSolvFetcher();
+
+        $input = new ArrayInput(['year' => '2020', '--backfill-only' => true]);
+        $output = new BufferedOutput();
+
+        $job = new SyncSolvEventsCommand();
+        $job->setSolvFetcher($solv_fetcher);
+        $job->run($input, $output);
+
+        $this->assertSame([
+            'INFO Running command Olz\Command\SyncSolvEventsCommand...',
+            'INFO Syncing SOLV events for 2020...',
+            'INFO Successfully read CSV: id;fixture_type;start_date;end_date;discipline_slug;distance_slug;terrain_slug;name;is_night;short_code;classification_slug;championship_slug;format_slug;map_name;location_name;coords_wgs84;clubs;end_of_registration;region_slug;sponsors;entry_portal_slug;... (764).',
+            'INFO Parsed 2 events out of CSV.',
+            'INFO BACKFILLED ID 20202',
+            'INFO Backfilled 1 SOLV IDs for 2020.',
+            'INFO Successfully ran command Olz\Command\SyncSolvEventsCommand.',
+        ], $this->getLogs());
+
+        $entity_manager = WithUtilsCache::get('entityManager');
+        // Backfill-only never inserts...
+        $this->assertCount(0, $entity_manager->flushed_persisted);
+        $solv_event_repo = $entity_manager->getRepository(SolvEvent::class);
+        // ...and never deletes.
+        $this->assertSame([], $solv_event_repo->deletedBySolvUid);
+
+        $backfilled_event = FakeSolvEvent::withResults();
+        $this->assertSame(20202, $backfilled_event->getSolvUid());
+        $this->assertSame('id-mod', $backfilled_event->getSolvId());
+        // Other fields must remain untouched.
+        $this->assertSame('Event with results', $backfilled_event->getName());
+
+        $untouched_event = FakeSolvEvent::withoutResults();
+        $this->assertSame('default-solv-id', $untouched_event->getSolvId());
     }
 }

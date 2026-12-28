@@ -1,5 +1,5 @@
 -- Der Test-Inhalt der Datenbank der Webseite der OL Zimmerberg
--- MIGRATION: DoctrineMigrations\Version20261205120000
+-- MIGRATION: DoctrineMigrations\Version20261228120000
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -126,7 +126,8 @@ VALUES
     ('DoctrineMigrations\\Version20261030134507', '2026-11-01 17:35:30', '26'),
     ('DoctrineMigrations\\Version20261105194303', '2026-11-05 20:44:22', '10'),
     ('DoctrineMigrations\\Version20261108141121', '2026-11-08 15:25:52', '2117'),
-    ('DoctrineMigrations\\Version20261205120000', '2026-12-05 12:00:00', '10');
+    ('DoctrineMigrations\\Version20261205120000', '2026-12-05 12:00:00', '10'),
+    ('DoctrineMigrations\\Version20261228120000', '2026-12-28 12:00:00', '10');
 
 -- Table downloads
 INSERT INTO downloads
@@ -696,11 +697,11 @@ VALUES
 
 -- Table solv_events
 INSERT INTO solv_events
-    (`solv_uid`, `date`, `duration`, `kind`, `day_night`, `national`, `region`, `type`, `name`, `link`, `club`, `map`, `location`, `coord_x`, `coord_y`, `deadline`, `entryportal`, `start_link`, `rank_link`, `last_modification`)
+    (`solv_id`, `solv_uid`, `date`, `end_date`, `duration`, `fixture_type`, `kind`, `distance`, `terrain`, `format`, `day_night`, `national`, `region`, `type`, `championship`, `is_ranking`, `grouped_with`, `name`, `link`, `club`, `sponsors`, `map`, `location`, `coord_x`, `coord_y`, `deadline`, `entryportal`, `start_link`, `start_lists`, `rank_link`, `result_lists`, `last_modification`)
 VALUES
-    ('6822', '2014-06-29', '1', 'foot', 'day', '1', 'GL/GR', '**A', '6. Nationaler OL 🥶', 'http://www.olg-chur.ch', 'OLG Chur 🦶', 'Crap Sogn Gion/Curnius ⛰️', '', '735550', '188600', '2014-06-10', '1', '', '', '2014-03-05 00:38:15'),
-    ('7411', '2015-06-21', '1', 'foot', 'day', '0', 'ZH/SH', '402S', '59. Schweizer 5er Staffel', 'http://www.5erstaffel.ch', 'OLC Kapreolo', 'Chomberg', '', '693700', '259450', '2015-06-01', '1', '', '', '2015-05-15 02:43:20'),
-    ('12345', '2020-08-22', '1', 'foot', 'day', '1', 'ZH/SH', '402S', 'Grossanlass', 'http://www.grossanlass.ch', 'OLG Bern', 'Grosswald', '', '600000', '200000', '2020-08-10', '1', '', '', '2015-05-15 02:43:20');
+    (NULL, '6822', '2014-06-29', '2014-06-29', '1', 'race', 'foot', '', '', '', 'day', '1', 'glgr', '**A', '', '0', '', '6. Nationaler OL 🥶', 'http://www.olg-chur.ch', 'OLG Chur 🦶', '', 'Crap Sogn Gion/Curnius ⛰️', '', '735550', '188600', '2014-06-10', 'ol-events', '', '', '', '', '2014-03-05 00:38:15'),
+    (NULL, '7411', '2015-06-21', '2015-06-21', '1', 'race', 'foot', '', '', '', 'day', '0', 'zhsh', '402S', '', '0', '', '59. Schweizer 5er Staffel', 'http://www.5erstaffel.ch', 'OLC Kapreolo', '', 'Chomberg', '', '693700', '259450', '2015-06-01', 'ol-events', '', '', '', '', '2015-05-15 02:43:20'),
+    (NULL, '12345', '2020-08-22', '2020-08-22', '1', 'race', 'foot', '', '', '', 'day', '1', 'zhsh', '402S', '', '0', '', 'Grossanlass', 'http://www.grossanlass.ch', 'OLG Bern', '', 'Grosswald', '', '600000', '200000', '2020-08-10', 'ol-events', '', '', '', '', '2015-05-15 02:43:20');
 
 -- Table solv_people
 INSERT INTO solv_people

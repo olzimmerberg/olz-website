@@ -13,75 +13,67 @@ use Olz\Tests\UnitTests\Common\UnitTestCase;
  * @covers \Olz\Parsers\SolvEventParser
  */
 final class SolvEventParserTest extends UnitTestCase {
-    private string $fixtures_2006_path = __DIR__.'/data/fixtures-2006.csv';
-    private string $fixtures_2018_path = __DIR__.'/data/fixtures-2018.csv';
+    private string $fixtures_path = __DIR__.'/data/fixtures-swiss-orienteering.csv';
     private string $invalid_fixtures_path = __DIR__.'/data/fixtures-invalid.csv';
     private string $error_fixtures_path = __DIR__.'/data/fixtures-error.csv';
 
-    public function testParseFixtures2006(): void {
-        $fixtures = file_get_contents($this->fixtures_2006_path) ?: '';
+    public function testParseFixtures(): void {
+        $fixtures = file_get_contents($this->fixtures_path) ?: '';
         $parser = new SolvEventParser();
 
         $solv_events = $parser->parse_solv_events_csv($fixtures);
 
         $this->assertNotNull($solv_events);
-        $this->assertCount(200, $solv_events);
+        // The fixture without a legacy_unique_id is skipped.
+        $this->assertCount(2, $solv_events);
 
-        $first_solv_event_2006 = $solv_events[0];
-        $this->assertSame(2973, $first_solv_event_2006->getSolvUid());
-        $this->assertSame('2006-01-07', $first_solv_event_2006->getDate()->format('Y-m-d'));
-        $this->assertSame(1, $first_solv_event_2006->getDuration());
-        $this->assertSame('foot', $first_solv_event_2006->getKind());
-        $this->assertSame('day', $first_solv_event_2006->getDayNight());
-        $this->assertSame(0, $first_solv_event_2006->getNational());
-        $this->assertSame('GL/GR', $first_solv_event_2006->getRegion());
-        $this->assertSame('*1', $first_solv_event_2006->getType());
-        $this->assertSame('4. Churer Stadt-OL', $first_solv_event_2006->getName());
-        $this->assertSame('http://www.solv.ch/olg-chur/index.php', $first_solv_event_2006->getLink());
-        $this->assertSame('OLG Chur', $first_solv_event_2006->getClub());
-        $this->assertSame('Stadt Chur', $first_solv_event_2006->getMap());
-        $this->assertSame('', $first_solv_event_2006->getLocation());
-        $this->assertSame(0, $first_solv_event_2006->getCoordX());
-        $this->assertSame(0, $first_solv_event_2006->getCoordY());
-        $this->assertNull($first_solv_event_2006->getDeadline());
-        $this->assertSame(0, $first_solv_event_2006->getEntryportal());
-        $this->assertSame('2005-08-08 15:55:01', $first_solv_event_2006->getLastModification()->format('Y-m-d H:i:s'));
+        $event = $solv_events[0];
+        $this->assertSame(13693, $event->getSolvUid());
+        $this->assertSame('01a26f9d-7d61-77a5-b450-36aee74d2cc2', $event->getSolvId());
+        $this->assertSame('race', $event->getFixtureType());
+        $this->assertSame('2026-12-29', $event->getDate()->format('Y-m-d'));
+        $this->assertSame('2026-12-30', $event->getEndDate()?->format('Y-m-d'));
+        $this->assertSame(2, $event->getDuration());
+        $this->assertSame('ski', $event->getKind());
+        $this->assertSame('night', $event->getDayNight());
+        $this->assertSame(1, $event->getNational());
+        $this->assertSame('sr', $event->getRegion());
+        $this->assertSame('**A', $event->getType());
+        $this->assertSame('Baschi Sprint Ski-OL', $event->getName());
+        $this->assertSame('https://example.com/ausschreibung', $event->getLink());
+        $this->assertSame('Ski-O Swiss', $event->getClub());
+        $this->assertSame('Goms-Biel', $event->getMap());
+        $this->assertSame('Biel (Goms VS)', $event->getLocation());
+        $this->assertSame(659975, $event->getCoordX());
+        $this->assertSame(145149, $event->getCoordY());
+        $this->assertSame('2026-12-23', $event->getDeadline()?->format('Y-m-d'));
+        $this->assertSame('pico-events', $event->getEntryportal());
+        $this->assertSame('sprint', $event->getDistance());
+        $this->assertSame('forest', $event->getTerrain());
+        $this->assertSame('individual', $event->getFormat());
+        $this->assertSame('', $event->getChampionship());
+        $this->assertSame(1, $event->getIsRanking());
+        $this->assertSame('01a26f9d-0000-0000-0000-000000000000', $event->getGroupedWith());
+        $this->assertSame('Sponsor AG', $event->getSponsors());
+        $this->assertSame('42', $event->getResultLists());
+        $this->assertSame('43', $event->getStartLists());
+        $this->assertSame('2026-12-19 21:28:15', $event->getLastModification()->format('Y-m-d H:i:s'));
+        $this->assertNull($event->getStartLink());
+        $this->assertNull($event->getRankLink());
 
-        $second_solv_event_2006 = $solv_events[1];
-        $this->assertSame('OLG Balsthal-Gäu', $second_solv_event_2006->getClub());
-    }
-
-    public function testParseFixtures2018(): void {
-        $fixtures = file_get_contents($this->fixtures_2018_path) ?: '';
-        $parser = new SolvEventParser();
-
-        $solv_events = $parser->parse_solv_events_csv($fixtures);
-
-        $this->assertNotNull($solv_events);
-        $this->assertCount(204, $solv_events);
-
-        $first_solv_event_2018 = $solv_events[0];
-        $this->assertSame(8270, $first_solv_event_2018->getSolvUid());
-        $this->assertSame('2018-01-13', $first_solv_event_2018->getDate()->format('Y-m-d'));
-        $this->assertSame(1, $first_solv_event_2018->getDuration());
-        $this->assertSame('foot', $first_solv_event_2018->getKind());
-        $this->assertSame('day', $first_solv_event_2018->getDayNight());
-        $this->assertSame(0, $first_solv_event_2018->getNational());
-        $this->assertSame('', $first_solv_event_2018->getRegion());
-        $this->assertSame('', $first_solv_event_2018->getType());
-        $this->assertSame('K�rtelertagung', $first_solv_event_2018->getName());
-        $this->assertSame('https://www.swiss-orienteering.ch/php_includes/pages/courseware/?id=25', $first_solv_event_2018->getLink());
-        $this->assertSame('Swiss Orienteering', $first_solv_event_2018->getClub());
-        $this->assertSame('Olten', $first_solv_event_2018->getMap());
-        $this->assertSame('', $first_solv_event_2018->getLocation());
-        $this->assertSame(0, $first_solv_event_2018->getCoordX());
-        $this->assertSame(0, $first_solv_event_2018->getCoordY());
-        $this->assertNull($first_solv_event_2018->getDeadline());
-        $this->assertSame(0, $first_solv_event_2018->getEntryportal());
-        $this->assertSame('2018-12-13 09:07:27', $first_solv_event_2018->getLastModification()->format('Y-m-d H:i:s'));
-
-        $second_solv_event_2018 = $solv_events[71];
-        $this->assertSame('Z�rcher s\'COOL-Cup', $second_solv_event_2018->getName());
+        $second_event = $solv_events[1];
+        $this->assertSame(13664, $second_event->getSolvUid());
+        $this->assertSame('day', $second_event->getDayNight());
+        $this->assertSame(0, $second_event->getNational());
+        $this->assertSame(1, $second_event->getDuration());
+        $this->assertSame('2027-01-10', $second_event->getEndDate()?->format('Y-m-d'));
+        $this->assertSame(0, $second_event->getCoordX());
+        $this->assertSame(0, $second_event->getCoordY());
+        $this->assertNull($second_event->getDeadline());
+        $this->assertSame('', $second_event->getLink());
+        $this->assertSame('OLC Kapreolo', $second_event->getClub());
+        $this->assertSame('ol-events', $second_event->getEntryportal());
+        $this->assertSame('2027-01-05 10:00:00', $second_event->getLastModification()->format('Y-m-d H:i:s'));
     }
 
     public function testParseInvalidFixtures(): void {
@@ -90,11 +82,7 @@ final class SolvEventParserTest extends UnitTestCase {
 
         $solv_events = $parser->parse_solv_events_csv($fixtures);
 
-        $this->assertNotNull($solv_events);
-        $this->assertCount(1, $solv_events);
-
-        $first_solv_event = $solv_events[0];
-        $this->assertSame(1234, $first_solv_event->getSolvUid());
+        $this->assertNull($solv_events);
     }
 
     public function testParseErrorFixtures(): void {

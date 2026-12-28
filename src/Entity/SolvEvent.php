@@ -15,6 +15,9 @@ use Olz\Repository\SolvEventRepository;
 #[ORM\Index(name: 'date_index', columns: ['date'])]
 #[ORM\Entity(repositoryClass: SolvEventRepository::class)]
 class SolvEvent implements SearchableInterface, TestableInterface {
+    #[ORM\Column(type: 'string', length: 36, nullable: true)]
+    private ?string $solv_id;
+
     #[ORM\Id]
     #[ORM\Column(type: 'integer', nullable: false)]
     private int $solv_uid;
@@ -22,11 +25,26 @@ class SolvEvent implements SearchableInterface, TestableInterface {
     #[ORM\Column(type: 'date', nullable: false)]
     private \DateTime $date;
 
+    #[ORM\Column(type: 'date', nullable: true)]
+    private ?\DateTime $end_date;
+
     #[ORM\Column(type: 'integer', nullable: false)]
     private int $duration;
 
     #[ORM\Column(type: 'text', nullable: false)]
+    private string $fixture_type;
+
+    #[ORM\Column(type: 'text', nullable: false)]
     private string $kind;
+
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $distance;
+
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $terrain;
+
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $format;
 
     #[ORM\Column(type: 'text', nullable: false)]
     private string $day_night;
@@ -41,6 +59,15 @@ class SolvEvent implements SearchableInterface, TestableInterface {
     private string $type;
 
     #[ORM\Column(type: 'text', nullable: false)]
+    private string $championship;
+
+    #[ORM\Column(type: 'integer', nullable: false)]
+    private int $is_ranking;
+
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $grouped_with;
+
+    #[ORM\Column(type: 'text', nullable: false)]
     private string $name;
 
     #[ORM\Column(type: 'text', nullable: false)]
@@ -48,6 +75,9 @@ class SolvEvent implements SearchableInterface, TestableInterface {
 
     #[ORM\Column(type: 'text', nullable: false)]
     private string $club;
+
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $sponsors;
 
     #[ORM\Column(type: 'text', nullable: false)]
     private string $map;
@@ -64,31 +94,47 @@ class SolvEvent implements SearchableInterface, TestableInterface {
     #[ORM\Column(type: 'date', nullable: true)]
     private ?\DateTime $deadline;
 
-    #[ORM\Column(type: 'integer', nullable: false)]
-    private int $entryportal;
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $entryportal;
 
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $start_link;
 
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $start_lists;
+
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $rank_link;
+
+    #[ORM\Column(type: 'text', nullable: false)]
+    private string $result_lists;
 
     #[ORM\Column(type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     private \DateTime $last_modification;
 
     /** @var array<string, true> */
     private array $valid_field_names = [
+        'solv_id' => true,
         'solv_uid' => true,
         'date' => true,
+        'end_date' => true,
         'duration' => true,
+        'fixture_type' => true,
         'kind' => true,
+        'distance' => true,
+        'terrain' => true,
+        'format' => true,
         'day_night' => true,
         'national' => true,
         'region' => true,
         'type' => true,
+        'championship' => true,
+        'is_ranking' => true,
+        'grouped_with' => true,
         'name' => true,
         'link' => true,
         'club' => true,
+        'sponsors' => true,
         'map' => true,
         'location' => true,
         'coord_x' => true,
@@ -96,7 +142,9 @@ class SolvEvent implements SearchableInterface, TestableInterface {
         'deadline' => true,
         'entryportal' => true,
         'start_link' => true,
+        'start_lists' => true,
         'rank_link' => true,
+        'result_lists' => true,
         'last_modification' => true,
     ];
     // PRIMARY KEY (`solv_uid`)
@@ -229,11 +277,11 @@ class SolvEvent implements SearchableInterface, TestableInterface {
         $this->deadline = $new_value;
     }
 
-    public function getEntryportal(): int {
+    public function getEntryportal(): string {
         return $this->entryportal;
     }
 
-    public function setEntryportal(int $new_value): void {
+    public function setEntryportal(string $new_value): void {
         $this->entryportal = $new_value;
     }
 
@@ -259,6 +307,102 @@ class SolvEvent implements SearchableInterface, TestableInterface {
 
     public function setLastModification(\DateTime $new_value): void {
         $this->last_modification = $new_value;
+    }
+
+    public function getSolvId(): ?string {
+        return $this->solv_id;
+    }
+
+    public function setSolvId(?string $new_value): void {
+        $this->solv_id = $new_value;
+    }
+
+    public function getFixtureType(): string {
+        return $this->fixture_type;
+    }
+
+    public function setFixtureType(string $new_value): void {
+        $this->fixture_type = $new_value;
+    }
+
+    public function getEndDate(): ?\DateTime {
+        return $this->end_date;
+    }
+
+    public function setEndDate(?\DateTime $new_value): void {
+        $this->end_date = $new_value;
+    }
+
+    public function getDistance(): string {
+        return $this->distance;
+    }
+
+    public function setDistance(string $new_value): void {
+        $this->distance = $new_value;
+    }
+
+    public function getTerrain(): string {
+        return $this->terrain;
+    }
+
+    public function setTerrain(string $new_value): void {
+        $this->terrain = $new_value;
+    }
+
+    public function getFormat(): string {
+        return $this->format;
+    }
+
+    public function setFormat(string $new_value): void {
+        $this->format = $new_value;
+    }
+
+    public function getChampionship(): string {
+        return $this->championship;
+    }
+
+    public function setChampionship(string $new_value): void {
+        $this->championship = $new_value;
+    }
+
+    public function getIsRanking(): int {
+        return $this->is_ranking;
+    }
+
+    public function setIsRanking(int $new_value): void {
+        $this->is_ranking = $new_value;
+    }
+
+    public function getGroupedWith(): string {
+        return $this->grouped_with;
+    }
+
+    public function setGroupedWith(string $new_value): void {
+        $this->grouped_with = $new_value;
+    }
+
+    public function getSponsors(): string {
+        return $this->sponsors;
+    }
+
+    public function setSponsors(string $new_value): void {
+        $this->sponsors = $new_value;
+    }
+
+    public function getResultLists(): string {
+        return $this->result_lists;
+    }
+
+    public function setResultLists(string $new_value): void {
+        $this->result_lists = $new_value;
+    }
+
+    public function getStartLists(): string {
+        return $this->start_lists;
+    }
+
+    public function setStartLists(string $new_value): void {
+        $this->start_lists = $new_value;
     }
 
     public function getFieldValue(string $field_name): mixed {

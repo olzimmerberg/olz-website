@@ -46,7 +46,7 @@ final class SyncSolvEventsCommandIntegrationTest extends IntegrationTestCase {
             $this->assertSame([
                 'INFO Running command Olz\Command\SyncSolvEventsCommand...',
                 'INFO Syncing SOLV events for 2020...',
-                "INFO Successfully read CSV: unique_id;date;duration;kind;day_night;national;region;type;event_name;event_link;club;map;location;coord_x;coord_y;deadline;entryportal;last_modification\n10241;2020-08-15;1;foot;day;0;GL/GR;142;Zimmerberg Berg-OL;https://olzimmerberg.ch/files/aktuell/504... (739).",
+                'INFO Successfully read CSV: id;fixture_type;start_date;end_date;discipline_slug;distance_slug;terrain_slug;name;is_night;short_code;classification_slug;championship_slug;format_slug;map_name;location_name;coords_wgs84;clubs;end_of_registration;region_slug;sponsors;entry_portal_slug;... (1074).',
                 'INFO Parsed 3 events out of CSV.',
                 'INFO INSERTED 10241',
                 'INFO INSERTED 10563',

@@ -1,5 +1,5 @@
 -- Die Struktur der Datenbank der Webseite der OL Zimmerberg
--- MIGRATION: DoctrineMigrations\Version20261205120000
+-- MIGRATION: DoctrineMigrations\Version20261228120000
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -751,25 +751,37 @@ CREATE TABLE `snippets` (
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `solv_events` (
+  `solv_id` varchar(36) DEFAULT NULL,
   `solv_uid` int(11) NOT NULL,
   `date` date NOT NULL,
+  `end_date` date DEFAULT NULL,
   `duration` int(11) NOT NULL,
+  `fixture_type` longtext NOT NULL,
   `kind` longtext NOT NULL,
+  `distance` longtext NOT NULL,
+  `terrain` longtext NOT NULL,
+  `format` longtext NOT NULL,
   `day_night` longtext NOT NULL,
   `national` int(11) NOT NULL,
   `region` longtext NOT NULL,
   `type` longtext NOT NULL,
+  `championship` longtext NOT NULL,
+  `is_ranking` int(11) NOT NULL,
+  `grouped_with` longtext NOT NULL,
   `name` longtext NOT NULL,
   `link` longtext NOT NULL,
   `club` longtext NOT NULL,
+  `sponsors` longtext NOT NULL,
   `map` longtext NOT NULL,
   `location` longtext NOT NULL,
   `coord_x` int(11) NOT NULL,
   `coord_y` int(11) NOT NULL,
   `deadline` date DEFAULT NULL,
-  `entryportal` int(11) NOT NULL,
+  `entryportal` longtext NOT NULL,
   `start_link` longtext DEFAULT NULL,
+  `start_lists` longtext NOT NULL,
   `rank_link` longtext DEFAULT NULL,
+  `result_lists` longtext NOT NULL,
   `last_modification` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`solv_uid`),
   KEY `date_index` (`date`)

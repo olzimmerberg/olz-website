@@ -18,7 +18,10 @@ class FakeSolvEvent extends FakeEntity {
             function () {
                 $entity = new SolvEvent();
                 $entity->setSolvUid(12);
+                $entity->setSolvId(null);
+                $entity->setFixtureType('');
                 $entity->setDate(new Date('1970-01-01'));
+                $entity->setEndDate(null);
                 $entity->setDuration(-1);
                 $entity->setKind('');
                 $entity->setDayNight('');
@@ -33,7 +36,16 @@ class FakeSolvEvent extends FakeEntity {
                 $entity->setCoordX(-1);
                 $entity->setCoordY(-1);
                 $entity->setDeadline(null);
-                $entity->setEntryportal(-1);
+                $entity->setEntryportal('');
+                $entity->setDistance('');
+                $entity->setTerrain('');
+                $entity->setFormat('');
+                $entity->setChampionship('');
+                $entity->setIsRanking(-1);
+                $entity->setGroupedWith('');
+                $entity->setSponsors('');
+                $entity->setResultLists('');
+                $entity->setStartLists('');
                 $entity->setRankLink(null);
                 $entity->setLastModification(new \DateTime('2020-01-11 21:43:58'));
                 return $entity;
@@ -47,7 +59,10 @@ class FakeSolvEvent extends FakeEntity {
             function () {
                 $entity = new SolvEvent();
                 $entity->setSolvUid(123);
+                $entity->setSolvId(null);
+                $entity->setFixtureType('');
                 $entity->setDate(new Date('1970-01-01'));
+                $entity->setEndDate(null);
                 $entity->setDuration(0);
                 $entity->setKind('');
                 $entity->setDayNight('');
@@ -62,7 +77,16 @@ class FakeSolvEvent extends FakeEntity {
                 $entity->setCoordX(0);
                 $entity->setCoordY(0);
                 $entity->setDeadline(new Date('1970-01-01'));
-                $entity->setEntryportal(0);
+                $entity->setEntryportal('');
+                $entity->setDistance('');
+                $entity->setTerrain('');
+                $entity->setFormat('');
+                $entity->setChampionship('');
+                $entity->setIsRanking(0);
+                $entity->setGroupedWith('');
+                $entity->setSponsors('');
+                $entity->setResultLists('');
+                $entity->setStartLists('');
                 $entity->setRankLink(null);
                 $entity->setLastModification(new \DateTime('1970-01-01 00:00:00'));
                 return $entity;
@@ -76,12 +100,15 @@ class FakeSolvEvent extends FakeEntity {
             function () {
                 $entity = new SolvEvent();
                 $entity->setSolvUid(1234);
+                $entity->setSolvId('maximal-solv-id');
+                $entity->setFixtureType('race');
                 $entity->setDate(new Date('2020-03-13'));
+                $entity->setEndDate(new Date('2020-03-15'));
                 $entity->setDuration(3);
                 $entity->setKind('foot');
                 $entity->setDayNight('day');
                 $entity->setNational(0);
-                $entity->setRegion('ZH/SH');
+                $entity->setRegion('zhsh');
                 $entity->setType('*1');
                 $entity->setName("Fake Event");
                 $entity->setLink('https://staging.olzimmerberg.ch/');
@@ -91,7 +118,16 @@ class FakeSolvEvent extends FakeEntity {
                 $entity->setCoordX(684376);
                 $entity->setCoordY(236945);
                 $entity->setDeadline(new Date('2020-03-13'));
-                $entity->setEntryportal(2);
+                $entity->setEntryportal('pico-events');
+                $entity->setDistance('long');
+                $entity->setTerrain('forest');
+                $entity->setFormat('individual');
+                $entity->setChampionship('national_a');
+                $entity->setIsRanking(1);
+                $entity->setGroupedWith('');
+                $entity->setSponsors('OLZ');
+                $entity->setResultLists('result-list-1');
+                $entity->setStartLists('start-list-1');
                 $entity->setRankLink(null);
                 $entity->setLastModification(new \DateTime('2020-01-11 21:43:58'));
                 return $entity;
@@ -105,12 +141,15 @@ class FakeSolvEvent extends FakeEntity {
             function () {
                 $entity = new SolvEvent();
                 $entity->setSolvUid(1);
+                $entity->setSolvId('default-solv-id');
+                $entity->setFixtureType('race');
                 $entity->setDate(new Date('2020-03-13'));
+                $entity->setEndDate(new Date('2020-03-13'));
                 $entity->setDuration(1);
                 $entity->setKind('foot');
                 $entity->setDayNight('day');
                 $entity->setNational(0);
-                $entity->setRegion('ZH/SH');
+                $entity->setRegion('zhsh');
                 $entity->setType('*1');
                 $entity->setName("Fake Event");
                 $entity->setLink('https://staging.olzimmerberg.ch/');
@@ -120,7 +159,16 @@ class FakeSolvEvent extends FakeEntity {
                 $entity->setCoordX(684376);
                 $entity->setCoordY(236945);
                 $entity->setDeadline(null);
-                $entity->setEntryportal(2);
+                $entity->setEntryportal('pico-events');
+                $entity->setDistance('');
+                $entity->setTerrain('');
+                $entity->setFormat('');
+                $entity->setChampionship('');
+                $entity->setIsRanking(0);
+                $entity->setGroupedWith('');
+                $entity->setSponsors('');
+                $entity->setResultLists('');
+                $entity->setStartLists('');
                 $entity->setRankLink(null);
                 $entity->setLastModification(new \DateTime('2020-01-11 21:43:58'));
                 return $entity;

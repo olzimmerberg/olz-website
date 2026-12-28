@@ -10,6 +10,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(name: 'olz:sync-solv-events')]
@@ -21,6 +22,12 @@ class SyncSolvEventsCommand extends OlzCommand {
 
     protected function configure(): void {
         $this->addArgument('year', InputArgument::REQUIRED, 'Year (YYYY; 1996 or later)');
+        $this->addOption(
+            'backfill-only',
+            null,
+            InputOption::VALUE_NONE,
+            'Only backfill the new SOLV ID (`solv_id`) for existing events; do not insert, update or delete.'
+        );
     }
 
     protected SolvEventParser $solvEventParser;
@@ -41,11 +48,12 @@ class SyncSolvEventsCommand extends OlzCommand {
             return Command::INVALID;
         }
         $year = intval($year);
-        $this->syncSolvEventsForYear($year);
+        $backfill_only = (bool) $input->getOption('backfill-only');
+        $this->syncSolvEventsForYear($year, $backfill_only);
         return Command::SUCCESS;
     }
 
-    public function syncSolvEventsForYear(int $year): void {
+    public function syncSolvEventsForYear(int $year, bool $backfill_only = false): void {
         $this->logAndOutput("Syncing SOLV events for {$year}...");
 
         $csv = $this->solvFetcher()->fetchEventsCsvForYear($year);
@@ -64,7 +72,43 @@ class SyncSolvEventsCommand extends OlzCommand {
         $solv_event_count = count($solv_events);
         $this->logAndOutput("Parsed {$solv_event_count} events out of CSV.");
 
+        if ($backfill_only) {
+            $this->backfillSolvIdsForYear($solv_events, $year);
+            return;
+        }
+
         $this->importSolvEventsForYear($solv_events, $year);
+    }
+
+    /** @param array<SolvEvent> $solv_events */
+    private function backfillSolvIdsForYear(array $solv_events, int $year): void {
+        $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
+        $existing_solv_events = $solv_event_repo->getSolvEventsForYear($year);
+        $existing_solv_events_index = [];
+        foreach ($existing_solv_events as $existing_solv_event) {
+            $existing_solv_events_index[$existing_solv_event->getSolvUid()] = $existing_solv_event;
+        }
+        $num_backfilled = 0;
+        foreach ($solv_events as $solv_event) {
+            $solv_uid = $solv_event->getSolvUid();
+            $solv_id = $solv_event->getSolvId();
+            $existing_solv_event = $existing_solv_events_index[$solv_uid] ?? null;
+            if ($existing_solv_event === null || $solv_id === null) {
+                continue;
+            }
+            if ($existing_solv_event->getSolvId() === $solv_id) {
+                continue;
+            }
+            $existing_solv_event->setSolvId($solv_id);
+            $this->logAndOutput("BACKFILLED ID {$solv_uid}");
+            $num_backfilled++;
+        }
+        try {
+            $this->entityManager()->flush();
+        } catch (\Exception $e) {
+            $this->logAndOutput("BACKFILL FLUSH FAILED: {$e}", level: 'error');
+        }
+        $this->logAndOutput("Backfilled {$num_backfilled} SOLV IDs for {$year}.");
     }
 
     /** @param array<SolvEvent> $solv_events */
@@ -111,6 +155,18 @@ class SyncSolvEventsCommand extends OlzCommand {
                 $existing_solv_event->setCoordY($solv_event->getCoordY());
                 $existing_solv_event->setDeadline($solv_event->getDeadline());
                 $existing_solv_event->setEntryportal($solv_event->getEntryportal());
+                $existing_solv_event->setSolvId($solv_event->getSolvId());
+                $existing_solv_event->setFixtureType($solv_event->getFixtureType());
+                $existing_solv_event->setEndDate($solv_event->getEndDate());
+                $existing_solv_event->setDistance($solv_event->getDistance());
+                $existing_solv_event->setTerrain($solv_event->getTerrain());
+                $existing_solv_event->setFormat($solv_event->getFormat());
+                $existing_solv_event->setChampionship($solv_event->getChampionship());
+                $existing_solv_event->setIsRanking($solv_event->getIsRanking());
+                $existing_solv_event->setGroupedWith($solv_event->getGroupedWith());
+                $existing_solv_event->setSponsors($solv_event->getSponsors());
+                $existing_solv_event->setResultLists($solv_event->getResultLists());
+                $existing_solv_event->setStartLists($solv_event->getStartLists());
                 $existing_solv_event->setLastModification($solv_event->getLastModification());
 
                 $termine = $termin_repo->findBy(['solv_uid' => $solv_uid]);
@@ -123,6 +179,15 @@ class SyncSolvEventsCommand extends OlzCommand {
                     $this->logAndOutput("UPDATED {$solv_uid}");
                 } catch (\Exception $e) {
                     $this->logAndOutput("UPDATE FAILED {$solv_uid}: {$e}");
+                }
+            } elseif ($existing_solv_event->getSolvId() === null && $solv_event->getSolvId() !== null) {
+                // Backfill the new SOLV ID for rows that predate it.
+                $existing_solv_event->setSolvId($solv_event->getSolvId());
+                try {
+                    $this->entityManager()->flush();
+                    $this->logAndOutput("BACKFILLED ID {$solv_uid}");
+                } catch (\Exception $e) {
+                    $this->logAndOutput("BACKFILL ID FAILED {$solv_uid}: {$e}");
                 }
             }
         }

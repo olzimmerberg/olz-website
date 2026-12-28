@@ -8,20 +8,24 @@ class SolvFetcher {
     use WithUtilsTrait;
 
     private string $base_url = "https://www.o-l.ch/";
+    private string $gateway_url = "https://gateway.swiss-orienteering.ch/";
     /** @var non-empty-string */
     protected static string $user_agent_string = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36';
 
     public function fetchEventsCsvForYear(int|string $year): ?string {
         $this->sleep(3);
 
-        $path = "cgi-bin/fixtures";
-        $query = "?=&year={$year}&kind=-1&csv=1";
-        $url = "{$this->base_url}{$path}{$query}";
+        $sane_year = intval($year);
+        $path = "api/v1/public/activities/fixtures/csv";
+        $query = "?from={$sane_year}-01-01&to={$sane_year}-12-31&fixture_type=race,training,event&sort_column=start_date&sort_order=asc";
+        $url = "{$this->gateway_url}{$path}{$query}";
 
         $ch = $this->curlInit($url);
+        curl_setopt($ch, CURLOPT_REFERER, 'https://swiss-orienteering.ch/');
         $result = $this->httpUtils()->curlExec($ch);
 
-        return iconv('ISO-8859-1', 'UTF-8', $result) ?: '';
+        // The new endpoint serves UTF-8, so no re-encoding is needed.
+        return $result ?: '';
     }
 
     public function fetchYearlyResultsJson(int|string $year): ?string {

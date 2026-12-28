@@ -1,5 +1,5 @@
 -- Die Struktur der Datenbank der Webseite der OL Zimmerberg
--- MIGRATION: DoctrineMigrations\Version20261228120000
+-- MIGRATION: DoctrineMigrations\Version20261228214523
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -751,6 +751,7 @@ CREATE TABLE `snippets` (
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `solv_events` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `solv_id` varchar(36) DEFAULT NULL,
   `solv_uid` int(11) NOT NULL,
   `date` date NOT NULL,
@@ -783,9 +784,11 @@ CREATE TABLE `solv_events` (
   `rank_link` longtext DEFAULT NULL,
   `result_lists` longtext NOT NULL,
   `last_modification` datetime NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`solv_uid`),
-  KEY `date_index` (`date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `solv_id_index` (`solv_id`),
+  KEY `date_index` (`date`),
+  KEY `solv_uid_index` (`solv_uid`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -808,6 +811,7 @@ CREATE TABLE `solv_results` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `person` int(11) NOT NULL,
   `event` int(11) NOT NULL,
+  `solv_event_id` int(11) DEFAULT NULL,
   `class` varchar(15) NOT NULL,
   `rank` int(11) NOT NULL,
   `name` varchar(31) NOT NULL,
@@ -824,7 +828,9 @@ CREATE TABLE `solv_results` (
   `last_control_code` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `person_name_index` (`person`,`name`),
-  KEY `event_index` (`event`)
+  KEY `event_index` (`event`),
+  KEY `IDX_2D8673344A2BEDD4` (`solv_event_id`),
+  CONSTRAINT `FK_2D8673344A2BEDD4` FOREIGN KEY (`solv_event_id`) REFERENCES `solv_events` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -877,6 +883,7 @@ CREATE TABLE `termine` (
   `title` longtext DEFAULT NULL,
   `text` longtext DEFAULT NULL,
   `solv_uid` int(11) DEFAULT NULL,
+  `solv_event_id` int(11) DEFAULT NULL,
   `newsletter` tinyint(1) NOT NULL DEFAULT 0,
   `deadline` datetime DEFAULT NULL,
   `owner_user_id` int(11) DEFAULT NULL,
@@ -917,9 +924,11 @@ CREATE TABLE `termine` (
   KEY `IDX_168C0A8F3B4053EE` (`parent_termin_id`),
   KEY `IDX_168C0A8FFCF2A97A` (`deleted_by_user_id`),
   KEY `start_date_index` (`start_date`),
+  KEY `IDX_168C0A8F4A2BEDD4` (`solv_event_id`),
   CONSTRAINT `FK_168C0A8F1A04EF5A` FOREIGN KEY (`last_modified_by_user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `FK_168C0A8F2B18554A` FOREIGN KEY (`owner_user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `FK_168C0A8F3B4053EE` FOREIGN KEY (`parent_termin_id`) REFERENCES `termine` (`id`),
+  CONSTRAINT `FK_168C0A8F4A2BEDD4` FOREIGN KEY (`solv_event_id`) REFERENCES `solv_events` (`id`) ON DELETE SET NULL,
   CONSTRAINT `FK_168C0A8F5A75A473` FOREIGN KEY (`owner_role_id`) REFERENCES `roles` (`id`),
   CONSTRAINT `FK_168C0A8F64D218E` FOREIGN KEY (`location_id`) REFERENCES `termin_locations` (`id`),
   CONSTRAINT `FK_168C0A8F6D54E666` FOREIGN KEY (`volunteers_registration_id`) REFERENCES `anmelden_registrations` (`id`),

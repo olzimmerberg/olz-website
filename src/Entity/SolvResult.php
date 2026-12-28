@@ -22,6 +22,10 @@ class SolvResult implements TestableInterface {
     #[ORM\Column(type: 'integer', nullable: false)]
     private int $event;
 
+    #[ORM\ManyToOne(targetEntity: SolvEvent::class)]
+    #[ORM\JoinColumn(name: 'solv_event_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?SolvEvent $solv_event;
+
     #[ORM\Column(type: 'string', nullable: false, length: 15)]
     private string $class;
 
@@ -84,6 +88,7 @@ class SolvResult implements TestableInterface {
         'id' => true,
         'person' => true,
         'event' => true,
+        'solv_event' => true,
         'class' => true,
         'rank' => true,
         'name' => true,
@@ -123,6 +128,14 @@ class SolvResult implements TestableInterface {
 
     public function setEvent(int $new_value): void {
         $this->event = $new_value;
+    }
+
+    public function getSolvEvent(): ?SolvEvent {
+        return $this->solv_event ?? null;
+    }
+
+    public function setSolvEvent(?SolvEvent $new_value): void {
+        $this->solv_event = $new_value;
     }
 
     public function getClass(): string {

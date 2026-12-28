@@ -17,6 +17,7 @@ class FakeSolvEvent extends FakeEntity {
             $fresh,
             function () {
                 $entity = new SolvEvent();
+                $entity->setId(12);
                 $entity->setSolvUid(12);
                 $entity->setSolvId(null);
                 $entity->setFixtureType('');
@@ -58,6 +59,7 @@ class FakeSolvEvent extends FakeEntity {
             $fresh,
             function () {
                 $entity = new SolvEvent();
+                $entity->setId(123);
                 $entity->setSolvUid(123);
                 $entity->setSolvId(null);
                 $entity->setFixtureType('');
@@ -99,8 +101,9 @@ class FakeSolvEvent extends FakeEntity {
             $fresh,
             function () {
                 $entity = new SolvEvent();
+                $entity->setId(1234);
                 $entity->setSolvUid(1234);
-                $entity->setSolvId('maximal-solv-id');
+                $entity->setSolvId('id-maximal');
                 $entity->setFixtureType('race');
                 $entity->setDate(new Date('2020-03-13'));
                 $entity->setEndDate(new Date('2020-03-15'));
@@ -140,8 +143,9 @@ class FakeSolvEvent extends FakeEntity {
             $fresh,
             function () {
                 $entity = new SolvEvent();
+                $entity->setId(1);
                 $entity->setSolvUid(1);
-                $entity->setSolvId('default-solv-id');
+                $entity->setSolvId('id-default');
                 $entity->setFixtureType('race');
                 $entity->setDate(new Date('2020-03-13'));
                 $entity->setEndDate(new Date('2020-03-13'));
@@ -181,7 +185,9 @@ class FakeSolvEvent extends FakeEntity {
             $fresh,
             function () {
                 $entity = self::defaultSolvEvent(true);
+                $entity->setId(20202);
                 $entity->setSolvUid(20202);
+                $entity->setSolvId('id-mod');
                 $entity->setName('Event with results');
                 $entity->setRankLink('https://o-l.ch?rang=1235');
                 $entity->setLastModification(new \DateTime('2020-01-11 21:48:36'));
@@ -195,7 +201,9 @@ class FakeSolvEvent extends FakeEntity {
             $fresh,
             function () {
                 $entity = self::defaultSolvEvent(true);
+                $entity->setId(20201);
                 $entity->setSolvUid(20201);
+                $entity->setSolvId('id-old');
                 $entity->setName('Event without results');
                 $entity->setLastModification(new \DateTime('2020-01-11 21:36:48'));
                 return $entity;

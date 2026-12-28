@@ -40,7 +40,7 @@ export const TERMIN_LOCATION_NOTICE = (<>
 </>);
 
 interface OlzEditTerminForm {
-    solvId: number | null;
+    solvEventId: number | null;
     parentTerminId: number | null;
     startDate: string;
     startTime: string;
@@ -62,13 +62,13 @@ interface OlzEditTerminForm {
 
 const resolver: Resolver<OlzEditTerminForm> = async (values) => {
     const errors: FieldErrors<OlzEditTerminForm> = {};
-    if (values.solvId === null) {
+    if (values.solvEventId === null) {
         [errors.startDate, values.startDate] = validateDate(values.startDate);
     }
     [errors.startTime, values.startTime] = validateTimeOrNull(values.startTime);
     [errors.endDate, values.endDate] = validateDateOrNull(values.endDate);
     [errors.endTime, values.endTime] = validateTimeOrNull(values.endTime);
-    if (values.solvId === null) {
+    if (values.solvEventId === null) {
         errors.title = validateNotEmpty(values.title);
     }
     errors.location = validateLocationOrNull(values.location);
@@ -79,7 +79,7 @@ const resolver: Resolver<OlzEditTerminForm> = async (values) => {
 function getFormFromApi(labels: Entity<OlzTerminLabelData>[], apiData?: OlzTerminData): OlzEditTerminForm {
     const typesSet = new Set(apiData?.types ?? []);
     return {
-        solvId: apiData?.solvId ?? null,
+        solvEventId: apiData?.solvEventId ?? null,
         parentTerminId: apiData?.parentTerminId ?? null,
         startDate: getFormString(apiData?.startDate ?? isoNow.substring(0, 10)),
         startTime: getFormString(apiData?.startTime),
@@ -108,7 +108,7 @@ function getApiFromForm(labels: Entity<OlzTerminLabelData>[], templateId: number
         .filter(isDefined));
     return {
         fromTemplateId: templateId ?? null,
-        solvId: formData.solvId,
+        solvEventId: formData.solvEventId,
         parentTerminId: formData.parentTerminId,
         startDate: getApiString(formData.startDate) ?? '',
         startTime: getApiString(formData.startTime),
@@ -164,7 +164,7 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
     const startTime = watch('startTime');
     const endDate = watch('endDate');
     const deadline = watch('deadline');
-    const solvId = watch('solvId');
+    const solvEventId = watch('solvEventId');
     const locationId = watch('locationId');
     const imageIds = watch('imageIds');
 
@@ -257,7 +257,7 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
         window.location.reload();
     } : undefined;
 
-    const solvDisabledClass = solvId !== null ? ' solv-disabled' : '';
+    const solvDisabledClass = solvEventId !== null ? ' solv-disabled' : '';
     const dialogTitle = (props.id === undefined
         ? 'Termin-Eintrag erstellen'
         : 'Termin-Eintrag bearbeiten'
@@ -298,7 +298,7 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                     <OlzEntityField
                         title='SOLV-Termin (mit autom. Updates)'
                         entityType='SolvEvent'
-                        name='solvId'
+                        name='solvEventId'
                         errors={errors}
                         control={control}
                         setIsLoading={setIsSolvLoading}
@@ -325,8 +325,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                             name='startDate'
                             errors={errors}
                             register={register}
-                            disabled={solvId !== null}
-                            placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                            disabled={solvEventId !== null}
+                            placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                             className='date'
                         />
                         <OlzTextField
@@ -334,8 +334,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                             name='startTime'
                             errors={errors}
                             register={register}
-                            disabled={solvId !== null}
-                            placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                            disabled={solvEventId !== null}
+                            placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                             className='time'
                         />
                     </div>
@@ -348,8 +348,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                             name='endDate'
                             errors={errors}
                             register={register}
-                            disabled={solvId !== null}
-                            placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                            disabled={solvEventId !== null}
+                            placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                             className='date'
                         />
                         <OlzTextField
@@ -357,8 +357,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                             name='endTime'
                             errors={errors}
                             register={register}
-                            disabled={solvId !== null}
-                            placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                            disabled={solvEventId !== null}
+                            placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                             className='time'
                         />
                     </div>
@@ -371,8 +371,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                     name='title'
                     errors={errors}
                     register={register}
-                    disabled={solvId !== null}
-                    placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                    disabled={solvEventId !== null}
+                    placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                 />
             </div>
             <div className={`mb-3${solvDisabledClass}`}>
@@ -382,8 +382,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                     name='text'
                     errors={errors}
                     register={register}
-                    disabled={solvId !== null}
-                    placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                    disabled={solvEventId !== null}
+                    placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                 />
             </div>
             <div className='mb-3 auth-section test-flaky'>
@@ -424,8 +424,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                         errors={errors}
                         control={control}
                         setIsLoading={setIsLocationLoading}
-                        nullLabel={solvId ? 'Wird von SOLV übernommen' : 'Kein Termin-Ort ausgewählt'}
-                        disabled={solvId !== null}
+                        nullLabel={solvEventId ? 'Wird von SOLV übernommen' : 'Kein Termin-Ort ausgewählt'}
+                        disabled={solvEventId !== null}
                     />
                 </div>
                 <div className={`col mb-3${solvDisabledClass}`}>
@@ -436,8 +436,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                         errors={errors}
                         control={control}
                         setIsLoading={setIsOrganizerLoading}
-                        nullLabel={solvId ? 'Wird von SOLV übernommen' : 'Kein Organisator ausgewählt'}
-                        disabled={solvId !== null}
+                        nullLabel={solvEventId ? 'Wird von SOLV übernommen' : 'Kein Organisator ausgewählt'}
+                        disabled={solvEventId !== null}
                     />
                 </div>
             </div>
@@ -448,7 +448,7 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                         name='location'
                         errors={errors}
                         control={control}
-                        disabled={solvId !== null}
+                        disabled={solvEventId !== null}
                     />
                 </div>
             ) : null}
@@ -478,8 +478,8 @@ export const OlzEditTerminModal = (props: OlzEditTerminModalProps): React.ReactE
                         name='deadline'
                         errors={errors}
                         register={register}
-                        disabled={solvId !== null}
-                        placeholder={solvId ? 'Wird von SOLV übernommen' : ''}
+                        disabled={solvEventId !== null}
+                        placeholder={solvEventId ? 'Wird von SOLV übernommen' : ''}
                     />
                     {deadlineInfo}
                 </div>

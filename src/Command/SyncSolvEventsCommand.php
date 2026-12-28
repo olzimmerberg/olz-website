@@ -118,17 +118,26 @@ class SyncSolvEventsCommand extends OlzCommand {
         $existing_solv_events = $solv_event_repo->getSolvEventsForYear($year);
         $existing_solv_events_index = [];
         foreach ($existing_solv_events as $existing_solv_event) {
-            $solv_uid = $existing_solv_event->getSolvUid();
-            $existing_solv_events_index[$solv_uid] = $existing_solv_event;
+            $existing_solv_id = $existing_solv_event->getSolvId();
+            // Rows without a new SOLV ID cannot be matched; leave them alone.
+            if ($existing_solv_id === null) {
+                continue;
+            }
+            $existing_solv_events_index[$existing_solv_id] = $existing_solv_event;
         }
-        $solv_uid_still_exists = [];
-        foreach ($existing_solv_events_index as $solv_uid => $existing_solv_event) {
-            $solv_uid_still_exists[$solv_uid] = false;
+        $solv_id_still_exists = [];
+        foreach ($existing_solv_events_index as $existing_solv_id => $existing_solv_event) {
+            $solv_id_still_exists[$existing_solv_id] = false;
         }
         foreach ($solv_events as $solv_event) {
+            $solv_id = $solv_event->getSolvId();
+            if ($solv_id === null) {
+                // Cannot key this fixture without the new SOLV ID.
+                continue;
+            }
             $solv_uid = $solv_event->getSolvUid();
-            $solv_uid_still_exists[$solv_uid] = true;
-            $existing_solv_event = $existing_solv_events_index[$solv_uid] ?? null;
+            $solv_id_still_exists[$solv_id] = true;
+            $existing_solv_event = $existing_solv_events_index[$solv_id] ?? null;
             $outdated = $existing_solv_event ? $solv_event->getLastModification() > $existing_solv_event->getLastModification() : false;
             if (!$existing_solv_event) {
                 try {
@@ -155,6 +164,7 @@ class SyncSolvEventsCommand extends OlzCommand {
                 $existing_solv_event->setCoordY($solv_event->getCoordY());
                 $existing_solv_event->setDeadline($solv_event->getDeadline());
                 $existing_solv_event->setEntryportal($solv_event->getEntryportal());
+                $existing_solv_event->setSolvUid($solv_event->getSolvUid());
                 $existing_solv_event->setSolvId($solv_event->getSolvId());
                 $existing_solv_event->setFixtureType($solv_event->getFixtureType());
                 $existing_solv_event->setEndDate($solv_event->getEndDate());
@@ -180,21 +190,15 @@ class SyncSolvEventsCommand extends OlzCommand {
                 } catch (\Exception $e) {
                     $this->logAndOutput("UPDATE FAILED {$solv_uid}: {$e}");
                 }
-            } elseif ($existing_solv_event->getSolvId() === null && $solv_event->getSolvId() !== null) {
-                // Backfill the new SOLV ID for rows that predate it.
-                $existing_solv_event->setSolvId($solv_event->getSolvId());
-                try {
-                    $this->entityManager()->flush();
-                    $this->logAndOutput("BACKFILLED ID {$solv_uid}");
-                } catch (\Exception $e) {
-                    $this->logAndOutput("BACKFILL ID FAILED {$solv_uid}: {$e}");
-                }
             }
         }
-        foreach ($solv_uid_still_exists as $solv_uid => $still_exists) {
+        foreach ($solv_id_still_exists as $existing_solv_id => $still_exists) {
             if (!$still_exists) {
+                $existing_solv_event = $existing_solv_events_index[$existing_solv_id];
+                $solv_uid = $existing_solv_event->getSolvUid();
                 try {
-                    $solv_event_repo->deleteBySolvUid($solv_uid);
+                    $this->entityManager()->remove($existing_solv_event);
+                    $this->entityManager()->flush();
                     $this->logAndOutput("DELETED {$solv_uid}");
                 } catch (\Exception $e) {
                     $this->logAndOutput("DELETE FAILED {$solv_uid}: {$e}");

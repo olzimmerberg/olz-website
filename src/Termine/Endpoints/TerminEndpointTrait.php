@@ -4,6 +4,7 @@ namespace Olz\Termine\Endpoints;
 
 use Olz\Common\Utils\MapUtils;
 use Olz\Common\Utils\WithUtilsTrait;
+use Olz\Entity\SolvEvent;
 use Olz\Entity\Termine\Termin;
 use Olz\Entity\Termine\TerminLabel;
 use Olz\Entity\Termine\TerminLocation;
@@ -33,6 +34,7 @@ use PhpTypeScriptApi\PhpStan\IsoTime;
  *   shouldPromote: bool,
  *   newsletter: bool,
  *   solvId?: ?int,
+ *   solvEventId?: ?int,
  *   types: array<non-empty-string>,
  *   locationId?: ?int,
  *   location?: ?OlzLocationCoordinates,
@@ -65,6 +67,7 @@ trait TerminEndpointTrait {
             'shouldPromote' => $entity->getShouldPromote(),
             'newsletter' => $entity->getNewsletter(),
             'solvId' => $entity->getSolvId() ?: null,
+            'solvEventId' => $entity->getSolvEvent()?->getId(),
             'types' => $types_for_api,
             'locationId' => $entity->getLocation()?->getId(),
             'location' => ($entity->getLatitude() !== null && $entity->getLongitude() !== null) ? [
@@ -110,7 +113,11 @@ trait TerminEndpointTrait {
             $entity->setShouldPromote(false);
         }
         $entity->setNewsletter($input_data['newsletter']);
-        $entity->setSolvId($input_data['solvId'] ?? null);
+        $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
+        $solv_event_id = $input_data['solvEventId'] ?? null;
+        $solv_event = $solv_event_id !== null ? $solv_event_repo->findOneBy(['id' => $solv_event_id]) : null;
+        $entity->setSolvEvent($solv_event);
+        $entity->setSolvId($solv_event !== null ? $solv_event->getSolvUid() : ($input_data['solvId'] ?? null));
         $entity->clearLabels();
         foreach ($input_data['types'] as $ident) {
             $termin_label = $termin_label_repo->findOneBy(['ident' => $ident]);
@@ -125,7 +132,7 @@ trait TerminEndpointTrait {
         $entity->setParentTermin($parent_termin);
         $entity->setImageIds($valid_image_ids);
 
-        if ($entity->getSolvId() !== null) {
+        if ($entity->getSolvEvent() !== null || $entity->getSolvId() !== null) {
             $this->termineUtils()->updateTerminFromSolvEvent($entity);
         }
     }

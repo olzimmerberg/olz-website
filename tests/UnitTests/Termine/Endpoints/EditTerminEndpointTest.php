@@ -98,6 +98,7 @@ final class EditTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => true,
                 'newsletter' => true,
                 'solvId' => 1234,
+                'solvEventId' => null,
                 'types' => ['training', 'weekends'],
                 'locationId' => 12345,
                 'location' => [
@@ -151,6 +152,7 @@ final class EditTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => false,
                 'newsletter' => false,
                 'solvId' => null,
+                'solvEventId' => null,
                 'types' => [],
                 'locationId' => null,
                 'location' => null,
@@ -201,6 +203,7 @@ final class EditTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => false,
                 'newsletter' => false,
                 'solvId' => null,
+                'solvEventId' => null,
                 'types' => [],
                 'locationId' => null,
                 'location' => [
@@ -267,6 +270,7 @@ final class EditTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => true,
                 'newsletter' => true,
                 'solvId' => 1234,
+                'solvEventId' => null,
                 'types' => ['training', 'weekends'],
                 'locationId' => 12345,
                 'location' => [

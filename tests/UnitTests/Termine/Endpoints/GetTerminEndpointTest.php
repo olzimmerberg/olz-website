@@ -68,6 +68,7 @@ final class GetTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => false,
                 'newsletter' => false,
                 'solvId' => null,
+                'solvEventId' => null,
                 'types' => [],
                 'locationId' => null,
                 'location' => null,
@@ -112,6 +113,7 @@ final class GetTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => false,
                 'newsletter' => false,
                 'solvId' => null,
+                'solvEventId' => null,
                 'types' => [],
                 'locationId' => null,
                 'location' => [
@@ -165,6 +167,7 @@ final class GetTerminEndpointTest extends UnitTestCase {
                 'shouldPromote' => true,
                 'newsletter' => true,
                 'solvId' => 1234,
+                'solvEventId' => null,
                 'types' => ['training', 'weekends'],
                 'locationId' => 12345,
                 'location' => [

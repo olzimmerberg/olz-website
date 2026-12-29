@@ -1,5 +1,5 @@
 -- Die Struktur der Datenbank der Webseite der OL Zimmerberg
--- MIGRATION: DoctrineMigrations\Version20261228214523
+-- MIGRATION: DoctrineMigrations\Version20261229163250
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -751,7 +751,6 @@ CREATE TABLE `snippets` (
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `solv_events` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
   `solv_id` varchar(36) DEFAULT NULL,
   `solv_uid` int(11) NOT NULL,
   `date` date NOT NULL,
@@ -784,6 +783,7 @@ CREATE TABLE `solv_events` (
   `rank_link` longtext DEFAULT NULL,
   `result_lists` longtext NOT NULL,
   `last_modification` datetime NOT NULL DEFAULT current_timestamp(),
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   PRIMARY KEY (`id`),
   UNIQUE KEY `solv_id_index` (`solv_id`),
   KEY `date_index` (`date`),
@@ -811,7 +811,6 @@ CREATE TABLE `solv_results` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `person` int(11) NOT NULL,
   `event` int(11) NOT NULL,
-  `solv_event_id` int(11) DEFAULT NULL,
   `class` varchar(15) NOT NULL,
   `rank` int(11) NOT NULL,
   `name` varchar(31) NOT NULL,
@@ -826,6 +825,7 @@ CREATE TABLE `solv_results` (
   `class_control_count` int(11) NOT NULL,
   `class_competitor_count` int(11) NOT NULL,
   `last_control_code` int(11) NOT NULL,
+  `solv_event_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `person_name_index` (`person`,`name`),
   KEY `event_index` (`event`),
@@ -883,7 +883,6 @@ CREATE TABLE `termine` (
   `title` longtext DEFAULT NULL,
   `text` longtext DEFAULT NULL,
   `solv_uid` int(11) DEFAULT NULL,
-  `solv_event_id` int(11) DEFAULT NULL,
   `newsletter` tinyint(1) NOT NULL DEFAULT 0,
   `deadline` datetime DEFAULT NULL,
   `owner_user_id` int(11) DEFAULT NULL,
@@ -911,6 +910,7 @@ CREATE TABLE `termine` (
   `parent_termin_id` int(11) DEFAULT NULL,
   `deleted_at` datetime DEFAULT NULL,
   `deleted_by_user_id` int(11) DEFAULT NULL,
+  `solv_event_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `IDX_168C0A8F2B18554A` (`owner_user_id`),
   KEY `IDX_168C0A8F5A75A473` (`owner_role_id`),

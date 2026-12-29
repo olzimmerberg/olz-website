@@ -5,129 +5,147 @@ namespace Olz\Parsers;
 use Olz\Entity\SolvResult;
 
 class SolvResultParser {
-    protected TimeParser $timeParser;
-
-    public function __construct() {
-        $this->timeParser = new TimeParser();
-    }
-
-    /** @return array<int, array{result_list_id: string}> */
-    public function parse_solv_yearly_results_json(string $json_content): array {
-        $hacky_sanitized_json = str_replace(["\n", "\t"], ['', '  '], $json_content);
-        if (!json_validate($hacky_sanitized_json, 512, JSON_INVALID_UTF8_IGNORE)) {
-            $msg = json_last_error_msg();
-            throw new \Exception("Invalid JSON in parse_solv_yearly_results_json (hackily sanitized): {$msg}\n\n{$hacky_sanitized_json}");
-        }
-        $data = json_decode($hacky_sanitized_json, true, 512, JSON_INVALID_UTF8_SUBSTITUTE);
-
-        if (!$data || !isset($data['ResultLists']) || !is_array($data['ResultLists'])) {
+    /**
+     * Parses the result lists published for a race by the gateway.
+     *
+     * @return list<array{id: string, legacy_id: int, type: string, is_provisional: bool, is_published: bool, has_split_times: bool}>
+     */
+    public function parse_solv_result_lists_json(string $json_content): array {
+        $data = $this->decodeJson($json_content, __FUNCTION__);
+        $result_lists = $data['data'] ?? null;
+        if (!is_array($result_lists)) {
             return [];
         }
-
-        $result_by_uid = [];
-        for ($res_ind = 0; $res_ind < count($data['ResultLists']); $res_ind++) {
-            $res = $data['ResultLists'][$res_ind];
-            if (!isset($res['UniqueID']) || $res['UniqueID'] == 0) {
+        $lists = [];
+        foreach ($result_lists as $item) {
+            if (!is_array($item)) {
                 continue;
             }
-            $uid = $res['UniqueID'];
-            // TODO: find better solution to deal with multiple results
-            if (isset($result_by_uid[$uid])) {
+            $id = $item['id'] ?? null;
+            if (!is_string($id) || $id === '') {
                 continue;
             }
-            $result_by_uid[$uid] = [
-                'result_list_id' => strval($res['ResultListID']),
+            $lists[] = [
+                'id' => $id,
+                'legacy_id' => intval($item['legacy_id'] ?? 0),
+                'type' => strval($item['type'] ?? ''),
+                'is_provisional' => boolval($item['is_provisional'] ?? false),
+                'is_published' => boolval($item['is_published'] ?? false),
+                'has_split_times' => boolval($item['has_split_times'] ?? false),
             ];
         }
-        return $result_by_uid;
+        return $lists;
     }
 
-    /** @return array<SolvResult> */
-    public function parse_solv_event_result_html(string $html_content, int $event_uid): array {
-        $class_headers_count = preg_match_all('/<b>(?:<p><\/p>)?<a href="results\?type=rang&year=([0-9]+)&rl_id=([0-9]+)&kat=([^"]+)&zwizt=1">([^<]+)<\/a><\/b>\s*<pre>/is', $html_content, $class_matches);
+    /**
+     * Parses a single result list (including split times) into SOLV results.
+     *
+     * @return array<SolvResult>
+     */
+    public function parse_solv_result_list_json(string $json_content): array {
+        $data = $this->decodeJson($json_content, __FUNCTION__);
+        $result_list = $data['data'] ?? null;
+        $classes = is_array($result_list) ? ($result_list['result_list_classes'] ?? null) : null;
+        if (!is_array($classes)) {
+            return [];
+        }
         $results = [];
-        for ($class_ind = 0; $class_ind < $class_headers_count; $class_ind++) {
-            $class_name = $class_matches[4][$class_ind];
-
-            $found_at = mb_strpos($html_content, $class_matches[0][$class_ind]);
-            $class_header_ends_at = $found_at + mb_strlen($class_matches[0][$class_ind]);
-            $class_body_ends_at = mb_strpos($html_content, '</pre>', $class_header_ends_at);
-            $class_body_length = $class_body_ends_at - $class_header_ends_at;
-            $class_body = mb_substr($html_content, $class_header_ends_at, $class_body_length);
-
-            $does_class_info_match = preg_match("/^\\s*\\(\\s*([0-9\\.]+)\\s*km\\s*,\\s*([0-9]+)\\s*m\\s*,\\s*([0-9]+)\\s*Po\\.\\s*\\)\\s*([0-9]+)\\s*Teilnehmer/", $class_body, $class_info_matches);
+        foreach ($classes as $class_data) {
+            if (!is_array($class_data)) {
+                continue;
+            }
+            $class_name = strval($class_data['short_name'] ?? '') ?: $this->localizedName($class_data['name'] ?? null);
+            $entries = $class_data['entries'] ?? [];
+            if (!is_array($entries)) {
+                continue;
+            }
             $class_info = [
-                'distance' => $does_class_info_match ? intval(floatval($class_info_matches[1]) * 1000) : 0,
-                'elevation' => $does_class_info_match ? intval($class_info_matches[2]) : 0,
-                'control_count' => $does_class_info_match ? intval($class_info_matches[3]) : 0,
-                'competitor_count' => $does_class_info_match ? intval($class_info_matches[4]) : 0,
+                'distance' => intval($class_data['course_length'] ?? 0),
+                'elevation' => intval($class_data['course_climb'] ?? 0),
+                'control_count' => intval($class_data['course_control_count'] ?? 0),
+                'competitor_count' => count($entries),
             ];
-
-            $competitors_count = preg_match_all('/<b>([^<]+)<\/b>/', $class_body, $competitor_matches);
-            for ($competitor_ind = 0; $competitor_ind < $competitors_count; $competitor_ind++) {
-                $competitor_line = $competitor_matches[1][$competitor_ind];
-                $rank = intval(mb_substr($competitor_line, 0, 3));
-                $name = trim(mb_substr($competitor_line, 5, 22));
-                $birth_year = trim(mb_substr($competitor_line, 28, 2));
-                $domicile = trim(mb_substr($competitor_line, 32, 18));
-                $club = trim(mb_substr($competitor_line, 51, 18));
-                $result = $this->timeParser->time_str_to_seconds(trim(mb_substr($competitor_line, 70, 8)));
-
-                $found_at = mb_strpos($class_body, $competitor_matches[0][$competitor_ind]);
-                $competitor_line_ends_at = $found_at + mb_strlen($competitor_matches[0][$competitor_ind]);
-                $splits_ends_at = mb_strpos($class_body, '<b>', $competitor_line_ends_at);
-                if ($splits_ends_at === false) {
-                    $splits_ends_at = mb_strlen($class_body);
+            foreach ($entries as $entry) {
+                if (!is_array($entry)) {
+                    continue;
                 }
-                $splits_length = $splits_ends_at - $competitor_line_ends_at;
-                $splits = trim(mb_substr($class_body, $competitor_line_ends_at, $splits_length));
-                $last_control_code = $this->parse_last_control_code($splits);
-                $finish_split = $this->parse_finish_split($splits);
+                $position = $entry['position'] ?? null;
+                $rank = is_numeric($position) ? intval($position) : 0;
+                $first_club = is_array($entry['clubs'] ?? null) ? ($entry['clubs'][0] ?? null) : null;
+                $club = is_array($first_club) ? $this->localizedName($first_club['name'] ?? null) : '';
 
-                if ($rank !== 1 || preg_match('/zimmerberg/i', $club)) {
-                    $solv_result = new SolvResult();
-                    $solv_result->setPerson(0);
-                    $solv_result->setEvent($event_uid);
-                    $solv_result->setClass($class_name);
-                    $solv_result->setRank($rank);
-                    $solv_result->setName($name);
-                    $solv_result->setBirthYear($birth_year);
-                    $solv_result->setDomicile($domicile);
-                    $solv_result->setClub($club);
-                    $solv_result->setResult($result);
-                    $solv_result->setSplits($splits);
-                    $solv_result->setLastControlCode($last_control_code);
-                    $solv_result->setFinishSplit($finish_split);
-                    $solv_result->setClassDistance($class_info['distance']);
-                    $solv_result->setClassElevation($class_info['elevation']);
-                    $solv_result->setClassControlCount($class_info['control_count']);
-                    $solv_result->setClassCompetitorCount($class_info['competitor_count']);
-                    $results[] = $solv_result;
+                // The legacy results endpoint was queried with `club=OL Zimmerberg`
+                // (which returned OL Zimmerberg members plus the class winners) and
+                // the old parser then dropped non-Zimmerberg winners. The net effect
+                // is that only entries with an OL Zimmerberg club are imported.
+                if (!preg_match('/zimmerberg/i', $club)) {
+                    continue;
                 }
+                $results[] = $this->entryToSolvResult($entry, $class_name, $class_info, $rank, $club);
             }
         }
         return $results;
     }
 
-    public function parse_finish_split(string $splits): int {
-        $finish_offset = mb_strpos($splits, ' Zi ');
-        if ($finish_offset === false) {
-            return 0;
+    /** @return array<string, mixed> */
+    private function decodeJson(string $json_content, string $method): array {
+        if (!json_validate($json_content, 512, JSON_INVALID_UTF8_IGNORE)) {
+            $msg = json_last_error_msg();
+            throw new \Exception("Invalid JSON in {$method}: {$msg}\n\n{$json_content}");
         }
-        return $this->timeParser->time_str_to_seconds(trim(mb_substr($splits, $finish_offset + 4, 6)));
+        $data = json_decode($json_content, true, 512, JSON_INVALID_UTF8_SUBSTITUTE);
+        return is_array($data) ? $data : [];
     }
 
-    public function parse_last_control_code(string $splits): int {
-        // Last control and finish are on the same line
-        $has_match = preg_match('/ ([0-9]+)\s+[0-9.:]+\s*\([0-9]+\)\s*Zi /', $splits, $matches);
-        if ($has_match) {
-            return intval($matches[1]);
+    private function localizedName(mixed $name): string {
+        if (is_array($name)) {
+            return strval($name['de'] ?? $name['en'] ?? $name['fr'] ?? $name['it'] ?? '');
         }
-        // Last control and finish are NOT on the same line
-        $has_match = preg_match('/ ([0-9]+)\s+[0-9.:]+\s*\([0-9]+\)\s*\n.+\n.+\n\s*Zi /', $splits, $matches);
-        if ($has_match) {
-            return intval($matches[1]);
+        return is_string($name) ? $name : '';
+    }
+
+    /**
+     * @param array<string, mixed>                                                            $entry
+     * @param array{distance: int, elevation: int, control_count: int, competitor_count: int} $class_info
+     */
+    private function entryToSolvResult(array $entry, string $class_name, array $class_info, int $rank, string $club): SolvResult {
+        $name = trim(trim(strval($entry['firstname'] ?? '')).' '.trim(strval($entry['lastname'] ?? '')));
+        $birth_year_raw = $entry['birth_year'] ?? null;
+        $birth_year = $birth_year_raw !== null ? substr(strval($birth_year_raw), -2) : '';
+        $time_raw = $entry['time'] ?? null;
+        $result = is_numeric($time_raw) ? intval(round(floatval($time_raw))) : -1;
+
+        $split_times = $entry['split_times'] ?? [];
+        $splits = is_array($split_times) && $split_times !== []
+            ? (json_encode($split_times, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '')
+            : '';
+        $last_split = is_array($split_times) ? end($split_times) : false;
+        $last_control_code = 0;
+        $finish_split = 0;
+        if (is_array($last_split)) {
+            $last_control_code = intval($last_split['control_code'] ?? 0);
+            $last_split_time = $last_split['time'] ?? null;
+            if ($result >= 0 && is_numeric($last_split_time)) {
+                $finish_split = $result - intval(round(floatval($last_split_time)));
+            }
         }
-        return 0;
+
+        $solv_result = new SolvResult();
+        $solv_result->setPerson(0);
+        $solv_result->setClass(mb_substr($class_name, 0, 15));
+        $solv_result->setRank($rank);
+        $solv_result->setName(mb_substr($name, 0, 31));
+        $solv_result->setBirthYear($birth_year);
+        $solv_result->setDomicile(mb_substr(trim(strval($entry['city'] ?? '')), 0, 31));
+        $solv_result->setClub(mb_substr($club, 0, 31));
+        $solv_result->setResult($result);
+        $solv_result->setSplits($splits);
+        $solv_result->setLastControlCode($last_control_code);
+        $solv_result->setFinishSplit($finish_split);
+        $solv_result->setClassDistance($class_info['distance']);
+        $solv_result->setClassElevation($class_info['elevation']);
+        $solv_result->setClassControlCount($class_info['control_count']);
+        $solv_result->setClassCompetitorCount($class_info['competitor_count']);
+        return $solv_result;
     }
 }

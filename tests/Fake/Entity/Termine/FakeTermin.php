@@ -54,6 +54,7 @@ class FakeTermin extends FakeEntity {
                 $entity->setDeadline(new \DateTime('2020-03-13 18:00:00'));
                 $entity->setShouldPromote(false);
                 $entity->setSolvId(null);
+                $entity->setSolvEvent(null);
                 $entity->setNewsletter(true);
                 $entity->setParentTermin(null);
                 $entity->setImageIds(['image__________________1.jpg']);
@@ -84,6 +85,7 @@ class FakeTermin extends FakeEntity {
                 $entity->setDeadline(null);
                 $entity->setShouldPromote(false);
                 $entity->setSolvId(null);
+                $entity->setSolvEvent(null);
                 $entity->setNewsletter(false);
                 $entity->setParentTermin(null);
                 $entity->setImageIds([]);
@@ -115,6 +117,7 @@ class FakeTermin extends FakeEntity {
                 $entity->setDeadline(new \DateTime('0000-01-01 00:00:00'));
                 $entity->setShouldPromote(false);
                 $entity->setSolvId(0);
+                $entity->setSolvEvent(null);
                 $entity->setNewsletter(false);
                 $entity->setParentTermin(null);
                 $entity->setImageIds([]);
@@ -161,6 +164,7 @@ class FakeTermin extends FakeEntity {
                 $entity->setDeadline(new \DateTime('2020-03-13 18:00:00'));
                 $entity->setShouldPromote(true);
                 $entity->setSolvId(1234);
+                $entity->setSolvEvent(null);
                 $entity->setNewsletter(true);
                 $entity->setParentTermin($termin);
                 $entity->setImageIds(['image__________________1.jpg', 'image__________________2.png']);

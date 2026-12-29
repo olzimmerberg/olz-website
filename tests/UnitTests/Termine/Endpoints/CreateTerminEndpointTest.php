@@ -35,7 +35,6 @@ final class CreateTerminEndpointTest extends UnitTestCase {
             'deadline' => null,
             'shouldPromote' => false,
             'newsletter' => false,
-            'solvId' => null,
             'types' => ['training', 'weekend'],
             'locationId' => 1234,
             'location' => null,

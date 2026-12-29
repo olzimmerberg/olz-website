@@ -210,7 +210,7 @@ class UpdateMeasurementsCommand extends OlzCommand {
             if ($solv_event->getDate()->format('Y-m') !== $month_key) {
                 continue;
             }
-            foreach ($solv_result_repo->findBy(['event' => $solv_event->getSolvUid()]) as $solv_result) {
+            foreach ($solv_result_repo->findBy(['solv_event' => $solv_event]) as $solv_result) {
                 if (isset($member_person_ids[$solv_result->getPerson()])) {
                     $num_solv_participations++;
                 }

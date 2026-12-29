@@ -13,209 +13,209 @@ use Olz\Tests\UnitTests\Common\UnitTestCase;
  * @covers \Olz\Parsers\SolvResultParser
  */
 final class SolvResultParserTest extends UnitTestCase {
-    private string $results_2006_path = __DIR__.'/data/results-2006.json';
+    private string $race_result_lists_path = __DIR__.'/data/race_result_lists_01a26f9d-3e30-7391-b916-e61a6727a8b8.json';
 
-    private string $results_2018_path = __DIR__.'/data/results-2018.json';
+    private string $result_list_path = __DIR__.'/data/result_list_01a26fbd-d5d9-76f5-8b70-b6fc827a99b5.json';
 
-    // In 2006, rankings did not have IDs yet...
-    private string $result_2006_path = __DIR__.'/data/result-2006-?.html';
-
-    private string $result_2018_path = __DIR__.'/data/result-2018-4491.html';
-
-    private string $splits_default = <<<'ZZZZZZZZZZ'
-            1.   0.38 (2)  2.   1.06 (2)  3.   1.40 (3)  4.   1.41 (3)  5.   2.10 (4)
-           131   0.38 (2) 164   0.28 (2) 140   0.34 (6) 145   0.01 (1) 180   0.29 (7)
-                 0.04           0.04           0.07           0.00           0.10
-            6.   3.15 (5)  7.   3.31 (5)  8.   4.22 (5)  9.   4.25 (5) 10.   5.02 (4)
-           185   1.05(10)  95   0.16 (4) 160   0.51 (5) 165   0.03(10)  92   0.37 (2)
-                 0.32           0.06           0.14           0.02           0.02
-           11.   5.41 (4) 12.   6.14 (4) 13.   7.38 (4) 14.   7.55 (4) 15.   9.14 (4)
-           170   0.39 (2)  96   0.33 (5)  94   1.24 (7)  93   0.17 (1)  97   1.19 (4)
-                 0.03           0.05           0.28           0.00           0.21
-           16.  10.07 (4) 17.  10.33 (4)      11.04 (4)
-           177   0.53 (2) 190   0.26 (3)  Zi   0.31(10)
-                 0.02           0.05           0.06
-        ZZZZZZZZZZ;
-
-    private string $splits_zero_controls = <<<'ZZZZZZZZZZ'
-              20.31 (4)
-          Zi  20.31(10)
-               0.06
-        ZZZZZZZZZZ;
-
-    private string $splits_one_control = <<<'ZZZZZZZZZZ'
-            1.   0.38(12)       1.06 (2)
-           131   0.38(12) Zi    0.28 (2)
-                 0.04           0.04
-        ZZZZZZZZZZ;
-
-    private string $splits_newline_finish = <<<'ZZZZZZZZZZ'
-            1.   0.38 (2)  2.   1.06 (2)  3.   1.40 (3)  4.   1.41 (3)  5.   2.10 (4)
-           131   0.38 (2) 164   0.28 (2) 140   0.34 (6) 145   0.01 (1) 180   0.29 (7)
-                 0.04           0.04           0.07           0.00           0.10
-                10.07 (4)
-           Zi    0.53 (2)
-                 0.02
-        ZZZZZZZZZZ;
-
-    public function testParseResults2006(): void {
-        $results_2006 = file_get_contents($this->results_2006_path) ?: '';
+    public function testParseRaceResultListsJson(): void {
+        $content = file_get_contents($this->race_result_lists_path) ?: '';
         $parser = new SolvResultParser();
 
-        $solv_events_2006 = $parser->parse_solv_yearly_results_json($results_2006);
+        $lists = $parser->parse_solv_result_lists_json($content);
 
-        $this->assertCount(0, $solv_events_2006);
+        $this->assertSame([
+            [
+                'id' => '01a26fbd-d5d9-76f5-8b70-b6fc827a99b5',
+                'legacy_id' => 5377,
+                'type' => 'default',
+                'is_provisional' => false,
+                'is_published' => true,
+                'has_split_times' => true,
+            ],
+            [
+                'id' => '01a26fbd-0000-0000-0000-000000000001',
+                'legacy_id' => 5378,
+                'type' => 'default',
+                'is_provisional' => true,
+                'is_published' => false,
+                'has_split_times' => false,
+            ],
+            [
+                'id' => '01a26fbd-0000-0000-0000-000000000002',
+                'legacy_id' => 5379,
+                'type' => 'leg',
+                'is_provisional' => false,
+                'is_published' => true,
+                'has_split_times' => true,
+            ],
+        ], $lists);
     }
 
-    public function testParseResults2018(): void {
-        $results_2018 = file_get_contents($this->results_2018_path) ?: '';
-        $parser = new SolvResultParser();
-
-        $solv_events_2018 = $parser->parse_solv_yearly_results_json($results_2018);
-
-        $this->assertCount(177, $solv_events_2018);
-
-        $this->assertSame(['result_list_id' => '4491'], $solv_events_2018[8891]);
-    }
-
-    public function testParseResultsInvalidJson(): void {
+    public function testParseResultListsInvalidJson(): void {
         $parser = new SolvResultParser();
 
         try {
-            $parser->parse_solv_yearly_results_json('invalid-json');
+            $parser->parse_solv_result_lists_json('invalid-json');
             $this->fail('Error expected');
         } catch (\Exception $exc) {
             $this->assertSame(
-                "Invalid JSON in parse_solv_yearly_results_json (hackily sanitized): Syntax error\n\ninvalid-json",
+                "Invalid JSON in parse_solv_result_lists_json: Syntax error\n\ninvalid-json",
                 $exc->getMessage()
             );
         }
     }
 
-    public function testParseResultsHackyInvalidJson(): void {
+    public function testParseResultListsEmptyRootDict(): void {
         $parser = new SolvResultParser();
 
-        $result = $parser->parse_solv_yearly_results_json("{\"ResultLists\": [{\"UniqueID\": 1, \"ResultListID\": \"1\", \"name\": \"\t \n\"}, {\"UniqueID\": 2, \"ResultListID\": 2, \"name\": \"Test\"}]}");
-        $this->assertSame(['1' => ['result_list_id' => '1'], '2' => ['result_list_id' => '2']], $result);
+        $this->assertSame([], $parser->parse_solv_result_lists_json('{}'));
     }
 
-    public function testParseResultsEmptyRootDict(): void {
+    public function testParseResultListsNotAnArray(): void {
         $parser = new SolvResultParser();
 
-        $result = $parser->parse_solv_yearly_results_json('{}');
-        $this->assertSame([], $result);
+        $this->assertSame([], $parser->parse_solv_result_lists_json('{"data": 3}'));
     }
 
-    public function testParseResultsListsNotAnArray(): void {
+    public function testParseResultListsEmpty(): void {
         $parser = new SolvResultParser();
 
-        $result = $parser->parse_solv_yearly_results_json('{"ResultLists": 3}');
-        $this->assertSame([], $result);
+        $this->assertSame([], $parser->parse_solv_result_lists_json('{"data": []}'));
     }
 
-    public function testParseResultsListsEmpty(): void {
+    public function testParseResultListsWithoutId(): void {
         $parser = new SolvResultParser();
 
-        $result = $parser->parse_solv_yearly_results_json('{"ResultLists": []}');
-        $this->assertSame([], $result);
+        $this->assertSame([], $parser->parse_solv_result_lists_json('{"data": [{}]}'));
     }
 
-    public function testParseResultWithoutId(): void {
+    public function testParseResultListJson(): void {
+        $content = file_get_contents($this->result_list_path) ?: '';
         $parser = new SolvResultParser();
 
-        $result = $parser->parse_solv_yearly_results_json('{"ResultLists": [{}]}');
-        $this->assertSame([], $result);
-    }
+        $results = $parser->parse_solv_result_list_json($content);
 
-    public function testParseResultWithDuplicateId(): void {
-        $parser = new SolvResultParser();
-
-        $result = $parser->parse_solv_yearly_results_json('{"ResultLists": [{"UniqueID": 1, "ResultListID": "1"}, {"UniqueID": 1, "ResultListID": 2}]}');
-        $this->assertSame([1 => ['result_list_id' => '1']], $result);
-    }
-
-    public function testParseResultHtml3230(): void {
-        $result_2006 = file_get_contents($this->result_2006_path) ?: '';
-        $parser = new SolvResultParser();
-
-        $results = $parser->parse_solv_event_result_html($result_2006, 3230);
-
-        // Those old rankings cannot be parsed
-        $this->assertCount(0, $results);
-    }
-
-    public function testParseResultHtml8891(): void {
-        $result_2018 = file_get_contents($this->result_2018_path) ?: '';
-        $parser = new SolvResultParser();
-
-        $results = $parser->parse_solv_event_result_html($result_2018, 8891);
-
-        $this->assertCount(52, $results);
+        // Non-Zimmerberg entries (Gruen: Lawrie Vieli; BLAU: all entries;
+        // Hellrot: Lorenz Eugster) are filtered out.
+        $this->assertCount(5, $results);
 
         $first_result = $results[0];
-        $this->assertSame('H10', $first_result->getClass());
-        $this->assertSame(4, $first_result->getRank());
-        $this->assertSame('Manuel Gasser', $first_result->getName());
+        $this->assertSame(0, $first_result->getPerson());
+        $this->assertSame('Gruen', $first_result->getClass());
+        $this->assertSame(1, $first_result->getRank());
+        $this->assertSame('Benjamin Klieber', $first_result->getName());
         $this->assertSame('08', $first_result->getBirthYear());
-        $this->assertSame('Horgen', $first_result->getDomicile());
+        $this->assertSame('Hausen am Albis', $first_result->getDomicile());
         $this->assertSame('OL Zimmerberg', $first_result->getClub());
-        $this->assertSame(664, $first_result->getResult());
-        $this->assertSame('1.   0.38 (2)  2.   1.06 (2)  3.   1.40 (3)  4.   1.41 (3)  5.   2.10 (4)
-   131   0.38 (2) 164   0.28 (2) 140   0.34 (6) 145   0.01 (1) 180   0.29 (7)
-         0.04           0.04           0.07           0.00           0.10
-    6.   3.15 (5)  7.   3.31 (5)  8.   4.22 (5)  9.   4.25 (5) 10.   5.02 (4)
-   185   1.05(10)  95   0.16 (4) 160   0.51 (5) 165   0.03(10)  92   0.37 (2)
-         0.32           0.06           0.14           0.02           0.02
-   11.   5.41 (4) 12.   6.14 (4) 13.   7.38 (4) 14.   7.55 (4) 15.   9.14 (4)
-   170   0.39 (2)  96   0.33 (5)  94   1.24 (7)  93   0.17 (1)  97   1.19 (4)
-         0.03           0.05           0.28           0.00           0.21
-   16.  10.07 (4) 17.  10.33 (4)      11.04 (4)
-   177   0.53 (2) 190   0.26 (3)  Zi   0.31(10)
-         0.02           0.05           0.06', $first_result->getSplits());
-        $this->assertSame(31, $first_result->getFinishSplit());
-        $this->assertSame(1600, $first_result->getClassDistance());
-        $this->assertSame(10, $first_result->getClassElevation());
-        $this->assertSame(17, $first_result->getClassControlCount());
-        $this->assertSame(14, $first_result->getClassCompetitorCount());
+        $this->assertSame(1189, $first_result->getResult());
+        $this->assertSame('[{"control_code":"47","sequence":1,"status":"OK","time":"94.000"},{"control_code":"61","sequence":7,"status":"OK","time":"412.000"},{"control_code":"99","sequence":12,"status":"OK","time":"1160.000"}]', $first_result->getSplits());
+        $this->assertSame(99, $first_result->getLastControlCode());
+        $this->assertSame(29, $first_result->getFinishSplit());
+        $this->assertSame(2500, $first_result->getClassDistance());
+        $this->assertSame(90, $first_result->getClassElevation());
+        $this->assertSame(12, $first_result->getClassControlCount());
+        // Competitor count is the total number of entries in the class,
+        // including filtered-out entries.
+        $this->assertSame(4, $first_result->getClassCompetitorCount());
+
+        $this->assertSame('Bigna Hotz', $results[1]->getName());
+        $this->assertSame('09', $results[1]->getBirthYear());
+        $this->assertSame(4, $results[1]->getRank());
+        $this->assertSame(1310, $results[1]->getResult());
+        $this->assertSame(27, $results[1]->getFinishSplit());
+        $this->assertSame(99, $results[1]->getLastControlCode());
+
+        // DidNotFinish Zimmerberg entries are kept, with no time or finish split.
+        $this->assertSame('Jorin Mohn', $results[2]->getName());
+        $this->assertSame('09', $results[2]->getBirthYear());
+        $this->assertSame(0, $results[2]->getRank());
+        $this->assertSame(-1, $results[2]->getResult());
+        $this->assertSame(0, $results[2]->getFinishSplit());
+        $this->assertSame(99, $results[2]->getLastControlCode());
+        $this->assertSame('OL Zimmerberg', $results[2]->getClub());
+
+        $this->assertSame('Tim Attinger', $results[3]->getName());
+        $this->assertSame('Hellrot', $results[3]->getClass());
+        $this->assertSame(1, $results[3]->getRank());
+        $this->assertSame(2378, $results[3]->getResult());
+        $this->assertSame(32, $results[3]->getFinishSplit());
+        $this->assertSame(3500, $results[3]->getClassDistance());
+        $this->assertSame(170, $results[3]->getClassElevation());
+        $this->assertSame(14, $results[3]->getClassControlCount());
+        $this->assertSame(3, $results[3]->getClassCompetitorCount());
+
+        $this->assertSame('Sara Rüegg', $results[4]->getName());
+        $this->assertSame('Hellrot', $results[4]->getClass());
+        $this->assertSame(2, $results[4]->getRank());
+        $this->assertSame(2518, $results[4]->getResult());
+        $this->assertSame(45, $results[4]->getFinishSplit());
     }
 
-    public function testParseFinishSplitDefault(): void {
+    public function testParseResultListFiltersNonZimmerbergEntries(): void {
+        $content = file_get_contents($this->result_list_path) ?: '';
         $parser = new SolvResultParser();
-        $this->assertSame(31, $parser->parse_finish_split($this->splits_default));
+
+        $names = array_map(fn ($result) => $result->getName(), $parser->parse_solv_result_list_json($content));
+
+        $this->assertNotContains('Lawrie Vieli', $names);
+        $this->assertNotContains('Ladina Gasser', $names);
+        $this->assertNotContains('Lavio Müller', $names);
+        $this->assertNotContains('Lorenz Eugster', $names);
     }
 
-    public function testParseFinishSplitZeroControls(): void {
+    public function testParseResultListWithoutSplits(): void {
         $parser = new SolvResultParser();
-        $this->assertSame(1231, $parser->parse_finish_split($this->splits_zero_controls));
+        $json = <<<'ZZZZZZZZZZ'
+            {"data": {"result_list_classes": [{
+                "short_name": "H10",
+                "course_length": 1600,
+                "course_climb": 10,
+                "course_control_count": 17,
+                "entries": [{
+                    "firstname": "Martin",
+                    "lastname": "Tester",
+                    "birth_year": 2010,
+                    "city": "Richterswil",
+                    "time": "664.000",
+                    "position": 4,
+                    "clubs": [{"name": {"de": "OL Zimmerberg"}}],
+                    "split_times": []
+                }]
+            }]}}
+            ZZZZZZZZZZ;
+
+        $results = $parser->parse_solv_result_list_json($json);
+
+        $this->assertCount(1, $results);
+        $this->assertSame('', $results[0]->getSplits());
+        $this->assertSame(0, $results[0]->getLastControlCode());
+        $this->assertSame(0, $results[0]->getFinishSplit());
+        $this->assertSame(664, $results[0]->getResult());
     }
 
-    public function testParseFinishSplitOneControl(): void {
+    public function testParseResultListInvalidJson(): void {
         $parser = new SolvResultParser();
-        $this->assertSame(2, $parser->parse_finish_split($this->splits_one_control));
+
+        try {
+            $parser->parse_solv_result_list_json('invalid-json');
+            $this->fail('Error expected');
+        } catch (\Exception $exc) {
+            $this->assertSame(
+                "Invalid JSON in parse_solv_result_list_json: Syntax error\n\ninvalid-json",
+                $exc->getMessage()
+            );
+        }
     }
 
-    public function testParseFinishSplitNewlineFinish(): void {
+    public function testParseResultListEmptyRootDict(): void {
         $parser = new SolvResultParser();
-        $this->assertSame(5, $parser->parse_finish_split($this->splits_newline_finish));
+
+        $this->assertSame([], $parser->parse_solv_result_list_json('{}'));
     }
 
-    public function testParseLastControlCodeDefault(): void {
+    public function testParseResultListNoClasses(): void {
         $parser = new SolvResultParser();
-        $this->assertSame(190, $parser->parse_last_control_code($this->splits_default));
-    }
 
-    public function testParseLastControlCodeZeroControls(): void {
-        $parser = new SolvResultParser();
-        $this->assertSame(0, $parser->parse_last_control_code($this->splits_zero_controls));
-    }
-
-    public function testParseLastControlCodeOneControl(): void {
-        $parser = new SolvResultParser();
-        $this->assertSame(131, $parser->parse_last_control_code($this->splits_one_control));
-    }
-
-    public function testParseLastControlCodeNewlineFinish(): void {
-        $parser = new SolvResultParser();
-        $this->assertSame(180, $parser->parse_last_control_code($this->splits_newline_finish));
+        $this->assertSame([], $parser->parse_solv_result_list_json('{"data": {"result_list_classes": 3}}'));
     }
 }

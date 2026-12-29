@@ -37,7 +37,6 @@ final class UpdateTerminEndpointTest extends UnitTestCase {
             'deadline' => null,
             'shouldPromote' => false,
             'newsletter' => false,
-            'solvId' => null,
             'types' => ['training', 'weekend'],
             'locationId' => 123,
             'location' => null,

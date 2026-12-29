@@ -33,7 +33,6 @@ use PhpTypeScriptApi\PhpStan\IsoTime;
  *   deadline?: ?IsoDateTime,
  *   shouldPromote: bool,
  *   newsletter: bool,
- *   solvId?: ?int,
  *   solvEventId?: ?int,
  *   types: array<non-empty-string>,
  *   locationId?: ?int,
@@ -66,7 +65,6 @@ trait TerminEndpointTrait {
             'deadline' => IsoDateTime::fromDateTime($entity->getDeadline()),
             'shouldPromote' => $entity->getShouldPromote(),
             'newsletter' => $entity->getNewsletter(),
-            'solvId' => $entity->getSolvId() ?: null,
             'solvEventId' => $entity->getSolvEvent()?->getId(),
             'types' => $types_for_api,
             'locationId' => $entity->getLocation()?->getId(),
@@ -117,7 +115,7 @@ trait TerminEndpointTrait {
         $solv_event_id = $input_data['solvEventId'] ?? null;
         $solv_event = $solv_event_id !== null ? $solv_event_repo->findOneBy(['id' => $solv_event_id]) : null;
         $entity->setSolvEvent($solv_event);
-        $entity->setSolvId($solv_event !== null ? $solv_event->getSolvUid() : ($input_data['solvId'] ?? null));
+        $entity->setSolvId($solv_event?->getSolvUid());
         $entity->clearLabels();
         foreach ($input_data['types'] as $ident) {
             $termin_label = $termin_label_repo->findOneBy(['ident' => $ident]);

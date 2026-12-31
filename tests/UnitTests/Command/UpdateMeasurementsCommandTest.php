@@ -10,6 +10,7 @@ use Olz\Common\Utils\WithUtilsCache;
 use Olz\Entity\Measurement;
 use Olz\Entity\Members\Member;
 use Olz\Entity\News\NewsEntry;
+use Olz\Entity\SolvEvent;
 use Olz\Entity\SolvPerson;
 use Olz\Entity\SolvResult;
 use Olz\Entity\Termine\Termin;
@@ -17,6 +18,7 @@ use Olz\Entity\Termine\TerminLabel;
 use Olz\Entity\Termine\TerminReaction;
 use Olz\Entity\Users\User;
 use Olz\Tests\Fake\Entity\FakeMeasurementRepository;
+use Olz\Tests\Fake\Entity\FakeSolvEvent;
 use Olz\Tests\Fake\Entity\FakeSolvPersonRepository;
 use Olz\Tests\Fake\Entity\FakeSolvResultRepository;
 use Olz\Tests\Fake\Entity\Members\FakeMemberRepository;
@@ -168,26 +170,32 @@ final class UpdateMeasurementsCommandTest extends UnitTestCase {
             $make_solv_person(2, 0),
         ];
 
-        $make_solv_result = function (int $event, int $person, int $distance, int $elevation): SolvResult {
+        $make_solv_result = function (SolvEvent $solv_event, int $person, int $distance, int $elevation): SolvResult {
             $solv_result = new SolvResult();
-            $solv_result->setEvent($event);
+            $solv_result->setEvent($solv_event->getSolvUid());
+            $solv_result->setSolvEvent($solv_event);
             $solv_result->setPerson($person);
             $solv_result->setClassDistance($distance);
             $solv_result->setClassElevation($elevation);
             return $solv_result;
         };
-        $solv_results_by_event = [
-            20202 => [$make_solv_result(20202, 1, 4500, 200), $make_solv_result(20202, 2, 3000, 100)],
-            20201 => [$make_solv_result(20201, 1, 5000, 250)],
+        $solv_results_by_event_id = [
+            intval(FakeSolvEvent::withResults()->getId()) => [
+                $make_solv_result(FakeSolvEvent::withResults(), 1, 4500, 200),
+                $make_solv_result(FakeSolvEvent::withResults(), 2, 3000, 100),
+            ],
+            intval(FakeSolvEvent::withoutResults()->getId()) => [
+                $make_solv_result(FakeSolvEvent::withoutResults(), 1, 5000, 250),
+            ],
         ];
         $solv_result_repo = $entity_manager->repositories[SolvResult::class] ?? null;
         assert($solv_result_repo instanceof FakeSolvResultRepository);
-        $solv_result_repo->entitiesToBeFoundForQuery = function (array $criteria) use ($solv_results_by_event): array {
-            $event = $criteria['event'] ?? null;
-            if ($event !== null) {
-                return $solv_results_by_event[$event] ?? [];
+        $solv_result_repo->entitiesToBeFoundForQuery = function (array $criteria) use ($solv_results_by_event_id): array {
+            $solv_event = $criteria['solv_event'] ?? null;
+            if ($solv_event instanceof SolvEvent) {
+                return $solv_results_by_event_id[intval($solv_event->getId())] ?? [];
             }
-            throw new \Exception("Unexpected solv result criteria: ".json_encode($criteria));
+            throw new \Exception("Unexpected solv result criteria: ".json_encode(array_keys($criteria)));
         };
 
         $measurement_repo = $entity_manager->repositories[Measurement::class];

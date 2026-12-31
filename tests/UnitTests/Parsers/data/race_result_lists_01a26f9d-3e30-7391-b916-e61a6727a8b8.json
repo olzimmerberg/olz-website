@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "id": "01a26fbd-d5d9-76f5-8b70-b6fc827a99b5",
+      "fixture": {
+        "id": "01a26f9d-3e30-7391-b916-e61a6727a8b8",
+        "legacy_unique_id": 10241,
+        "name": {"de": "Zimmerberg Berg-OL"}
+      },
+      "legacy_id": 5377,
+      "type": "default",
+      "is_provisional": false,
+      "is_published": true,
+      "has_split_times": true,
+      "version": 1
+    },
+    {
+      "id": "01a26fbd-0000-0000-0000-000000000001",
+      "legacy_id": 5378,
+      "type": "default",
+      "is_provisional": true,
+      "is_published": false,
+      "has_split_times": false,
+      "version": 2
+    },
+    {
+      "id": "01a26fbd-0000-0000-0000-000000000002",
+      "legacy_id": 5379,
+      "type": "leg",
+      "is_provisional": false,
+      "is_published": true,
+      "has_split_times": true,
+      "version": 1
+    }
+  ],
+  "meta": {"current_page": 1, "per_page": 25, "total": 3}
+}

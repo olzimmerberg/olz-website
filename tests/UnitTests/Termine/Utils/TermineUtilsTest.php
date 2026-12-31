@@ -1092,7 +1092,8 @@ final class TermineUtilsTest extends UnitTestCase {
 
     public function testMaximalTermin(): void {
         $termine_utils = new TermineUtils();
-        $termin = FakeTermin::maximal();
+        $termin = FakeTermin::maximal(true);
+        $termin->setSolvEvent(FakeSolvEvent::maximal());
 
         $termine_utils->updateTerminFromSolvEvent($termin);
 

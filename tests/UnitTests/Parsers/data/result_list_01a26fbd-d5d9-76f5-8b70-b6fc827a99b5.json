@@ -1,0 +1,244 @@
+{
+  "data": {
+    "id": "01a26fbd-d5d9-76f5-8b70-b6fc827a99b5",
+    "fixture": {
+      "id": "01a26f9d-3e30-7391-b916-e61a6727a8b8",
+      "legacy_unique_id": 10241,
+      "name": {"de": "Zimmerberg Berg-OL"}
+    },
+    "legacy_id": 5377,
+    "type": "default",
+    "is_provisional": false,
+    "is_published": true,
+    "has_split_times": true,
+    "result_list_classes": [
+      {
+        "id": 1,
+        "class_id": 10,
+        "name": {"de": "Gruen", "en": "Gruen"},
+        "short_name": "Gruen",
+        "course_length": 2500,
+        "course_climb": 90,
+        "course_control_count": 12,
+        "entries": [
+          {
+            "id": 2630537,
+            "type": "individual",
+            "firstname": "Benjamin",
+            "lastname": "Klieber",
+            "birth_year": 2008,
+            "city": "Hausen am Albis",
+            "time": "1189.000",
+            "position": 1,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 13,
+                "name": {"de": "OL Zimmerberg", "en": "OL Zimmerberg"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "47", "sequence": 1, "status": "OK", "time": "94.000"},
+              {"control_code": "61", "sequence": 7, "status": "OK", "time": "412.000"},
+              {"control_code": "99", "sequence": 12, "status": "OK", "time": "1160.000"}
+            ]
+          },
+          {
+            "id": 2630538,
+            "type": "individual",
+            "firstname": "Lawrie",
+            "lastname": "Vieli",
+            "birth_year": 2004,
+            "city": "Zürich",
+            "time": "1258.000",
+            "position": 2,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 42,
+                "name": {"de": "OLG Zürich", "en": "OLG Zürich"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "47", "sequence": 1, "status": "OK", "time": "100.000"},
+              {"control_code": "99", "sequence": 12, "status": "OK", "time": "1229.000"}
+            ]
+          },
+          {
+            "id": 2630539,
+            "type": "individual",
+            "firstname": "Bigna",
+            "lastname": "Hotz",
+            "birth_year": 2009,
+            "city": "Einsiedeln",
+            "time": "1310.000",
+            "position": 4,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 13,
+                "name": {"de": "OL Zimmerberg", "en": "OL Zimmerberg"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "47", "sequence": 1, "status": "OK", "time": "120.000"},
+              {"control_code": "99", "sequence": 12, "status": "OK", "time": "1283.000"}
+            ]
+          },
+          {
+            "id": 2630542,
+            "type": "individual",
+            "firstname": "Jorin",
+            "lastname": "Mohn",
+            "birth_year": 2009,
+            "city": "Wädenswil",
+            "time": null,
+            "position": null,
+            "iof_status_code": "DidNotFinish",
+            "clubs": [
+              {
+                "id": 13,
+                "name": {"de": "OL Zimmerberg", "en": "OL Zimmerberg"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "47", "sequence": 1, "status": "OK", "time": "110.000"},
+              {"control_code": "99", "sequence": 12, "status": "Missing", "time": null}
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "class_id": 11,
+        "name": {"de": "BLAU"},
+        "short_name": "BLAU",
+        "course_length": 2900,
+        "course_climb": 110,
+        "course_control_count": 13,
+        "entries": [
+          {
+            "id": 2630540,
+            "type": "individual",
+            "firstname": "Ladina",
+            "lastname": "Gasser",
+            "birth_year": 2006,
+            "city": "Esslingen",
+            "time": "1442.000",
+            "position": 1,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 50,
+                "name": {"de": "O-Motion"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "99", "sequence": 13, "status": "OK", "time": "1411.000"}
+            ]
+          },
+          {
+            "id": 2630541,
+            "type": "individual",
+            "firstname": "Lavio",
+            "lastname": "Müller",
+            "birth_year": 2007,
+            "city": "Einsiedeln",
+            "time": "1608.000",
+            "position": 2,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 51,
+                "name": {"de": "OLG Galgenen/Goldau"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "99", "sequence": 13, "status": "OK", "time": "1582.000"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "class_id": 12,
+        "name": {"de": "Hellrot", "en": "Hellrot"},
+        "short_name": "Hellrot",
+        "course_length": 3500,
+        "course_climb": 170,
+        "course_control_count": 14,
+        "entries": [
+          {
+            "id": 2630543,
+            "type": "individual",
+            "firstname": "Tim",
+            "lastname": "Attinger",
+            "birth_year": 2002,
+            "city": "Samstagern",
+            "time": "2378.000",
+            "position": 1,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 13,
+                "name": {"de": "OL Zimmerberg", "en": "OL Zimmerberg"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "99", "sequence": 14, "status": "OK", "time": "2346.000"}
+            ]
+          },
+          {
+            "id": 2630544,
+            "type": "individual",
+            "firstname": "Sara",
+            "lastname": "Rüegg",
+            "birth_year": 1987,
+            "city": "Affoltern am Albis",
+            "time": "2518.000",
+            "position": 2,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 13,
+                "name": {"de": "OL Zimmerberg", "en": "OL Zimmerberg"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "99", "sequence": 14, "status": "OK", "time": "2473.000"}
+            ]
+          },
+          {
+            "id": 2630545,
+            "type": "individual",
+            "firstname": "Lorenz",
+            "lastname": "Eugster",
+            "birth_year": 1975,
+            "city": "Zürich",
+            "time": "2551.000",
+            "position": 3,
+            "iof_status_code": "OK",
+            "clubs": [
+              {
+                "id": 52,
+                "name": {"de": "UBOL"},
+                "is_official": true
+              }
+            ],
+            "split_times": [
+              {"control_code": "99", "sequence": 14, "status": "OK", "time": "2518.000"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -7,7 +7,6 @@ use Olz\Common\Utils\WithUtilsTrait;
 class SolvFetcher {
     use WithUtilsTrait;
 
-    private string $base_url = "https://www.o-l.ch/";
     private string $gateway_url = "https://gateway.swiss-orienteering.ch/";
     /** @var non-empty-string */
     protected static string $user_agent_string = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36';
@@ -21,37 +20,37 @@ class SolvFetcher {
         $url = "{$this->gateway_url}{$path}{$query}";
 
         $ch = $this->curlInit($url);
-        curl_setopt($ch, CURLOPT_REFERER, 'https://swiss-orienteering.ch/');
         $result = $this->httpUtils()->curlExec($ch);
 
         // The new endpoint serves UTF-8, so no re-encoding is needed.
         return $result ?: '';
     }
 
-    public function fetchYearlyResultsJson(int|string $year): ?string {
+    public function fetchRaceResultLists(string $race_id): ?string {
         $this->sleep(3);
 
-        $path = "cgi-bin/fixtures";
-        $query = "?mode=results&year={$year}&json=1";
-        $url = "{$this->base_url}{$path}{$query}";
+        $path = "api/v1/public/activities/races/{$race_id}/result-lists";
+        $url = "{$this->gateway_url}{$path}";
 
         $ch = $this->curlInit($url);
         $result = $this->httpUtils()->curlExec($ch);
 
-        return iconv('ISO-8859-1', 'UTF-8', $result) ?: '';
+        // The gateway serves UTF-8, so no re-encoding is needed.
+        return $result ?: '';
     }
 
-    public function fetchEventResultsHtml(int|string $rank_id): ?string {
+    public function fetchResultList(string $result_list_id): ?string {
         $this->sleep(3);
 
-        $path = "cgi-bin/results";
-        $query = "?rl_id={$rank_id}&club=OL+Zimmerberg&zwizt=1";
-        $url = "{$this->base_url}{$path}{$query}";
+        $path = "api/v1/public/activities/result-lists/{$result_list_id}";
+        $query = "?split_times=1";
+        $url = "{$this->gateway_url}{$path}{$query}";
 
         $ch = $this->curlInit($url);
         $result = $this->httpUtils()->curlExec($ch);
 
-        return html_entity_decode(iconv('ISO-8859-1', 'UTF-8', $result) ?: '');
+        // The gateway serves UTF-8, so no re-encoding is needed.
+        return $result ?: '';
     }
 
     /** @param non-empty-string $url */
@@ -59,7 +58,7 @@ class SolvFetcher {
         $ch = $this->httpUtils()->curlInit($url, [
             'userAgent' => self::$user_agent_string,
         ]);
-        curl_setopt($ch, CURLOPT_REFERER, 'https://www.o-l.ch/cgi-bin/fixtures');
+        curl_setopt($ch, CURLOPT_REFERER, 'https://swiss-orienteering.ch/');
         curl_setopt($ch, CURLOPT_AUTOREFERER, true);
         return $ch;
     }

@@ -14,6 +14,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(name: 'olz:sync-solv-results')]
 class SyncSolvResultsCommand extends OlzCommand {
+    private const RANK_LINK_TEMPLATE = 'https://swiss-orienteering.ch/de/veranstaltungen/wettkaempfe/ranglisten/rangliste?fixtureId=%s&type=race&tab=results';
+
     /** @return array<string> */
     protected function getAllowedAppEnvs(): array {
         return ['dev', 'test', 'staging', 'prod'];
@@ -47,63 +49,55 @@ class SyncSolvResultsCommand extends OlzCommand {
     public function syncSolvResultsForYear(int $year): void {
         $this->logAndOutput("Syncing SOLV results for {$year}...");
         $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
-        $json = $this->solvFetcher()->fetchYearlyResultsJson($year);
-        $this->generalUtils()->checkNotNull($json, "No yearly results JSON");
-
-        $json_excerpt = mb_substr($json, 0, 255);
-        $json_length = mb_strlen($json);
-        $this->logAndOutput("Successfully read JSON: {$json_excerpt}... ({$json_length}).");
-
-        $result_id_by_uid = $this->solvResultParser->parse_solv_yearly_results_json($json);
-        $num_results = count($result_id_by_uid);
-        $this->logAndOutput("Parsed JSON: {$num_results} results.");
-
         $existing_solv_events = $solv_event_repo->getSolvEventsForYear($year);
         $num_events = count($existing_solv_events);
         $this->logAndOutput("SOLV events from DB: {$num_events} results.");
 
-        $known_result_index = [];
-        foreach ($existing_solv_events as $existing_solv_event) {
-            $solv_uid = $existing_solv_event->getSolvUid();
-            $rank_link = $existing_solv_event->getRankLink();
-            $known_result_index[$solv_uid] = ($rank_link !== null);
-        }
-
-        $this->importSolvResultsForYear($result_id_by_uid, $known_result_index);
-    }
-
-    /**
-     * @param array<int, array{result_list_id: string}> $result_id_by_uid
-     * @param array<int, bool>                          $known_result_index
-     */
-    private function importSolvResultsForYear(
-        array $result_id_by_uid,
-        array $known_result_index
-    ): void {
-        $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
-        foreach ($result_id_by_uid as $solv_uid => $event_result) {
-            if (!($known_result_index[$solv_uid] ?? null) && $event_result['result_list_id']) {
-                $this->logAndOutput("Event with SOLV ID {$solv_uid} has new results.");
-                $html = $this->solvFetcher()->fetchEventResultsHtml($event_result['result_list_id']);
-                $this->generalUtils()->checkNotNull($html, "No event result HTML");
-                $results = $this->solvResultParser->parse_solv_event_result_html($html, $solv_uid);
-                $results_count = count($results);
-                $this->logAndOutput("Number of results fetched & parsed: {$results_count}");
-                // Remove any unassigned results left behind by an aborted
-                // previous run, so that re-importing them does not create
-                // duplicate rows.
-                $solv_result_repo = $this->entityManager()->getRepository(SolvResult::class);
-                $solv_result_repo->deleteUnassignedResultsForEvent($solv_uid);
-                foreach ($results as $result) {
-                    try {
-                        $this->entityManager()->persist($result);
-                        $this->entityManager()->flush();
-                    } catch (\Exception $e) {
-                        $this->logAndOutput("Result could not be inserted: {$result->getName()} - {$e->getMessage()}", level: 'warning');
-                    }
-                }
-                $solv_event_repo->setResultForSolvEvent($solv_uid, $event_result['result_list_id']);
+        foreach ($existing_solv_events as $solv_event) {
+            $solv_id = $solv_event->getSolvId();
+            // Legacy events without a new SOLV ID cannot be queried on the
+            // gateway. Events with a rank link have already been synced.
+            if ($solv_id === null || ($solv_event->getRankLink() ?? '') !== '') {
+                continue;
             }
+            $this->logAndOutput("Event with SOLV ID {$solv_id} has new results.");
+            $lists_json = $this->solvFetcher()->fetchRaceResultLists($solv_id);
+            $this->generalUtils()->checkNotNull($lists_json, "No race result lists JSON");
+            $result_lists = $this->solvResultParser->parse_solv_result_lists_json($lists_json);
+
+            $results = [];
+            foreach ($result_lists as $result_list) {
+                if ($result_list['type'] !== 'default' || $result_list['is_provisional'] || !$result_list['is_published']) {
+                    continue;
+                }
+                $detail_json = $this->solvFetcher()->fetchResultList($result_list['id']);
+                $this->generalUtils()->checkNotNull($detail_json, "No result list JSON");
+                array_push($results, ...$this->solvResultParser->parse_solv_result_list_json($detail_json));
+            }
+            $results_count = count($results);
+            $this->logAndOutput("Number of results fetched & parsed: {$results_count}");
+            if ($results_count === 0) {
+                continue;
+            }
+
+            $solv_uid = $solv_event->getSolvUid();
+            // Remove any unassigned results left behind by an aborted
+            // previous run, so that re-importing them does not create
+            // duplicate rows.
+            $solv_result_repo = $this->entityManager()->getRepository(SolvResult::class);
+            $solv_result_repo->deleteUnassignedResultsForEvent($solv_uid);
+            foreach ($results as $result) {
+                $result->setEvent($solv_uid);
+                $result->setSolvEvent($solv_event);
+                try {
+                    $this->entityManager()->persist($result);
+                    $this->entityManager()->flush();
+                } catch (\Exception $e) {
+                    $this->logAndOutput("Result could not be inserted: {$result->getName()} - {$e->getMessage()}", level: 'warning');
+                }
+            }
+            $rank_link = sprintf(self::RANK_LINK_TEMPLATE, $solv_id);
+            $solv_event_repo->setResultForSolvEvent($solv_event, $rank_link);
         }
     }
 }

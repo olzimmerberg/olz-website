@@ -26,17 +26,17 @@ class SolvEventRepository extends OlzRepository {
         return $query->getResult();
     }
 
-    public function setResultForSolvEvent(int $solv_uid, string $rank_link): mixed {
+    public function setResultForSolvEvent(SolvEvent $solv_event, string $rank_link): mixed {
         $db = $this->dbUtils()->getDb();
 
-        $sane_solv_uid = intval($solv_uid);
         $sane_rank_link = $db->escape_string($rank_link);
         $dql = "
             UPDATE {$this->entityClass} se
             SET se.rank_link = '{$sane_rank_link}'
-            WHERE se.solv_uid = '{$sane_solv_uid}'
+            WHERE se.id = :solv_event_id
         ";
         $query = $this->getEntityManager()->createQuery($dql);
+        $query->setParameter('solv_event_id', $solv_event->getId());
         return $query->execute();
     }
 

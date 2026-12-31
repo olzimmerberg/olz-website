@@ -27,28 +27,6 @@ class FakeSyncSolvMergePeopleCommandIntegrationTestSolvFetcher extends FakeSolvF
             }
         ) ?: null;
     }
-
-    public function fetchYearlyResultsJson(int|string $year): ?string {
-        return $this->getMockedResponse(
-            "solv_yearly_results_{$year}",
-            __DIR__,
-            function () use ($year) {
-                $real_fetcher = new SolvFetcher();
-                return $real_fetcher->fetchYearlyResultsJson($year);
-            }
-        ) ?: null;
-    }
-
-    public function fetchEventResultsHtml(int|string $rank_id): ?string {
-        return $this->getMockedResponse(
-            "solv_results_html_{$rank_id}",
-            __DIR__,
-            function () use ($rank_id) {
-                $real_fetcher = new SolvFetcher();
-                return $real_fetcher->fetchEventResultsHtml($rank_id);
-            }
-        ) ?: null;
-    }
 }
 
 /**

@@ -1,0 +1,1913 @@
+{
+  "data": {
+    "id": "01a26fbd-d5d9-76f5-8b70-b6fc827a99b5",
+    "fixture": {
+      "id": "01a26f9d-3e30-7391-b916-e61a6727a8b8",
+      "legacy_unique_id": 10241,
+      "name": {
+        "de": "Zimmerberg Berg-OL"
+      },
+      "start_date": "2020-08-15",
+      "classification_slug": "ordinary",
+      "championship_slug": null,
+      "clubs": [
+        {
+          "id": 13,
+          "name": {
+            "de": "OL Zimmerberg",
+            "en": "OL Zimmerberg",
+            "fr": "OL Zimmerberg",
+            "it": "OL Zimmerberg"
+          },
+          "sort_order": 0
+        }
+      ]
+    },
+    "legacy_id": 5377,
+    "type": "default",
+    "name": {},
+    "description": {},
+    "pdf_url": null,
+    "is_provisional": false,
+    "is_published": true,
+    "has_split_times": true,
+    "result_list_status_slug": "complete",
+    "software_slug": "oleinzel",
+    "version": 1,
+    "zero_time": null,
+    "generated_at": "2020-08-15",
+    "result_list_classes": [
+      {
+        "id": 150491,
+        "class_id": 699,
+        "name": {
+          "de": "Gruen",
+          "en": "Gruen",
+          "fr": "Gruen",
+          "it": "Gruen"
+        },
+        "short_name": "Gruen",
+        "course_length": 2500,
+        "course_climb": 90,
+        "course_control_count": 12,
+        "sort_order": 0,
+        "entries": [
+          {
+            "id": 2630537,
+            "type": "individual",
+            "competitor_id": 11617,
+            "firstname": "Benjamin",
+            "lastname": "Klieber",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2008,
+            "city": "Hausen am Albis",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": null,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "1003922",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T01:39:03+02:00",
+            "finish_time": "2020-08-15T01:58:52+02:00",
+            "time": "1189.000",
+            "time_behind": "0.000",
+            "time_adjustment": null,
+            "position": 1,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 13,
+                "name": {
+                  "de": "OL Zimmerberg",
+                  "en": "OL Zimmerberg",
+                  "fr": "OL Zimmerberg",
+                  "it": "OL Zimmerberg"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "47",
+                "sequence": 1,
+                "status": "OK",
+                "time": "94.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "214.000"
+              },
+              {
+                "control_code": "61",
+                "sequence": 3,
+                "status": "OK",
+                "time": "412.000"
+              },
+              {
+                "control_code": "62",
+                "sequence": 4,
+                "status": "OK",
+                "time": "484.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 5,
+                "status": "OK",
+                "time": "526.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 6,
+                "status": "OK",
+                "time": "619.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 7,
+                "status": "OK",
+                "time": "715.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 8,
+                "status": "OK",
+                "time": "761.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 9,
+                "status": "OK",
+                "time": "959.000"
+              },
+              {
+                "control_code": "67",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1029.000"
+              },
+              {
+                "control_code": "45",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1102.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1160.000"
+              }
+            ]
+          },
+          {
+            "id": 2630538,
+            "type": "individual",
+            "competitor_id": 8963,
+            "firstname": "Lawrie",
+            "lastname": "Vieli",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2004,
+            "city": "Zürich",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": null,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "1407743",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T02:27:02+02:00",
+            "finish_time": "2020-08-15T02:48:00+02:00",
+            "time": "1258.000",
+            "time_behind": "69.000",
+            "time_adjustment": null,
+            "position": 2,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 88,
+                "name": {
+                  "de": "OLG Zürich",
+                  "en": "OLG Zürich",
+                  "fr": "OLG Zürich",
+                  "it": "OLG Zürich"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "47",
+                "sequence": 1,
+                "status": "OK",
+                "time": "108.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "247.000"
+              },
+              {
+                "control_code": "61",
+                "sequence": 3,
+                "status": "OK",
+                "time": "453.000"
+              },
+              {
+                "control_code": "62",
+                "sequence": 4,
+                "status": "OK",
+                "time": "497.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 5,
+                "status": "OK",
+                "time": "544.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 6,
+                "status": "OK",
+                "time": "605.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 7,
+                "status": "OK",
+                "time": "729.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 8,
+                "status": "OK",
+                "time": "788.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1016.000"
+              },
+              {
+                "control_code": "67",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1072.000"
+              },
+              {
+                "control_code": "45",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1166.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1229.000"
+              }
+            ]
+          },
+          {
+            "id": 2630539,
+            "type": "individual",
+            "competitor_id": 12852,
+            "firstname": "Ilian",
+            "lastname": "Flühmann",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2010,
+            "city": "Hinwil",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": null,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8100105",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T01:17:02+02:00",
+            "finish_time": "2020-08-15T01:38:42+02:00",
+            "time": "1300.000",
+            "time_behind": "111.000",
+            "time_adjustment": null,
+            "position": 3,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 150,
+                "name": {
+                  "de": "OLG Pfäffikon/Weisslingen"
+                },
+                "is_official": false,
+                "individual_club_ids": [
+                  46,
+                  63
+                ]
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "47",
+                "sequence": 1,
+                "status": "OK",
+                "time": "279.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "376.000"
+              },
+              {
+                "control_code": "61",
+                "sequence": 3,
+                "status": "OK",
+                "time": "551.000"
+              },
+              {
+                "control_code": "62",
+                "sequence": 4,
+                "status": "OK",
+                "time": "601.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 5,
+                "status": "OK",
+                "time": "649.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 6,
+                "status": "OK",
+                "time": "728.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 7,
+                "status": "OK",
+                "time": "855.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 8,
+                "status": "OK",
+                "time": "913.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1105.000"
+              },
+              {
+                "control_code": "67",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1153.000"
+              },
+              {
+                "control_code": "45",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1225.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1272.000"
+              }
+            ]
+          },
+          {
+            "id": 2630540,
+            "type": "individual",
+            "competitor_id": 15167,
+            "firstname": "Bigna",
+            "lastname": "Hotz",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2009,
+            "city": "Einsiedeln",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": 50355,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8090809",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T02:23:03+02:00",
+            "finish_time": "2020-08-15T02:44:53+02:00",
+            "time": "1310.000",
+            "time_behind": "121.000",
+            "time_adjustment": null,
+            "position": 4,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 13,
+                "name": {
+                  "de": "OL Zimmerberg",
+                  "en": "OL Zimmerberg",
+                  "fr": "OL Zimmerberg",
+                  "it": "OL Zimmerberg"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "47",
+                "sequence": 1,
+                "status": "OK",
+                "time": "114.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "226.000"
+              },
+              {
+                "control_code": "61",
+                "sequence": 3,
+                "status": "OK",
+                "time": "431.000"
+              },
+              {
+                "control_code": "62",
+                "sequence": 4,
+                "status": "OK",
+                "time": "483.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 5,
+                "status": "OK",
+                "time": "650.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 6,
+                "status": "OK",
+                "time": "752.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 7,
+                "status": "OK",
+                "time": "847.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 8,
+                "status": "OK",
+                "time": "899.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1107.000"
+              },
+              {
+                "control_code": "67",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1155.000"
+              },
+              {
+                "control_code": "45",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1226.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1283.000"
+              }
+            ]
+          },
+          {
+            "id": 2630576,
+            "type": "individual",
+            "competitor_id": 12661,
+            "firstname": "Jorin",
+            "lastname": "Mohn",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2009,
+            "city": "Dietlikon",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": null,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8305000",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T01:21:02+02:00",
+            "finish_time": "2020-08-15T01:38:42+02:00",
+            "time": null,
+            "time_behind": null,
+            "time_adjustment": null,
+            "position": null,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "MissingPunch",
+            "swiss_status_text": "Po.f.",
+            "clubs": [
+              {
+                "id": 33,
+                "name": {
+                  "de": "OLC Kapreolo",
+                  "en": "OLC Kapreolo",
+                  "fr": "OLC Kapreolo",
+                  "it": "OLC Kapreolo"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "47",
+                "sequence": 1,
+                "status": "OK",
+                "time": "127.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "252.000"
+              },
+              {
+                "control_code": "61",
+                "sequence": 3,
+                "status": "OK",
+                "time": "423.000"
+              },
+              {
+                "control_code": "62",
+                "sequence": 4,
+                "status": "OK",
+                "time": "475.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 5,
+                "status": "OK",
+                "time": "520.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 6,
+                "status": "OK",
+                "time": "586.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 7,
+                "status": "OK",
+                "time": "667.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 8,
+                "status": "OK",
+                "time": "712.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 9,
+                "status": "OK",
+                "time": "875.000"
+              },
+              {
+                "control_code": "67",
+                "sequence": 10,
+                "status": "Missing",
+                "time": null
+              },
+              {
+                "control_code": "45",
+                "sequence": 11,
+                "status": "OK",
+                "time": "985.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1032.000"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 150492,
+        "class_id": 56,
+        "name": {
+          "de": "BLAU"
+        },
+        "short_name": "BLAU",
+        "course_length": 2900,
+        "course_climb": 110,
+        "course_control_count": 13,
+        "sort_order": 1,
+        "entries": [
+          {
+            "id": 2630577,
+            "type": "individual",
+            "competitor_id": 13318,
+            "firstname": "Ladina",
+            "lastname": "Gasser",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2006,
+            "city": "Esslingen",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": 42412,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8270306",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T01:58:06+02:00",
+            "finish_time": "2020-08-15T02:22:08+02:00",
+            "time": "1442.000",
+            "time_behind": "0.000",
+            "time_adjustment": null,
+            "position": 1,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 872,
+                "name": {
+                  "de": "O-Motion",
+                  "en": "O-Motion",
+                  "fr": "O-Motion",
+                  "it": "O-Motion"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "42",
+                "sequence": 1,
+                "status": "OK",
+                "time": "218.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "315.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 3,
+                "status": "OK",
+                "time": "518.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 4,
+                "status": "OK",
+                "time": "612.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 5,
+                "status": "OK",
+                "time": "665.000"
+              },
+              {
+                "control_code": "58",
+                "sequence": 6,
+                "status": "OK",
+                "time": "782.000"
+              },
+              {
+                "control_code": "59",
+                "sequence": 7,
+                "status": "OK",
+                "time": "826.000"
+              },
+              {
+                "control_code": "60",
+                "sequence": 8,
+                "status": "OK",
+                "time": "888.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1038.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1085.000"
+              },
+              {
+                "control_code": "35",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1229.000"
+              },
+              {
+                "control_code": "36",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1358.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 13,
+                "status": "OK",
+                "time": "1411.000"
+              }
+            ]
+          },
+          {
+            "id": 2630578,
+            "type": "individual",
+            "competitor_id": 10330,
+            "firstname": "Lavio",
+            "lastname": "Müller",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2007,
+            "city": "Einsiedeln",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": 26728,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8270807",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T01:38:02+02:00",
+            "finish_time": "2020-08-15T02:04:50+02:00",
+            "time": "1608.000",
+            "time_behind": "166.000",
+            "time_adjustment": null,
+            "position": 2,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 767,
+                "name": {
+                  "de": "OLG Galgenen/Goldau"
+                },
+                "is_official": false,
+                "individual_club_ids": [
+                  23,
+                  26
+                ]
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "42",
+                "sequence": 1,
+                "status": "OK",
+                "time": "223.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "322.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 3,
+                "status": "OK",
+                "time": "541.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 4,
+                "status": "OK",
+                "time": "647.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 5,
+                "status": "OK",
+                "time": "708.000"
+              },
+              {
+                "control_code": "58",
+                "sequence": 6,
+                "status": "OK",
+                "time": "884.000"
+              },
+              {
+                "control_code": "59",
+                "sequence": 7,
+                "status": "OK",
+                "time": "926.000"
+              },
+              {
+                "control_code": "60",
+                "sequence": 8,
+                "status": "OK",
+                "time": "1036.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1207.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1249.000"
+              },
+              {
+                "control_code": "35",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1401.000"
+              },
+              {
+                "control_code": "36",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1525.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 13,
+                "status": "OK",
+                "time": "1582.000"
+              }
+            ]
+          },
+          {
+            "id": 2630579,
+            "type": "individual",
+            "competitor_id": 6637,
+            "firstname": "Sarina",
+            "lastname": "Grimm",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2006,
+            "city": "Rombach",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": 46912,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8010906",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T02:12:02+02:00",
+            "finish_time": "2020-08-15T02:39:43+02:00",
+            "time": "1661.000",
+            "time_behind": "219.000",
+            "time_adjustment": null,
+            "position": 3,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 4,
+                "name": {
+                  "de": "OLK Argus",
+                  "en": "OLK Argus",
+                  "fr": "OLK Argus",
+                  "it": "OLK Argus"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "42",
+                "sequence": 1,
+                "status": "OK",
+                "time": "163.000"
+              },
+              {
+                "control_code": "46",
+                "sequence": 2,
+                "status": "OK",
+                "time": "270.000"
+              },
+              {
+                "control_code": "66",
+                "sequence": 3,
+                "status": "OK",
+                "time": "512.000"
+              },
+              {
+                "control_code": "63",
+                "sequence": 4,
+                "status": "OK",
+                "time": "653.000"
+              },
+              {
+                "control_code": "64",
+                "sequence": 5,
+                "status": "OK",
+                "time": "709.000"
+              },
+              {
+                "control_code": "58",
+                "sequence": 6,
+                "status": "OK",
+                "time": "860.000"
+              },
+              {
+                "control_code": "59",
+                "sequence": 7,
+                "status": "OK",
+                "time": "913.000"
+              },
+              {
+                "control_code": "60",
+                "sequence": 8,
+                "status": "OK",
+                "time": "971.000"
+              },
+              {
+                "control_code": "69",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1173.000"
+              },
+              {
+                "control_code": "68",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1221.000"
+              },
+              {
+                "control_code": "35",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1419.000"
+              },
+              {
+                "control_code": "36",
+                "sequence": 12,
+                "status": "OK",
+                "time": "1569.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 13,
+                "status": "OK",
+                "time": "1633.000"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 150493,
+        "class_id": 700,
+        "name": {
+          "de": "Hellrot",
+          "en": "Hellrot",
+          "fr": "Hellrot",
+          "it": "Hellrot"
+        },
+        "short_name": "Hellrot",
+        "course_length": 3500,
+        "course_climb": 170,
+        "course_control_count": 14,
+        "sort_order": 2,
+        "entries": [
+          {
+            "id": 2630635,
+            "type": "individual",
+            "competitor_id": 11086,
+            "firstname": "Tim",
+            "lastname": "Attinger",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 2002,
+            "city": "Samstagern",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": null,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8230702",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T00:03:04+02:00",
+            "finish_time": "2020-08-15T00:42:42+02:00",
+            "time": "2378.000",
+            "time_behind": "0.000",
+            "time_adjustment": null,
+            "position": 1,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 13,
+                "name": {
+                  "de": "OL Zimmerberg",
+                  "en": "OL Zimmerberg",
+                  "fr": "OL Zimmerberg",
+                  "it": "OL Zimmerberg"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "41",
+                "sequence": 1,
+                "status": "OK",
+                "time": "243.000"
+              },
+              {
+                "control_code": "39",
+                "sequence": 2,
+                "status": "OK",
+                "time": "441.000"
+              },
+              {
+                "control_code": "37",
+                "sequence": 3,
+                "status": "OK",
+                "time": "550.000"
+              },
+              {
+                "control_code": "43",
+                "sequence": 4,
+                "status": "OK",
+                "time": "691.000"
+              },
+              {
+                "control_code": "57",
+                "sequence": 5,
+                "status": "OK",
+                "time": "1237.000"
+              },
+              {
+                "control_code": "59",
+                "sequence": 6,
+                "status": "OK",
+                "time": "1292.000"
+              },
+              {
+                "control_code": "71",
+                "sequence": 7,
+                "status": "OK",
+                "time": "1470.000"
+              },
+              {
+                "control_code": "70",
+                "sequence": 8,
+                "status": "OK",
+                "time": "1568.000"
+              },
+              {
+                "control_code": "32",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1688.000"
+              },
+              {
+                "control_code": "31",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1748.000"
+              },
+              {
+                "control_code": "33",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1930.000"
+              },
+              {
+                "control_code": "34",
+                "sequence": 12,
+                "status": "OK",
+                "time": "2078.000"
+              },
+              {
+                "control_code": "35",
+                "sequence": 13,
+                "status": "OK",
+                "time": "2219.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 14,
+                "status": "OK",
+                "time": "2346.000"
+              }
+            ]
+          },
+          {
+            "id": 2630636,
+            "type": "individual",
+            "competitor_id": 8594,
+            "firstname": "Sara",
+            "lastname": "Rüegg",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 1987,
+            "city": "Affoltern am Albis",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": 6498,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "8201726",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T03:03:01+02:00",
+            "finish_time": "2020-08-15T03:44:59+02:00",
+            "time": "2518.000",
+            "time_behind": "140.000",
+            "time_adjustment": null,
+            "position": 2,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 13,
+                "name": {
+                  "de": "OL Zimmerberg",
+                  "en": "OL Zimmerberg",
+                  "fr": "OL Zimmerberg",
+                  "it": "OL Zimmerberg"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "41",
+                "sequence": 1,
+                "status": "OK",
+                "time": "186.000"
+              },
+              {
+                "control_code": "39",
+                "sequence": 2,
+                "status": "OK",
+                "time": "341.000"
+              },
+              {
+                "control_code": "37",
+                "sequence": 3,
+                "status": "OK",
+                "time": "430.000"
+              },
+              {
+                "control_code": "43",
+                "sequence": 4,
+                "status": "OK",
+                "time": "585.000"
+              },
+              {
+                "control_code": "57",
+                "sequence": 5,
+                "status": "OK",
+                "time": "1193.000"
+              },
+              {
+                "control_code": "59",
+                "sequence": 6,
+                "status": "OK",
+                "time": "1258.000"
+              },
+              {
+                "control_code": "71",
+                "sequence": 7,
+                "status": "OK",
+                "time": "1500.000"
+              },
+              {
+                "control_code": "70",
+                "sequence": 8,
+                "status": "OK",
+                "time": "1598.000"
+              },
+              {
+                "control_code": "32",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1730.000"
+              },
+              {
+                "control_code": "31",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1797.000"
+              },
+              {
+                "control_code": "33",
+                "sequence": 11,
+                "status": "OK",
+                "time": "1989.000"
+              },
+              {
+                "control_code": "34",
+                "sequence": 12,
+                "status": "OK",
+                "time": "2151.000"
+              },
+              {
+                "control_code": "35",
+                "sequence": 13,
+                "status": "OK",
+                "time": "2325.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 14,
+                "status": "OK",
+                "time": "2473.000"
+              }
+            ]
+          },
+          {
+            "id": 2630637,
+            "type": "individual",
+            "competitor_id": 4170,
+            "firstname": "Lorenz",
+            "lastname": "Eugster",
+            "bib_number": null,
+            "sex_slug": null,
+            "birth_year": 1975,
+            "city": "Zürich",
+            "zip": null,
+            "solv_number": null,
+            "iof_id": null,
+            "nationality": null,
+            "control_card_system_slug": "sportident",
+            "control_card_number": "251157",
+            "course_length_override": null,
+            "leg": null,
+            "leg_order": null,
+            "start_time": "2020-08-15T00:48:04+02:00",
+            "finish_time": "2020-08-15T01:30:35+02:00",
+            "time": "2551.000",
+            "time_behind": "173.000",
+            "time_adjustment": null,
+            "position": 3,
+            "overall_time": null,
+            "overall_position": null,
+            "iof_status_code": "OK",
+            "swiss_status_text": null,
+            "clubs": [
+              {
+                "id": 93,
+                "name": {
+                  "de": "UBOL",
+                  "en": "UBOL",
+                  "fr": "UBOL",
+                  "it": "UBOL"
+                },
+                "is_official": true,
+                "individual_club_ids": []
+              }
+            ],
+            "split_times": [
+              {
+                "control_code": "41",
+                "sequence": 1,
+                "status": "OK",
+                "time": "169.000"
+              },
+              {
+                "control_code": "39",
+                "sequence": 2,
+                "status": "OK",
+                "time": "321.000"
+              },
+              {
+                "control_code": "37",
+                "sequence": 3,
+                "status": "OK",
+                "time": "463.000"
+              },
+              {
+                "control_code": "43",
+                "sequence": 4,
+                "status": "OK",
+                "time": "982.000"
+              },
+              {
+                "control_code": "57",
+                "sequence": 5,
+                "status": "OK",
+                "time": "1541.000"
+              },
+              {
+                "control_code": "59",
+                "sequence": 6,
+                "status": "OK",
+                "time": "1588.000"
+              },
+              {
+                "control_code": "71",
+                "sequence": 7,
+                "status": "OK",
+                "time": "1746.000"
+              },
+              {
+                "control_code": "70",
+                "sequence": 8,
+                "status": "OK",
+                "time": "1811.000"
+              },
+              {
+                "control_code": "32",
+                "sequence": 9,
+                "status": "OK",
+                "time": "1914.000"
+              },
+              {
+                "control_code": "31",
+                "sequence": 10,
+                "status": "OK",
+                "time": "1979.000"
+              },
+              {
+                "control_code": "33",
+                "sequence": 11,
+                "status": "OK",
+                "time": "2120.000"
+              },
+              {
+                "control_code": "34",
+                "sequence": 12,
+                "status": "OK",
+                "time": "2254.000"
+              },
+              {
+                "control_code": "35",
+                "sequence": 13,
+                "status": "OK",
+                "time": "2398.000"
+              },
+              {
+                "control_code": "99",
+                "sequence": 14,
+                "status": "OK",
+                "time": "2518.000"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "clubs": [
+      {
+        "id": 5980,
+        "name": {
+          "de": "Auseklis IK",
+          "en": "Auseklis IK",
+          "fr": "Auseklis IK",
+          "it": "Auseklis IK"
+        },
+        "is_official": false
+      },
+      {
+        "id": 884,
+        "name": {
+          "de": "CO Engiadina",
+          "en": "CO Engiadina",
+          "fr": "CO Engiadina",
+          "it": "CO Engiadina"
+        },
+        "is_official": true
+      },
+      {
+        "id": 89,
+        "name": {
+          "de": "GOLD Savosa",
+          "en": "GOLD Savosa",
+          "fr": "GOLD Savosa",
+          "it": "GOLD Savosa"
+        },
+        "is_official": true
+      },
+      {
+        "id": 11824,
+        "name": {
+          "de": "LG Glarus",
+          "en": "LG Glarus",
+          "fr": "LG Glarus",
+          "it": "LG Glarus"
+        },
+        "is_official": false
+      },
+      {
+        "id": 872,
+        "name": {
+          "de": "O-Motion",
+          "en": "O-Motion",
+          "fr": "O-Motion",
+          "it": "O-Motion"
+        },
+        "is_official": true
+      },
+      {
+        "id": 90,
+        "name": {
+          "de": "OL Amriswil",
+          "en": "OL Amriswil",
+          "fr": "OL Amriswil",
+          "it": "OL Amriswil"
+        },
+        "is_official": true
+      },
+      {
+        "id": 28,
+        "name": {
+          "de": "OL Regio Burgdorf",
+          "en": "OL Regio Burgdorf",
+          "fr": "OL Regio Burgdorf",
+          "it": "OL Regio Burgdorf"
+        },
+        "is_official": true
+      },
+      {
+        "id": 6,
+        "name": {
+          "de": "OL Regio Olten",
+          "en": "OL Regio Olten",
+          "fr": "OL Regio Olten",
+          "it": "OL Regio Olten"
+        },
+        "is_official": true
+      },
+      {
+        "id": 66,
+        "name": {
+          "de": "OL Regio Wil",
+          "en": "OL Regio Wil",
+          "fr": "OL Regio Wil",
+          "it": "OL Regio Wil"
+        },
+        "is_official": true
+      },
+      {
+        "id": 13,
+        "name": {
+          "de": "OL Zimmerberg",
+          "en": "OL Zimmerberg",
+          "fr": "OL Zimmerberg",
+          "it": "OL Zimmerberg"
+        },
+        "is_official": true
+      },
+      {
+        "id": 33,
+        "name": {
+          "de": "OLC Kapreolo",
+          "en": "OLC Kapreolo",
+          "fr": "OLC Kapreolo",
+          "it": "OLC Kapreolo"
+        },
+        "is_official": true
+      },
+      {
+        "id": 44,
+        "name": {
+          "de": "OLC Omström Sense",
+          "en": "OLC Omström Sense",
+          "fr": "OLC Omström Sense",
+          "it": "OLC Omström Sense"
+        },
+        "is_official": true
+      },
+      {
+        "id": 74,
+        "name": {
+          "de": "OLC Winterthur",
+          "en": "OLC Winterthur",
+          "fr": "OLC Winterthur",
+          "it": "OLC Winterthur"
+        },
+        "is_official": true
+      },
+      {
+        "id": 8,
+        "name": {
+          "de": "OLG Basel",
+          "en": "OLG Basel",
+          "fr": "OLG Basel",
+          "it": "OLG Basel"
+        },
+        "is_official": true
+      },
+      {
+        "id": 10,
+        "name": {
+          "de": "OLG Bern",
+          "en": "OLG Bern",
+          "fr": "OLG Bern",
+          "it": "OLG Bern"
+        },
+        "is_official": true
+      },
+      {
+        "id": 19,
+        "name": {
+          "de": "OLG Chur",
+          "en": "OLG Chur",
+          "fr": "OLG Chur",
+          "it": "OLG Chur"
+        },
+        "is_official": true
+      },
+      {
+        "id": 1293,
+        "name": {
+          "de": "OLG Cordoba",
+          "en": "OLG Cordoba",
+          "fr": "OLG Cordoba",
+          "it": "OLG Cordoba"
+        },
+        "is_official": false
+      },
+      {
+        "id": 21,
+        "name": {
+          "de": "OLG Dachsen",
+          "en": "OLG Dachsen",
+          "fr": "OLG Dachsen",
+          "it": "OLG Dachsen"
+        },
+        "is_official": true
+      },
+      {
+        "id": 70,
+        "name": {
+          "de": "OLG Davos",
+          "en": "OLG Davos",
+          "fr": "OLG Davos",
+          "it": "OLG Davos"
+        },
+        "is_official": true
+      },
+      {
+        "id": 23,
+        "name": {
+          "de": "OLG Galgenen",
+          "en": "OLG Galgenen",
+          "fr": "OLG Galgenen",
+          "it": "OLG Galgenen"
+        },
+        "is_official": true
+      },
+      {
+        "id": 26,
+        "name": {
+          "de": "OLG Goldau",
+          "en": "OLG Goldau",
+          "fr": "OLG Goldau",
+          "it": "OLG Goldau"
+        },
+        "is_official": true
+      },
+      {
+        "id": 32,
+        "name": {
+          "de": "OLG Kakowa",
+          "en": "OLG Kakowa",
+          "fr": "OLG Kakowa",
+          "it": "OLG Kakowa"
+        },
+        "is_official": true
+      },
+      {
+        "id": 592,
+        "name": {
+          "de": "OLG Kölliken",
+          "en": "OLG Kölliken",
+          "fr": "OLG Kölliken",
+          "it": "OLG Kölliken"
+        },
+        "is_official": true
+      },
+      {
+        "id": 43,
+        "name": {
+          "de": "OLG Oberwil",
+          "en": "OLG Oberwil",
+          "fr": "OLG Oberwil",
+          "it": "OLG Oberwil"
+        },
+        "is_official": true
+      },
+      {
+        "id": 46,
+        "name": {
+          "de": "OLG Pfäffikon",
+          "en": "OLG Pfäffikon",
+          "fr": "OLG Pfäffikon",
+          "it": "OLG Pfäffikon"
+        },
+        "is_official": true
+      },
+      {
+        "id": 50,
+        "name": {
+          "de": "OLG Rymenzburg",
+          "en": "OLG Rymenzburg",
+          "fr": "OLG Rymenzburg",
+          "it": "OLG Rymenzburg"
+        },
+        "is_official": true
+      },
+      {
+        "id": 53,
+        "name": {
+          "de": "OLG Schaffhausen",
+          "en": "OLG Schaffhausen",
+          "fr": "OLG Schaffhausen",
+          "it": "OLG Schaffhausen"
+        },
+        "is_official": true
+      },
+      {
+        "id": 57,
+        "name": {
+          "de": "OLG St. Gallen/App.",
+          "en": "OLG St. Gallen/App.",
+          "fr": "OLG St. Gallen/App.",
+          "it": "OLG St. Gallen/App."
+        },
+        "is_official": true
+      },
+      {
+        "id": 56,
+        "name": {
+          "de": "OLG Stäfa",
+          "en": "OLG Stäfa",
+          "fr": "OLG Stäfa",
+          "it": "OLG Stäfa"
+        },
+        "is_official": true
+      },
+      {
+        "id": 76,
+        "name": {
+          "de": "OLG Suhr",
+          "en": "OLG Suhr",
+          "fr": "OLG Suhr",
+          "it": "OLG Suhr"
+        },
+        "is_official": true
+      },
+      {
+        "id": 52,
+        "name": {
+          "de": "OLG Säuliamt",
+          "en": "OLG Säuliamt",
+          "fr": "OLG Säuliamt",
+          "it": "OLG Säuliamt"
+        },
+        "is_official": true
+      },
+      {
+        "id": 59,
+        "name": {
+          "de": "OLG Thun",
+          "en": "OLG Thun",
+          "fr": "OLG Thun",
+          "it": "OLG Thun"
+        },
+        "is_official": true
+      },
+      {
+        "id": 570,
+        "name": {
+          "de": "OLG Wald",
+          "en": "OLG Wald",
+          "fr": "OLG Wald",
+          "it": "OLG Wald"
+        },
+        "is_official": true
+      },
+      {
+        "id": 63,
+        "name": {
+          "de": "OLG Weisslingen",
+          "en": "OLG Weisslingen",
+          "fr": "OLG Weisslingen",
+          "it": "OLG Weisslingen"
+        },
+        "is_official": true
+      },
+      {
+        "id": 64,
+        "name": {
+          "de": "OLG Welsikon",
+          "en": "OLG Welsikon",
+          "fr": "OLG Welsikon",
+          "it": "OLG Welsikon"
+        },
+        "is_official": true
+      },
+      {
+        "id": 88,
+        "name": {
+          "de": "OLG Zürich",
+          "en": "OLG Zürich",
+          "fr": "OLG Zürich",
+          "it": "OLG Zürich"
+        },
+        "is_official": true
+      },
+      {
+        "id": 4,
+        "name": {
+          "de": "OLK Argus",
+          "en": "OLK Argus",
+          "fr": "OLK Argus",
+          "it": "OLK Argus"
+        },
+        "is_official": true
+      },
+      {
+        "id": 47,
+        "name": {
+          "de": "OLK Piz Hasi",
+          "en": "OLK Piz Hasi",
+          "fr": "OLK Piz Hasi",
+          "it": "OLK Piz Hasi"
+        },
+        "is_official": true
+      },
+      {
+        "id": 48,
+        "name": {
+          "de": "OLK Rafzerfeld",
+          "en": "OLK Rafzerfeld",
+          "fr": "OLK Rafzerfeld",
+          "it": "OLK Rafzerfeld"
+        },
+        "is_official": true
+      },
+      {
+        "id": 7,
+        "name": {
+          "de": "OLV Baselland",
+          "en": "OLV Baselland",
+          "fr": "OLV Baselland",
+          "it": "OLV Baselland"
+        },
+        "is_official": true
+      },
+      {
+        "id": 40,
+        "name": {
+          "de": "OLV Luzern",
+          "en": "OLV Luzern",
+          "fr": "OLV Luzern",
+          "it": "OLV Luzern"
+        },
+        "is_official": true
+      },
+      {
+        "id": 67,
+        "name": {
+          "de": "OLV Zug",
+          "en": "OLV Zug",
+          "fr": "OLV Zug",
+          "it": "OLV Zug"
+        },
+        "is_official": true
+      },
+      {
+        "id": 78,
+        "name": {
+          "de": "SCOM Mendrisio",
+          "en": "SCOM Mendrisio",
+          "fr": "SCOM Mendrisio",
+          "it": "SCOM Mendrisio"
+        },
+        "is_official": true
+      },
+      {
+        "id": 213,
+        "name": {
+          "de": "TG Hütten",
+          "en": "TG Hütten",
+          "fr": "TG Hütten",
+          "it": "TG Hütten"
+        },
+        "is_official": true
+      },
+      {
+        "id": 363,
+        "name": {
+          "de": "TV Volketswil",
+          "en": "TV Volketswil",
+          "fr": "TV Volketswil",
+          "it": "TV Volketswil"
+        },
+        "is_official": true
+      },
+      {
+        "id": 93,
+        "name": {
+          "de": "UBOL",
+          "en": "UBOL",
+          "fr": "UBOL",
+          "it": "UBOL"
+        },
+        "is_official": true
+      },
+      {
+        "id": 69,
+        "name": {
+          "de": "ol norska",
+          "en": "ol norska",
+          "fr": "ol norska",
+          "it": "ol norska"
+        },
+        "is_official": true
+      },
+      {
+        "id": 45,
+        "name": {
+          "de": "thurgorienta",
+          "en": "thurgorienta",
+          "fr": "thurgorienta",
+          "it": "thurgorienta"
+        },
+        "is_official": true
+      }
+    ]
+  }
+}

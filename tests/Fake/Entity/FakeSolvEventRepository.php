@@ -15,7 +15,7 @@ class FakeSolvEventRepository extends FakeOlzRepository {
     public string $fakeOlzEntityClass = FakeSolvEvent::class;
 
     /** @var array<int, string> */
-    public array $updatedRankIdBySolvUid = [];
+    public array $updatedRankIdBySolvEventId = [];
     /** @var array<int> */
     public array $deletedBySolvUid = [];
 
@@ -33,8 +33,8 @@ class FakeSolvEventRepository extends FakeOlzRepository {
         }
     }
 
-    public function setResultForSolvEvent(int $solv_uid, string $rank_id): void {
-        $this->updatedRankIdBySolvUid[$solv_uid] = $rank_id;
+    public function setResultForSolvEvent(SolvEvent $solv_event, string $rank_id): void {
+        $this->updatedRankIdBySolvEventId[intval($solv_event->getId())] = $rank_id;
     }
 
     public function deleteBySolvUid(int $solv_uid): void {

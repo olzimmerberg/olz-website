@@ -337,21 +337,11 @@ class TermineUtils {
     }
 
     public function updateTerminFromSolvEvent(Termin $termin, ?SolvEvent $solv_event_arg = null): void {
-        $solv_id = $termin->getSolvId();
         $solv_event = $solv_event_arg ?? $termin->getSolvEvent();
-        if ($solv_event_arg !== null && $solv_id !== $solv_event_arg->getSolvUid()) {
-            $this->log()->warning("Update termin {$termin->getId()} from SOLV: SOLV ID mismatch ({$solv_id} vs. {$solv_event_arg->getSolvUid()}).");
+        if ($solv_event === null) {
+            $this->log()->warning("Update termin {$termin->getId()} from SOLV: no SOLV event.");
             return;
         }
-        if ($solv_event === null) {
-            if (!$solv_id) {
-                $this->log()->warning("Update termin {$termin->getId()} from SOLV: no SOLV ID.");
-                return;
-            }
-            $solv_event_repo = $this->entityManager()->getRepository(SolvEvent::class);
-            $solv_event = $solv_event_repo->findOneBy(['solv_uid' => $solv_id]);
-        }
-        $this->generalUtils()->checkNotNull($solv_event, "No SolvEvent for termin update");
 
         $duration_days = $solv_event->getDuration() - 1;
         $duration = \DateInterval::createFromDateString("{$duration_days} days");
@@ -376,6 +366,7 @@ class TermineUtils {
             Ort: {$location}
             ZZZZZZZZZZ;
 
+        $termin->setSolvEvent($solv_event);
         $termin->setStartDate($solv_event->getDate());
         $termin->setStartTime(null);
         $termin->setEndDate($end_date);

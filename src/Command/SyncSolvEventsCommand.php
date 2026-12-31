@@ -179,9 +179,9 @@ class SyncSolvEventsCommand extends OlzCommand {
                 $existing_solv_event->setStartLists($solv_event->getStartLists());
                 $existing_solv_event->setLastModification($solv_event->getLastModification());
 
-                $termine = $termin_repo->findBy(['solv_uid' => $solv_uid]);
+                $termine = $termin_repo->findBy(['solv_event' => $existing_solv_event]);
                 foreach ($termine as $termin) {
-                    $this->termineUtils()->updateTerminFromSolvEvent($termin, $solv_event);
+                    $this->termineUtils()->updateTerminFromSolvEvent($termin, $existing_solv_event);
                 }
 
                 try {
